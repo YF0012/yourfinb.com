@@ -1083,7 +1083,8 @@ header .brand::after{content:"";position:absolute;inset:0;background:linear-grad
 .money input::placeholder{color:#A3ADA8;font-weight:500;font-size:16px}
 .co-status:not(.ok):not(.mid):not(.low){background:var(--wash);color:var(--muted);font-weight:500}
 /* region highlights on the map */
-.tz .clocks li{cursor:default;transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.tz .clocks li:not(.home){cursor:pointer}
+.tz .clocks li{transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
 .tz .clocks li.on{background:var(--forest)!important;border-color:var(--forest)!important;transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(27,66,57,.7)}
 .tz .clocks li.on b{color:#C3F18A}.tz .clocks li.on strong{color:#F7F5F1}
 .tz .clocks li.home.on{box-shadow:0 16px 30px -16px rgba(27,66,57,.7)}
@@ -1536,17 +1537,17 @@ header .brand::after{content:"";position:absolute;inset:0;background:linear-grad
     var el=now/1000;
     x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     var ds=Math.max(1.6,W/360);
-    var A=hoverA||active;if(!hoverA&&!reduce&&now-lastSwitch>2600){lastSwitch=now;active=active%6+1;fade=0;setCard()}
+    var A=hoverA;
     fade=Math.min(1,fade+.08);var glow=reduce?.6:.55+.45*Math.abs(Math.sin(el*2.2));
     for(var i=0,n=0;i<P.length;i+=2,n++){var q=xy(P[i]/10,P[i+1]/10),r=D[n];
-      if(!r){x.globalAlpha=.28;x.fillStyle=col.night}
-      else if(r===A){x.globalAlpha=fade;x.fillStyle=col.leaf;x.fillRect(q[0]-ds*.9,q[1]-ds*.9,ds*1.8,ds*1.8);x.fillStyle=col.forest;x.globalAlpha=.55+.45*fade}
-      else{x.globalAlpha=.85;x.fillStyle=col.dot}
+      if(!r){x.globalAlpha=.22;x.fillStyle=col.night}
+      else if(A&&r===A){x.globalAlpha=fade;x.fillStyle=col.leaf;x.fillRect(q[0]-ds*.9,q[1]-ds*.9,ds*1.8,ds*1.8);x.fillStyle=col.forest;x.globalAlpha=1}
+      else{x.globalAlpha=A?.55:.9;x.fillStyle=col.forest}
       x.fillRect(q[0]-ds/2,q[1]-ds/2,ds,ds)}
     x.globalAlpha=1;
     var o=cities[0],a=xy(o[2],o[3]);
     cities.forEach(function(k,j){if(!j)return;var q=xy(k[2],k[3]);x.beginPath();x.setLineDash([4,6]);x.lineDashOffset=reduce?0:-el*14;x.moveTo(a[0],a[1]);x.quadraticCurveTo((a[0]+q[0])/2,Math.min(a[1],q[1])-H*0.2,q[0],q[1]);x.strokeStyle=col.dot;x.globalAlpha=.7;x.lineWidth=1.5;x.stroke();x.setLineDash([]);x.globalAlpha=1;
-      if(j===A){var pr2=reduce?0:(el%1.6)/1.6;x.beginPath();x.arc(q[0],q[1],6+pr2*20,0,7);x.strokeStyle=col.forest;x.globalAlpha=(1-pr2)*.8;x.lineWidth=2;x.stroke();x.globalAlpha=1}
+      var pr2=reduce?0:((el+j*.45)%2.4)/2.4;x.beginPath();x.arc(q[0],q[1],5+pr2*(j===A?24:16),0,7);x.strokeStyle=j===A?col.forest:col.dot;x.globalAlpha=(1-pr2)*(j===A?.85:.5);x.lineWidth=2;x.stroke();x.globalAlpha=1;
       x.beginPath();x.arc(q[0],q[1],j===A?7:4.5,0,7);x.fillStyle=j===A?col.leaf:col.forest;x.fill();x.lineWidth=j===A?3:2;x.strokeStyle=j===A?col.forest:'#fff';x.stroke();
       if(j===A){var t=k[0],fs=Math.max(11,Math.min(15,W/70));x.font='700 '+fs+'px "Public Sans",sans-serif';var tw=x.measureText(t).width,bx=Math.min(W-tw-24,Math.max(4,q[0]-tw/2-10)),by=q[1]-fs-30;if(by<4)by=q[1]+16;
         x.globalAlpha=fade;x.fillStyle=col.forest;x.beginPath();if(x.roundRect)x.roundRect(bx,by,tw+20,fs+12,8);else x.rect(bx,by,tw+20,fs+12);x.fill();x.fillStyle='#C3F18A';x.fillText(t,bx+10,by+fs+3);x.globalAlpha=1}});
@@ -1554,8 +1555,8 @@ header .brand::after{content:"";position:absolute;inset:0;background:linear-grad
     x.beginPath();x.arc(a[0],a[1],7,0,7);x.fillStyle=col.forest;x.fill();x.lineWidth=3;x.strokeStyle=col.leaf;x.stroke();
   }
   var lis=[].slice.call(ul.children);
-  function setCard(){var A=hoverA||active;lis.forEach(function(li,j){li.classList.toggle('on',j===A)})}
-  lis.forEach(function(li,j){li.addEventListener('mouseenter',function(){hoverA=j||1;fade=0;setCard()});li.addEventListener('mouseleave',function(){hoverA=0;lastSwitch=performance.now();setCard()})});
+  function setCard(){var A=hoverA;lis.forEach(function(li,j){li.classList.toggle('on',!!A&&j===A)})}
+  lis.forEach(function(li,j){li.addEventListener('mouseenter',function(){if(!j)return;hoverA=j;fade=0;setCard()});li.addEventListener('mouseleave',function(){hoverA=0;lastSwitch=performance.now();setCard()})});
   setCard();
   colors();addEventListener('resize',size);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(c);else vis=true;
