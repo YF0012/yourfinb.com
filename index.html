@@ -1311,6 +1311,33 @@ body{background:#F7F5F1!important}
 .nav ul .dd-menu a{padding:11px 22px 11px 12px}
 .dd-menu b{white-space:nowrap}
 .ao-grid .ao:last-child:nth-child(odd){grid-column:1/-1}
+/* About hero: live dashboard */
+.ab-dash svg{overflow:visible}
+.dw{fill:#fff;stroke:var(--line);stroke-width:1.5}.db{fill:var(--forest)}
+.d1{fill:#E8806B}.d2{fill:#E4C766}.d3{fill:#C3F18A}
+.durl{fill:rgba(247,245,241,.16)}.durl-t{font:500 10px "Public Sans",sans-serif;fill:#C8D7D1}
+.dk rect{fill:#F1F6EA;stroke:var(--line)}.dk.k3 rect{fill:var(--forest);stroke:var(--forest)}
+.dl{font:600 11px "Public Sans",sans-serif;fill:var(--muted)}.dk.k3 .dl{fill:#C3F18A}
+.dv{font:700 22px "Saira Semi Condensed",sans-serif;fill:var(--forest)}.dk.k3 .dv{fill:#F7F5F1}
+.dup{fill:none;stroke:var(--leaf-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:dUp 1.6s ease-in-out infinite}
+@keyframes dUp{50%{transform:translateY(-3px)}}
+.dk{opacity:0;animation:dIn .6s cubic-bezier(.2,.8,.2,1) forwards}.dk.k2{animation-delay:.15s}.dk.k3{animation-delay:.3s}
+@keyframes dIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dpanel{fill:#fff;stroke:var(--line)}
+.dgrid{stroke:var(--line);stroke-dasharray:3 5}
+.darea{fill:color-mix(in srgb,var(--leaf) 45%,transparent);opacity:0;animation:fade .8s 1.6s forwards}
+.dline{fill:none;stroke:var(--forest);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;animation:dLine 4.5s .4s ease-in-out infinite}
+@keyframes dLine{0%{stroke-dashoffset:240}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.dpt{fill:var(--forest);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:tbPt 2s ease-in-out infinite}
+.dtrack{fill:none;stroke:#EEF1E8;stroke-width:12}
+.dring{fill:none;stroke:var(--leaf-deep);stroke-width:12;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;animation:dRing 1.6s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes dRing{to{stroke-dashoffset:71.6}}
+.dpct{font:700 15px "Saira Semi Condensed",sans-serif;fill:var(--forest);text-anchor:middle}
+.dtoast{opacity:0}.dtoast rect{fill:var(--forest);filter:drop-shadow(0 8px 14px rgba(27,66,57,.35))}.dtoast circle{fill:#C3F18A}.dtoast path{fill:none;stroke:var(--forest);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dtoast text{font:600 12px "Public Sans",sans-serif;fill:#F7F5F1}
+.dtoast.t1{animation:dToast 6s 1s infinite}.dtoast.t2{animation:dToast 6s 4s infinite}
+@keyframes dToast{0%{opacity:0;transform:translateY(8px)}8%,40%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.ab-dash *{animation:none!important}.dk,.darea,.dtoast.t1{opacity:1}.dline{stroke-dashoffset:0}.dring{stroke-dashoffset:71.6}}
 </style>
 
 </head>
@@ -1417,11 +1444,25 @@ body{background:#F7F5F1!important}
 <h1>Beyond bookkeeping</h1>
 <p>Helping businesses build clarity, structure and confidence through reliable financial systems.</p>
 <div class="ab-actions"><a class="btn btn-primary" href="https://cal.com/your-finb/30min" target="_blank" rel="noopener">Book a free call</a><a class="btn btn-ghost" href="#services">Explore services</a></div></div>
-<div class="ab-art" aria-hidden="true"><svg viewBox="0 0 360 280">
-<rect class="ab-card c1" x="30" y="40" width="170" height="110" rx="16"/><rect class="ab-l" x="50" y="62" width="70" height="9" rx="4.5"/><path class="ab-spark" d="M50 128 L80 110 L105 118 L135 92 L180 80"/>
-<rect class="ab-card c2" x="150" y="120" width="180" height="120" rx="16"/><g class="ab-bars"><rect x="176" y="190" width="22" height="30" rx="4"/><rect x="208" y="172" width="22" height="48" rx="4"/><rect x="240" y="156" width="22" height="64" rx="4"/><rect class="hi" x="272" y="136" width="22" height="84" rx="4"/></g>
-<g class="ab-badge"><circle cx="300" cy="64" r="34"/><text x="300" y="60">100+</text><text class="s" x="300" y="78">founders</text></g>
-<g class="ab-tick"><circle cx="60" cy="210" r="22"/><path d="M50 210l7 7 13-14"/></g></svg></div></div></section>
+<div class="ab-art ab-dash" aria-hidden="true"><svg viewBox="0 0 400 300">
+<rect class="dw" x="16" y="20" width="368" height="260" rx="18"/>
+<rect class="db" x="16" y="20" width="368" height="34" rx="18"/><rect class="db" x="16" y="38" width="368" height="16"/>
+<circle class="d1" cx="38" cy="37" r="5"/><circle class="d2" cx="54" cy="37" r="5"/><circle class="d3" cx="70" cy="37" r="5"/>
+<rect class="durl" x="96" y="29" width="160" height="16" rx="8"/><text class="durl-t" x="108" y="41">yourfinb · dashboard</text>
+<g class="dk k1"><rect x="34" y="70" width="104" height="58" rx="12"/><text class="dl" x="48" y="90">Revenue</text><text class="dv" x="48" y="115"><tspan data-dc="128">0</tspan>k</text><path class="dup" d="M118 112l6-7 6 7"/></g>
+<g class="dk k2"><rect x="148" y="70" width="104" height="58" rx="12"/><text class="dl" x="162" y="90">Cash</text><text class="dv" x="162" y="115"><tspan data-dc="342">0</tspan>k</text><path class="dup" d="M232 112l6-7 6 7"/></g>
+<g class="dk k3"><rect x="262" y="70" width="104" height="58" rx="12"/><text class="dl" x="276" y="90">Runway</text><text class="dv" x="276" y="115"><tspan data-dc="18">0</tspan> mo</text></g>
+<rect class="dpanel" x="34" y="142" width="218" height="122" rx="12"/>
+<path class="dgrid" d="M48 178H238M48 208H238M48 238H238"/>
+<path class="darea" d="M48 246 L80 232 L112 236 L144 214 L176 204 L208 184 L238 166 L238 252 L48 252Z"/>
+<path class="dline" d="M48 246 L80 232 L112 236 L144 214 L176 204 L208 184 L238 166"/>
+<circle class="dpt" cx="238" cy="166" r="5"/>
+<text class="dl" x="48" y="162">Revenue trend</text>
+<rect class="dpanel" x="262" y="142" width="104" height="122" rx="12"/><text class="dl" x="276" y="162">Expenses</text>
+<g transform="translate(314 214)"><circle class="dtrack" r="30"/><circle class="dring" r="30" transform="rotate(-90)"/><text class="dpct" y="5">62%</text></g>
+<g class="dtoast t1"><rect x="44" y="262" width="160" height="34" rx="17"/><circle cx="64" cy="279" r="9"/><path d="M59.5 279l3 3 6-6.5"/><text x="80" y="284">Books closed</text></g>
+<g class="dtoast t2"><rect x="44" y="262" width="160" height="34" rx="17"/><circle cx="64" cy="279" r="9"/><path d="M59.5 279l3 3 6-6.5"/><text x="80" y="284">Forecast updated</text></g>
+</svg></div></div></section>
 
 <section class="ab-story"><div class="wrap ab-story-grid"><div class="ab-story-txt">
 <h2>Financial clarity, without the cost of a full-time CFO</h2>
@@ -1824,6 +1865,13 @@ body{background:#F7F5F1!important}
 })();
 
 
+
+(function(){
+  /* About hero dashboard counters */
+  var els=[].slice.call(document.querySelectorAll('[data-dc]'));if(!els.length)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach(function(el){var to=+el.dataset.dc;if(reduce){el.textContent=to;return}var t0=performance.now()+400;(function f(n){var k=Math.max(0,Math.min(1,(n-t0)/1500)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(performance.now())});
+})();
 </script>
 </body>
 </html>
