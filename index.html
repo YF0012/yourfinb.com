@@ -1541,8 +1541,8 @@ header .brand::after{content:"";position:absolute;inset:0;background:linear-grad
     fade=Math.min(1,fade+.08);var glow=reduce?.6:.55+.45*Math.abs(Math.sin(el*2.2));
     for(var i=0,n=0;i<P.length;i+=2,n++){var q=xy(P[i]/10,P[i+1]/10),r=D[n];
       if(!r){x.globalAlpha=.22;x.fillStyle=col.night}
-      else if(A&&r===A){x.globalAlpha=fade;x.fillStyle=col.leaf;x.fillRect(q[0]-ds*.9,q[1]-ds*.9,ds*1.8,ds*1.8);x.fillStyle=col.forest;x.globalAlpha=1}
-      else{x.globalAlpha=A?.55:.9;x.fillStyle=col.forest}
+      else if(A&&r===A){x.globalAlpha=fade;x.fillStyle=col.leaf;x.fillRect(q[0]-ds*1.1,q[1]-ds*1.1,ds*2.2,ds*2.2);x.fillStyle=col.forest;x.globalAlpha=1}
+      else{x.globalAlpha=A?.45:.85;x.fillStyle=col.leaf;x.fillRect(q[0]-ds*.85,q[1]-ds*.85,ds*1.7,ds*1.7);x.globalAlpha=A?.6:1;x.fillStyle=col.forest}
       x.fillRect(q[0]-ds/2,q[1]-ds/2,ds,ds)}
     x.globalAlpha=1;
     var o=cities[0],a=xy(o[2],o[3]);
