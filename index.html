@@ -1069,13 +1069,11 @@ header .brand::after{content:"";position:absolute;inset:0;background:linear-grad
 @keyframes clScroll{to{transform:translateX(calc(-50% - 11px))}}
 .lg{flex:none;display:grid;place-items:center;width:220px;height:104px;padding:20px 26px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px -20px rgba(27,66,57,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .lg.dark{background:#1B4239;border-color:#1B4239}
-.lg img{max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.6;transition:filter .35s,opacity .35s,transform .35s}
-.lg.dark img{opacity:.75}
+.lg img{max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain;transition:transform .35s}
 .lg:hover{transform:translateY(-6px);border-color:var(--leaf-deep);box-shadow:0 22px 40px -18px rgba(27,66,57,.55)}
-.lg:hover img{filter:none;opacity:1;transform:scale(1.06)}
+.lg:hover img{transform:scale(1.06)}
 .clients.in-view .lg{animation:clPop .6s cubic-bezier(.2,.8,.2,1.2) both}
 @keyframes clPop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
-@media (hover:none){.lg img{filter:none;opacity:1}}
 @media (max-width:600px){.clients{padding:52px 0 44px}.lg{width:170px;height:86px;padding:16px 20px;border-radius:16px}.lg img{max-height:44px}.cl-track{gap:14px;animation-duration:28s}@keyframes clScroll{to{transform:translateX(calc(-50% - 7px))}}}
 @media (prefers-reduced-motion:reduce){.cl-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding:0 20px}.cl-track li[aria-hidden]{display:none}.cl-marquee{-webkit-mask-image:none;mask-image:none}.clients.in-view .lg{animation:none}}
 .lg.tall img{max-height:76px;height:76px}
