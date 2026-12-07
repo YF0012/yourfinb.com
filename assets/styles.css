@@ -443,3 +443,4 @@ body{font-size:17.5px}
 .team.founder .member .ph.photo::after{width:58px;height:58px}
 /* natural photos: no tint overlay or badge */
 .team .member .ph.photo::before,.team .member .ph.photo::after{content:none}
+.team.founder .member .ph.photo{box-shadow:none}
