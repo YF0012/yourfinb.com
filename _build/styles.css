@@ -506,3 +506,19 @@ body{font-size:17.5px}
 /* site-wide: no shadows */
 *,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--forest);outline-offset:1px}
+/* industries hero: segment tiles (dark green + white, flat) */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg-t{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--forest);border-radius:18px;padding:22px 20px 20px;text-decoration:none;overflow:hidden;opacity:0;transform:translateY(16px);animation:segIn .6s var(--d) cubic-bezier(.2,.8,.2,1) forwards;transition:background .25s,color .25s}
+.seg-t::after{content:"";position:absolute;left:20px;right:20px;bottom:14px;height:2px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+a.seg-t:hover{background:var(--forest);color:#fff;outline:1.5px solid #fff}
+a.seg-t:hover::after{transform:scaleX(1);background:#fff}
+.seg-i{width:46px;height:46px;border-radius:12px;background:var(--forest);display:grid;place-items:center;margin-bottom:6px;animation:segBob 4s ease-in-out infinite;animation-delay:var(--d)}
+.seg-i svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+a.seg-t:hover .seg-i{background:#fff}a.seg-t:hover .seg-i svg{stroke:var(--forest)}
+.seg-t b{font-size:18px}.seg-t small{font-size:13.5px;line-height:1.45;opacity:.8}
+@keyframes segIn{to{opacity:1;transform:none}}
+@keyframes segBob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@media (max-width:420px){.seg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.seg-t{opacity:1;transform:none}}
+/* flat dark green hero where these illustrations sit */
+.hero:has(.seg) .orb{display:none}.hero:has(.seg){background:var(--forest)}.hero:has(.seg)::after{content:none}
