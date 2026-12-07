@@ -304,17 +304,17 @@ table.tbl{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
 .form-msg:empty{display:none}
 .hero .chip.fill{background:var(--lime);color:var(--forest);border-color:var(--lime)}
 .hero h1{font-size:clamp(34px,4.2vw,54px)}
-/* first-visit logo intro */
-#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#fff;transition:opacity .35s ease,visibility 0s .35s;animation:introAway .35s 2.6s forwards;cursor:pointer}
+/* first-visit logo intro: logo draws in */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#fff;transition:opacity .4s ease,visibility 0s .4s;animation:introAway .4s 3s forwards;cursor:pointer}
 #intro.out{opacity:0;visibility:hidden}
 .seen #intro{display:none}
 @keyframes introAway{to{opacity:0;visibility:hidden}}
-#intro .box{position:relative;display:grid;place-items:center;gap:16px;width:270px;height:270px}
-#intro svg{position:absolute;inset:0;width:270px;height:270px;max-width:none}
-#intro circle{fill:none;stroke-width:5;stroke-linecap:round}
-#intro .tr{stroke:#E6F3E2}
-#intro .rg{stroke:var(--forest);stroke-dasharray:597;stroke-dashoffset:597;transform:rotate(-90deg);transform-origin:center;animation:ringDraw 1.1s .05s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes ringDraw{to{stroke-dashoffset:0}}
-#intro img{width:170px;height:auto;position:relative;animation:logoIn .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes logoIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+#intro .lw{display:flex;align-items:center;gap:0}
+#intro .lm{height:96px;width:auto;position:relative;z-index:2;background:#fff;animation:lmIn .55s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes lmIn{0%{opacity:0;transform:scale(.4) rotate(-90deg)}100%{opacity:1;transform:none}}
+#intro .lt{overflow:hidden;max-width:0;animation:ltOpen .7s .55s cubic-bezier(.65,0,.35,1) forwards}
+#intro .lt img{display:block;height:60px;width:auto;max-width:none;margin-left:14px;transform:translateX(-100%);animation:ltSlide .7s .55s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ltOpen{to{max-width:300px}}
+@keyframes ltSlide{to{transform:none}}
+@media (max-width:480px){#intro .lm{height:72px}#intro .lt img{height:46px}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}

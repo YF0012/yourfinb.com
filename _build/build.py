@@ -162,7 +162,7 @@ def render(frag):
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
             '<link rel="stylesheet" href="/assets/styles.css?v=%s"><script>try{if(sessionStorage.getItem("fb-intro"))document.documentElement.classList.add("seen")}catch(e){}</script></head><body>'
-            '<div id="intro" aria-hidden="true"><div class="box"><svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="95"/><circle class="rg" cx="100" cy="100" r="95"/></svg><img src="/assets/logo.webp" alt="" width="170" height="51"></div></div>') % (
+            '<div id="intro" aria-hidden="true"><div class="lw"><img class="lm" src="/assets/logo-mark.png" alt="" width="86" height="96"><div class="lt"><img src="/assets/logo-text.png" alt="" width="210" height="60"></div></div></div>') % (
         html.escape(title), desc, SITE, path, html.escape(title), desc, SITE, path, SITE, VER)
     page = (head + header(meta.get('nav', 'none')) + '<main id="main">' + body + '</main>' + footer() +
             '<a class="fab" href="%s" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">%s</a>' % (WA, WA_SVG) +
