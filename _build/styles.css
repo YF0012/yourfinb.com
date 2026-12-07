@@ -401,3 +401,23 @@ body{font-size:17.5px}
 .hdr-contact[aria-current="page"]{border-color:var(--forest);background:var(--mint)}
 @media (max-width:1320px){.nav>a,.nav .dd>button{padding:10px 9px}.hdr .wrap{gap:12px}}
 @media (max-width:1240px){.hdr-contact{display:none}}
+/* client logos */
+.clients{padding-bottom:64px;overflow:hidden}
+.cl-head{text-align:center;margin-bottom:28px}.cl-head h2{font-size:clamp(26px,2.6vw,40px)}
+.cl-marquee{overflow:hidden;padding:12px 0 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cl-track{list-style:none;margin:0;padding:0;display:flex;gap:22px;width:max-content;animation:clScroll 44s linear infinite}
+.cl-marquee:hover .cl-track{animation-play-state:paused}
+@keyframes clScroll{to{transform:translateX(calc(-50% - 11px))}}
+.lg{flex:none;display:grid;place-items:center;width:240px;height:112px;padding:20px 28px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px -20px rgba(4,42,27,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.lg.dark{background:var(--forest);border-color:var(--forest)}
+.lg img{max-width:100%;max-height:58px;width:auto;height:auto;object-fit:contain;transition:transform .35s}
+.lg.tall img{max-height:78px}.lg.ox img{max-height:64px}
+.lg:hover{transform:translateY(-6px);border-color:var(--leaf);box-shadow:0 22px 40px -18px rgba(4,42,27,.55)}
+.lg:hover img{transform:scale(1.06)}
+@media (max-width:600px){.lg{width:180px;height:90px;padding:16px 20px;border-radius:16px}.lg img{max-height:46px}.lg.tall img{max-height:60px}.cl-track{gap:14px;animation-duration:34s}}
+@media (prefers-reduced-motion:reduce){.cl-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding:0 20px}.cl-track li[aria-hidden]{display:none}.cl-marquee{-webkit-mask-image:none;mask-image:none}}
+.clients.in-view .lg{animation:clPop .6s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes clPop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.clients .cl-head h2{background:linear-gradient(90deg,var(--ink) 0,var(--ink) 40%,var(--leaf) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s ease-in-out 1s infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.clients.in-view .lg{animation:none}.clients .cl-head h2{animation:none;color:var(--ink);background:none}}

@@ -50,6 +50,12 @@
     var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1200),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(to*e)+m[3];if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6});o.observe(b);
   });
 
+
+  /* client logos pop in when the strip appears */
+  [].forEach.call(document.querySelectorAll('.clients'),function(c){
+    [].forEach.call(c.querySelectorAll('.lg'),function(l,i){l.style.animationDelay=(Math.min(i,9)*0.07).toFixed(2)+'s'});
+    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.classList.add('in-view');o.disconnect()}},{threshold:.25});o.observe(c)}else c.classList.add('in-view');
+  });
   /* cost calculator */
   [].forEach.call(document.querySelectorAll('[data-calc]'),function(c){
     function v(n){return c.querySelector('[data-in="'+n+'"]')}
