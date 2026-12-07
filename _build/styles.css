@@ -456,3 +456,6 @@ body{font-size:17.5px}
 .team .member .ph.photo{box-shadow:0 14px 28px -12px rgba(4,42,27,.6)}
 .team.founder .member .ph.photo{box-shadow:none}
 .team.founder .member .ph.photo::before{content:none}
+/* phones/tablets: full-screen hero must stack */
+@media (max-width:960px){.hero.full{min-height:0}.hero.full .hero-grid{grid-template-columns:1fr;gap:36px}.hero.full .illo{min-height:0}}
+.hero,.marquee{overflow:hidden}html,body{overflow-x:clip}
