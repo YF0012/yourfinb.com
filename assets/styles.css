@@ -426,3 +426,5 @@ body{font-size:17.5px}
 .team .ph.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .team .member:hover .ph.photo img{transform:scale(1.05)}
 .team .member .label{color:var(--leaf);font-weight:600;font-size:14px}
+.team .member .meta{font-size:13px;font-weight:600;color:var(--ink);margin:8px 0 8px;padding:6px 10px;background:var(--mint);border-radius:8px;display:inline-block}
+.team .member p:last-child{line-height:1.6}
