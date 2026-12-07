@@ -711,3 +711,5 @@ a.seg-t:hover .seg-i{background:#fff}a.seg-t:hover .seg-i svg{stroke:var(--fores
 .cal-k i{width:12px;height:12px;border-radius:3px;background:var(--forest)}
 .cal-k i.cl{background:#fff;border:2px solid var(--forest);outline:1.5px solid var(--forest);outline-offset:1px}
 .vs-r p.same{text-decoration:none}
+
+.split>.prose>.eyebrow{background:var(--forest);color:#fff}
