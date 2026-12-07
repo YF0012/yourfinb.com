@@ -448,3 +448,6 @@ body{font-size:17.5px}
 /* clear faces: no colour wash over the photo, only a light fade at the very bottom */
 .team .member .ph.photo::before,.team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{background:linear-gradient(180deg,rgba(6,64,42,0) 75%,rgba(6,64,42,.22) 100%)}
 .team .member .ph.photo img{filter:none}
+/* no shadows on or under team photos */
+.team .member .ph.photo{box-shadow:none}
+.team .member .ph.photo::before,.team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{content:none}
