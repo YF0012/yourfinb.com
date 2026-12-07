@@ -489,3 +489,9 @@ body{font-size:17.5px}
 @keyframes orbPulse{50%{transform:scale(1.08);opacity:.6}}
 @keyframes orbBob{0%,100%{transform:translate(-50%,-50%) rotate(calc(-1*var(--a)))}50%{transform:translate(-50%,calc(-50% - 6px)) rotate(calc(-1*var(--a)))}}
 @media (max-width:520px){.orb-wrap{width:88%}}
+/* orbit: dark green + white only */
+.orb-ring.r1{border-color:rgba(255,255,255,.45)}
+.orb-ring.r2{background:none;border:1px solid rgba(255,255,255,.18);animation:orbPulse 3s ease-in-out infinite}
+.orb-core{box-shadow:0 0 0 8px rgba(255,255,255,.12),0 24px 48px -18px rgba(0,0,0,.6)}
+.orb-core span,.orb-arm a em{color:var(--forest)}
+.orb-arm a:hover{background:var(--forest);color:#fff}.orb-arm a:hover em{color:#fff}
