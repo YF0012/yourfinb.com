@@ -613,3 +613,101 @@ a.seg-t:hover .seg-i{background:#fff}a.seg-t:hover .seg-i svg{stroke:var(--fores
 @keyframes stampIn{to{opacity:1;transform:rotate(-10deg) scale(1)}}
 @media (max-width:420px){.stmt-h{flex-wrap:wrap}.stamp{width:96px;height:96px;padding:12px}}
 @media (prefers-reduced-motion:reduce){.stmt,.stmt li,.stamp{animation:none;opacity:1;transform:none}.stamp{transform:rotate(-10deg)}}
+
+/* service hero cards (dark green + white, no shadow) */
+.hc{background:#fff;color:var(--forest);border-radius:20px;padding:22px;opacity:0;transform:translateY(16px);animation:segIn .6s .15s cubic-bezier(.2,.8,.2,1) forwards}
+.hc small{display:block;font-size:12px;opacity:.7;font-weight:500}
+.hc svg{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+.hc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--forest)}
+.hc-h b{font-size:18px;line-height:1.3}
+.hc-h>span{font-size:12.5px;font-weight:700;border:1.5px solid var(--forest);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.hc-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(6,64,42,.15)}
+.hc-f b{font-size:14.5px;line-height:1.35}
+.hc-rows>div{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(6,64,42,.15);opacity:0;transform:translateX(-10px);animation:specRow .5s var(--d) cubic-bezier(.2,.8,.2,1) forwards}
+.hc-rows>div:last-child{border-bottom:0}
+.hc-rows span{flex:none;width:38px;height:38px;border-radius:50%;background:var(--forest);display:grid;place-items:center}
+.hc-rows p{margin:0}.hc-rows b{font-size:15px;line-height:1.35}
+/* Breeze calendar */
+.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:16px 0}
+.cal i{aspect-ratio:1;border-radius:6px;border:1.5px solid rgba(6,64,42,.2);animation:calOn .3s var(--d) forwards}
+.cal i.cl{grid-column:span 1;font-style:normal;font-size:0;position:relative}
+.cal i.cl::after{content:"Close";position:absolute;right:0;bottom:calc(100% + 4px);font-size:11px;font-weight:800;white-space:nowrap}
+@keyframes calOn{to{background:var(--forest);border-color:var(--forest)}}
+.rng{padding-top:12px;border-top:1px solid rgba(6,64,42,.15)}
+.rng-bar{height:8px;border-radius:99px;background:rgba(6,64,42,.12);margin:10px 0 6px;overflow:hidden}
+.rng-bar span{display:block;height:100%;background:var(--forest);border-radius:99px;transform:scaleX(0);transform-origin:left;animation:specFill 1.2s .9s cubic-bezier(.4,0,.2,1) forwards}
+.rng-l{display:flex;justify-content:space-between;font-size:13.5px}
+/* Voyager capacity */
+.cap{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px;text-align:center}
+.cap p{display:flex;gap:6px;margin:8px 0 0;justify-content:center}
+.cap i{width:34px;height:34px;border-radius:50%;border:2px solid var(--forest)}
+.cap i.on{background:var(--forest);transform:scale(0);animation:specTickIn .45s var(--d) cubic-bezier(.3,1.5,.5,1) forwards}
+.cap em{font-style:normal;font-size:26px;font-weight:800;margin-top:20px}
+/* Bookkeeping */
+.sw4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.sw4 b{border:1.5px solid var(--forest);border-radius:12px;padding:10px 12px;font-size:14px;opacity:0;animation:specRow .4s var(--d) forwards,swOn .4s calc(var(--d) + .3s) forwards}
+@keyframes swOn{to{background:var(--forest);color:#fff}}
+.ba{display:flex;align-items:stretch;gap:10px}
+.ba-c{flex:1;border:1.5px dashed rgba(6,64,42,.4);border-radius:14px;padding:12px}
+.ba-c b{font-size:14.5px}
+.ba-c ul{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.ba-c li{padding:3px 0}
+.ba-c:not(.on) li{text-decoration:line-through;opacity:.65}
+.ba-c.on{border:0;background:var(--forest);color:#fff;opacity:0;animation:specRow .5s 1.2s forwards}
+.ba-c.on li::before{content:"\2713  ";font-weight:800}
+.ba-a{align-self:center;font-size:22px;font-weight:800}
+/* CAM */
+.split3{display:flex;gap:4px;margin:18px 0 14px}
+.split3 span{width:var(--w);background:var(--forest);color:#fff;border-radius:10px;padding:10px;font-size:12.5px;font-weight:600;transform:scaleX(0);transform-origin:left;animation:specFill .6s var(--d) cubic-bezier(.4,0,.2,1) forwards;white-space:nowrap;overflow:hidden}
+.split3 b{display:block;font-size:18px}
+.tu>div{margin-bottom:10px}
+.tu i{display:block;height:10px;border-radius:99px;margin-top:5px;background:var(--forest);width:var(--w);transform:scaleX(0);transform-origin:left;animation:specFill .8s var(--d,1s) cubic-bezier(.4,0,.2,1) forwards}
+.tu>div:first-child i{background:rgba(6,64,42,.3)}
+.tu p{margin:4px 0 0;font-weight:700;font-size:14px}
+/* CRE tree */
+.tree{text-align:center;margin-top:16px}
+.tree>*{opacity:0;animation:specRow .45s var(--d) forwards}
+.tree-top{display:inline-block;background:var(--forest);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14.5px;position:relative}
+.tree-mid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;position:relative;opacity:1;animation:none}
+.tree-mid::before{content:"";position:absolute;left:16.6%;right:16.6%;top:-11px;height:11px;border:2px solid var(--forest);border-bottom:0;border-radius:8px 8px 0 0}
+.tree-top::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:11px;background:var(--forest)}
+.tree-mid span{border:1.5px solid var(--forest);border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:700;opacity:0;animation:specRow .45s var(--d) forwards}
+.tree-note{font-size:13px;font-weight:600;margin:12px 0;padding:8px;border-radius:10px;border:1.5px dashed rgba(6,64,42,.4)}
+.tree-out{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;opacity:1;animation:none;padding-top:12px;border-top:1px solid rgba(6,64,42,.15)}
+.tree-out small{width:100%}
+.tree-out b{background:var(--forest);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;opacity:0;animation:specRow .4s var(--d) forwards}
+/* Outsourced accountant profile */
+.prof{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1.5px solid var(--forest)}
+.prof-av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--forest);display:grid;place-items:center}
+.prof-av svg{width:30px;height:30px}
+.prof b{font-size:18px}
+.prof p{margin:4px 0 0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.prof p i{width:9px;height:9px;border-radius:50%;background:var(--forest);animation:orbPulse 1.6s infinite}
+/* Why outsource comparison */
+.vs,.vs-r{display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;align-items:center}
+.vs{padding-bottom:12px;border-bottom:1.5px solid var(--forest);font-size:14px}
+.vs .us,.vs-r .us{background:var(--forest);color:#fff;border-radius:10px;padding:8px 10px}
+.vs .us{text-align:center}
+.vs-r{padding:8px 0;border-bottom:1px solid rgba(6,64,42,.15);opacity:0;transform:translateX(-10px);animation:specRow .5s var(--d) forwards}
+.vs-r:last-child{border-bottom:0;padding-bottom:0}
+.vs-r p{margin:0;font-size:13.5px;line-height:1.35}
+.vs-r p:not(.us){opacity:.7;text-decoration:line-through}
+.vs-r p.us{font-weight:700}
+/* Partners layers */
+.lay{display:grid;gap:8px;margin:16px 0 0}
+.lay>div{border-radius:14px;padding:12px 14px;background:var(--forest);color:#fff;opacity:0;transform:translateY(-8px);animation:specRow .5s var(--d) forwards}
+.lay>div:nth-child(2){margin:0 14px}
+.lay>div.back{margin:0 28px;background:#fff;color:var(--forest);border:1.5px dashed var(--forest)}
+.lay b{font-size:15px}
+@media (max-width:420px){.hc-h{flex-wrap:wrap}.vs,.vs-r{grid-template-columns:64px 1fr 1fr;gap:6px}.cap{gap:10px}.cap i{width:28px;height:28px}.ba{flex-direction:column}.ba-a{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.hc,.hc *{animation-duration:.01s!important;animation-delay:0s!important}}
+.cal{grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px}
+.cal i{border-radius:4px}
+.cal i.cl{animation-name:calCl}
+.cal i.cl::after{content:none}
+@keyframes calCl{to{background:#fff;border:2.5px solid var(--forest);outline:2px solid var(--forest);outline-offset:1px}}
+.cal-k{display:flex;gap:18px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+.cal-k span{display:flex;align-items:center;gap:6px}
+.cal-k i{width:12px;height:12px;border-radius:3px;background:var(--forest)}
+.cal-k i.cl{background:#fff;border:2px solid var(--forest);outline:1.5px solid var(--forest);outline-offset:1px}
+.vs-r p.same{text-decoration:none}
