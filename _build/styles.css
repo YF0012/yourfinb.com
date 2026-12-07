@@ -503,3 +503,6 @@ body{font-size:17.5px}
 .hero:has(.orb-wrap){background:var(--forest)}
 .hero:has(.orb-wrap)::after{content:none}
 .hero:has(.orb-wrap) .pill{background:#fff;color:var(--forest)}
+/* site-wide: no shadows */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--forest);outline-offset:1px}
