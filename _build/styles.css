@@ -445,3 +445,6 @@ body{font-size:17.5px}
 .team.founder .member::after{content:none}.team.founder .ph.photo img{filter:none}
 .team.founder .member .ph.photo::before{content:none}
 .team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{background:linear-gradient(180deg,rgba(6,64,42,0) 65%,rgba(6,64,42,.25) 100%),linear-gradient(0deg,rgba(144,238,144,.06),rgba(144,238,144,.06))}
+/* clear faces: no colour wash over the photo, only a light fade at the very bottom */
+.team .member .ph.photo::before,.team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{background:linear-gradient(180deg,rgba(6,64,42,0) 75%,rgba(6,64,42,.22) 100%)}
+.team .member .ph.photo img{filter:none}
