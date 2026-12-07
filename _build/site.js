@@ -1,0 +1,61 @@
+(function(){
+  'use strict';
+  /* old single-page links (#about, #pricing...) -> new pages */
+  if(location.pathname==='/'&&location.hash){
+    var map={'#about':'/about/','#services':'/services/','#how':'/how-we-work/','#who':'/industries/','#contact':'/contact/','#faq':'/about/','#pricing':'/contact/','#blog':'/case-studies/'};
+    var k=location.hash.split('/')[0];if(map[k])location.replace(map[k]);
+  }
+
+  /* desktop dropdowns */
+  var dds=[].slice.call(document.querySelectorAll('[data-dd]'));
+  function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')}})}
+  dds.forEach(function(d){
+    var b=d.querySelector('button'),t;
+    b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+    if(matchMedia('(hover:hover)').matches){
+      d.addEventListener('mouseenter',function(){clearTimeout(t);closeAll(d);d.classList.add('open');b.setAttribute('aria-expanded','true')});
+      d.addEventListener('mouseleave',function(){t=setTimeout(function(){d.classList.remove('open');b.setAttribute('aria-expanded','false')},180)});
+    }
+  });
+  document.addEventListener('click',function(){closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* phone menu */
+  var bg=document.querySelector('.burger'),mn=document.getElementById('mnav');
+  if(bg&&mn){bg.addEventListener('click',function(){var o=!mn.classList.contains('open');mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')})}
+
+  /* reveal on scroll */
+  var rv=[].slice.call(document.querySelectorAll('.card,.step,.panel,.stats>div,.qa details,.results>div'));
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rv.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight)el.classList.add('rv')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -40px'});
+    rv.forEach(function(el){if(el.classList.contains('rv'))io.observe(el)});
+  }
+
+  /* cost calculator */
+  [].forEach.call(document.querySelectorAll('[data-calc]'),function(c){
+    function v(n){return c.querySelector('[data-in="'+n+'"]')}
+    function o(n){return c.querySelector('[data-out="'+n+'"]')}
+    function num(n){var x=parseFloat(v(n).value);return isFinite(x)&&x>0?x:0}
+    function fmt(cur,x){return cur+(Math.round(x/100)*100).toLocaleString('en-US')}
+    function run(){
+      var p=Math.max(1,num('props')),cur=v('cur').value,s=num('salary'),t=num('tax')/100,r=num('recruit');
+      var n=Math.ceil(p/40),loaded=s*(1+t);
+      o('props').textContent=p;
+      o('team').textContent=n+(n===1?' accountant':' accountants')+', salary, taxes, benefits and hiring';
+      o('year').textContent=fmt(cur,n*(loaded+r));
+      o('month').textContent=fmt(cur,n*loaded/12);
+    }
+    [].forEach.call(c.querySelectorAll('[data-in]'),function(i){i.addEventListener('input',run)});run();
+  });
+
+  /* contact form -> email app */
+  var f=document.getElementById('enquiry');
+  if(f){f.addEventListener('submit',function(e){
+    e.preventDefault();var m=f.querySelector('.form-msg');
+    if(!f.reportValidity()){return}
+    var lines=[];[].forEach.call(f.elements,function(el){if(!el.name||el.type==='submit')return;if(el.type==='checkbox'){if(el.checked)lines.push(el.name+': yes');return}if(el.value)lines.push(el.name+': '+el.value)});
+    location.href='mailto:info@yourfinb.com?subject='+encodeURIComponent('Accounting review request')+'&body='+encodeURIComponent(lines.join('\n'));
+    if(m)m.textContent='Your email app is opening with your request ready to send.';
+  })}
+})();
