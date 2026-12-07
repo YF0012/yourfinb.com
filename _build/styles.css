@@ -429,3 +429,6 @@ body{font-size:17.5px}
 .team .member .meta{font-size:13px;font-weight:600;color:var(--ink);margin:8px 0 8px;padding:6px 10px;background:var(--mint);border-radius:8px;display:inline-block}
 .team .member p:last-child{line-height:1.6}
 .team.founder{max-width:440px;width:100%}
+.split:has(>.team.founder){grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:center}
+.split>.team.founder{max-width:400px}
+@media (max-width:900px){.split:has(>.team.founder){grid-template-columns:1fr}.split>.team.founder{max-width:440px}}
