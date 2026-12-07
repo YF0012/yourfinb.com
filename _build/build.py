@@ -147,6 +147,7 @@ def render(frag):
     if not m: raise SystemExit('missing front matter')
     meta = dict((k.strip(), v.strip()) for k, v in (l.split(':', 1) for l in m.group(1).strip().splitlines() if ':' in l))
     body = frag[m.end():]
+    body = re.sub(r'(<section class="hero[^"]*">)', r'\1<span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>', body)
     body = re.sub(r'\{\{icon:([\w-]+)\}\}', lambda x: icon(x.group(1)), body)
     for k, v in {'{{calculator}}': CALC, '{{cta}}': CTA, '{{CAL}}': CAL, '{{WA}}': WA, '{{EMAIL}}': EMAIL, '{{PHONE}}': PHONE, '{{PHONE_TEL}}': PHONE_TEL}.items():
         body = body.replace(k, v)
