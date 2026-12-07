@@ -421,3 +421,8 @@ body{font-size:17.5px}
 .clients .cl-head h2{background:linear-gradient(90deg,var(--ink) 0,var(--ink) 40%,var(--leaf) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s ease-in-out 1s infinite}
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
 @media (prefers-reduced-motion:reduce){.clients.in-view .lg{animation:none}.clients .cl-head h2{animation:none;color:var(--ink);background:none}}
+/* team photos */
+.team .ph.photo{aspect-ratio:4/5;overflow:hidden;background:var(--mint);padding:0}
+.team .ph.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.team .member:hover .ph.photo img{transform:scale(1.05)}
+.team .member .label{color:var(--leaf);font-weight:600;font-size:14px}
