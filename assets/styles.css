@@ -451,3 +451,8 @@ body{font-size:17.5px}
 /* no shadows on or under team photos */
 .team .member .ph.photo{box-shadow:none}
 .team .member .ph.photo::before,.team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{content:none}
+/* dark bottom shadow on team photos (faces stay clear); none on founder */
+.team .member .ph.photo::before,.team .member:has(img[src*="hemang"]) .ph.photo::before,.team .member:has(img[src*="dattu"]) .ph.photo::before{content:"";background:linear-gradient(180deg,rgba(4,42,27,0) 58%,rgba(4,42,27,.72) 100%)}
+.team .member .ph.photo{box-shadow:0 14px 28px -12px rgba(4,42,27,.6)}
+.team.founder .member .ph.photo{box-shadow:none}
+.team.founder .member .ph.photo::before{content:none}
