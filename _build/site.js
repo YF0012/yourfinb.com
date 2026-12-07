@@ -1,5 +1,8 @@
 (function(){
   'use strict';
+  /* logo intro: first page of a visit only */
+  var it=document.getElementById('intro');
+  if(it){if(document.documentElement.classList.contains('seen')||matchMedia('(prefers-reduced-motion: reduce)').matches){it.remove()}else{try{sessionStorage.setItem('fb-intro','1')}catch(e){}var gone=false;var hide=function(){if(gone)return;gone=true;it.classList.add('out');setTimeout(function(){it.remove()},400)};setTimeout(hide,1150);it.addEventListener('click',hide)}}
   /* old single-page links (#about, #pricing...) -> new pages */
   if(location.pathname==='/'&&location.hash){
     var map={'#about':'/about/','#services':'/services/','#how':'/how-we-work/','#who':'/industries/','#contact':'/contact/','#faq':'/about/','#pricing':'/contact/','#blog':'/case-studies/'};

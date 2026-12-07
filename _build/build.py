@@ -161,7 +161,8 @@ def render(frag):
             '<meta name="theme-color" content="#06402A"><link rel="icon" href="/assets/favicon.png">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
-            '<link rel="stylesheet" href="/assets/styles.css?v=%s"></head><body>') % (
+            '<link rel="stylesheet" href="/assets/styles.css?v=%s"><script>try{if(sessionStorage.getItem("fb-intro"))document.documentElement.classList.add("seen")}catch(e){}</script></head><body>'
+            '<div id="intro" aria-hidden="true"><div class="box"><svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="95"/><circle class="rg" cx="100" cy="100" r="95"/></svg><img src="/assets/logo.webp" alt="" width="170" height="51"></div></div>') % (
         html.escape(title), desc, SITE, path, html.escape(title), desc, SITE, path, SITE, VER)
     page = (head + header(meta.get('nav', 'none')) + '<main id="main">' + body + '</main>' + footer() +
             '<a class="fab" href="%s" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">%s</a>' % (WA, WA_SVG) +
