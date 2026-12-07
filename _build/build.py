@@ -112,9 +112,10 @@ def header(cur):
     return ('<a class="skip" href="#main">Skip to content</a><header class="hdr"><div class="wrap">'
             '<a class="brand" href="/" aria-label="YourFinB home"><img src="/assets/logo.webp" alt="YourFinB – Your Finance Buddy" width="133" height="40"></a>'
             '<nav class="nav" aria-label="Main">%s</nav>'
+            '<a class="btn btn-ghost btn-sm hdr-cta hdr-contact"%s href="/contact/">Contact us</a>'
             '<a class="btn btn-dark btn-sm hdr-cta" href="%s" target="_blank" rel="noopener">Book a free accounting review</a>'
             '<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>'
-            '</div>%s</header>') % (nav, CAL, mnav)
+            '</div>%s</header>') % (nav, ' aria-current="page"' if cur == 'contact' else '', CAL, mnav)
 
 CTA = ('<section class="cta"><div class="wrap"><div><h2>Book a free accounting review</h2>'
        '<p>A 30-minute screen share of your books in the software you use. We follow up with a written list of recommendations and, if you wish, a proposal for ongoing support.</p></div>'
