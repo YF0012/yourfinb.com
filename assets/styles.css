@@ -375,3 +375,23 @@ table.tbl{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
 .hero.full h1{font-size:clamp(38px,3.9vw,76px)}
 .hero.full .lead{max-width:68ch}
 @media (min-width:1600px){.hero .lead{font-size:20px}.shead h2{font-size:clamp(40px,2.8vw,56px)}.card{padding:30px}body{font-size:17px}}
+/* slightly larger type */
+body{font-size:17.5px}
+.card p,.step p,.sign p{font-size:16.5px}
+.ticks{font-size:16px}.ticks.big{font-size:17.5px}
+.card h3{font-size:21px}.step h3{font-size:21px}
+.shead p{font-size:18.5px}
+.hero .lead{font-size:clamp(17.5px,1.5vw,21px)}
+.nav>a,.nav .dd>button{font-size:16px}
+.dd-panel a{font-size:15.5px}.dd-panel a small{font-size:13.5px}
+.lnk{font-size:15px}
+.stats span{font-size:16.5px}
+.qa summary{font-size:17.5px}.qa details p{font-size:16.5px}
+.ftr{font-size:15.5px}.legal{font-size:13.5px}
+.kv div{font-size:15px}
+.facts{font-size:16.5px}
+.tbl{font-size:16px}
+.note{font-size:14px}
+.form label{font-size:15px}.form input,.form select,.form textarea{font-size:16px}
+@media (min-width:1600px){body{font-size:18.5px}.card p,.step p{font-size:17.5px}.ticks{font-size:17px}.card h3,.step h3{font-size:22px}.shead p{font-size:19.5px}.hero .lead{font-size:21.5px}.qa summary{font-size:18.5px}}
+@media (max-width:1180px){.nav>a,.nav .dd>button{font-size:15px}}
