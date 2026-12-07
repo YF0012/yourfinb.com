@@ -301,3 +301,6 @@ table.tbl{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
 .steps{isolation:isolate}.steps::before{z-index:0}.step{z-index:1}
 .step:last-child .n{background:var(--lime);color:var(--forest)}
 .sec.pale .panel.note-box,.note-box{background:#EDF6EE;border-color:#D3E8D6}
+.form-msg:empty{display:none}
+.hero .chip.fill{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.hero h1{font-size:clamp(34px,4.2vw,54px)}

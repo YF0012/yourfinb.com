@@ -291,3 +291,16 @@ table.tbl{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
 .sec:not(.dark):not(.deep) .list-lines li{border-color:var(--line)}
 .big-cards .card b{display:block;font:800 24px/1.15 var(--sans);color:#fff;margin:6px 0 6px}
 .big-cards .card small{font-size:12px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.06em}
+.more{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.split .shead{margin-bottom:20px}
+.split>*,.faq>*,.shead>*,.grid>*,.hero-grid>*{min-width:0}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl.compact{min-width:0}
+.split h2{font-size:clamp(26px,2.8vw,38px);margin-bottom:18px}
+@media (max-width:560px){.fab{width:50px;height:50px;right:14px;bottom:14px}.fab svg{width:25px;height:25px}}
+.steps{isolation:isolate}.steps::before{z-index:0}.step{z-index:1}
+.step:last-child .n{background:var(--lime);color:var(--forest)}
+.sec.pale .panel.note-box,.note-box{background:#EDF6EE;border-color:#D3E8D6}
+.form-msg:empty{display:none}
+.hero .chip.fill{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.hero h1{font-size:clamp(34px,4.2vw,54px)}
