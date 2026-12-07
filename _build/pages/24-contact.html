@@ -1,0 +1,48 @@
+<!--
+path: /contact/
+title: Contact YourFinB
+description: Book a free 30-minute accounting review, request a proposal or ask a question. Call +1 914-386-2264, email info@yourfinb.com or send us a note.
+nav: contact
+cta: default
+-->
+<section class="hero"><div class="wrap"><div class="hero-grid"><div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Contact</nav>
+  <h1>Contact YourFinB</h1>
+  <p class="lead">Book a free 30-minute accounting review, request a proposal or ask a question. We review your close, reconciliations and reporting on a screen share and send a written list of recommendations, whether or not you engage us.</p>
+  <div class="hero-btns"><a class="btn btn-lime" href="{{CAL}}" target="_blank" rel="noopener">Pick a time on our calendar</a><a class="btn btn-ghost-w" href="{{WA}}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</div>
+<dl class="kv"><div><dt>Phone</dt><dd><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></dd></div><div><dt>Calls</dt><dd>Scheduled in your time zone</dd></div><div><dt>Replies</dt><dd>Within one business day</dd></div></dl>
+</div></div></section>
+
+<section class="sec"><div class="wrap split">
+  <div>
+    <div class="prose"><h2>Or send us a note</h2><p>Tell us about your portfolio and we'll reply with a time for your free review.</p></div>
+    <form class="form" id="enquiry" novalidate>
+      <label>Name<input type="text" name="Name" autocomplete="name" required></label>
+      <label>Work email<input type="email" name="Email" autocomplete="email" required></label>
+      <label>Company<input type="text" name="Company" autocomplete="organization"></label>
+      <label>Country<select name="Country">
+        <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Europe</option><option>Other</option>
+      </select></label>
+      <label>Accounting software<select name="Accounting software">
+        <option>AppFolio</option><option>Yardi Breeze</option><option>Yardi Voyager</option><option>Buildium</option><option>Rent Manager</option><option>Entrata</option><option>RealPage</option><option>MRI</option><option>Propertyware</option><option>ResMan</option><option>QuickBooks</option><option>Xero</option><option>Other</option>
+      </select></label>
+      <label>Portfolio size<select name="Portfolio size">
+        <option>Under 10 properties</option><option>10–49 properties</option><option>50–199 properties</option><option>200+ properties</option>
+      </select></label>
+      <label>What do you need help with?<textarea name="What do you need help with"></textarea></label>
+      <div><button class="btn btn-dark" type="submit">Send</button></div>
+      <p class="form-msg" role="status"></p>
+      <p class="note">Submitting opens your email app with your request addressed to {{EMAIL}}.</p>
+    </form>
+  </div>
+  <div class="panel">
+    <h3>Where to find us</h3>
+    <p><b>YourFinB LLC</b><br>30 N Gould St, Ste N, Sheridan, WY 82801, USA</p>
+    <p>We are a remote-first team: most work happens by email, Teams or Slack and video call. Our accounting team works from our office in Vadodara, India.</p>
+    <p><b>Phone</b><br><a href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p>
+    <p><b>Email</b><br><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+    <p><b>Book</b><br><a href="{{CAL}}" target="_blank" rel="noopener">cal.com/your-finb/30min</a></p>
+    <p><b>WhatsApp</b><br><a href="{{WA}}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+  </div>
+</div></section>
