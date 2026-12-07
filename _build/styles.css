@@ -495,3 +495,11 @@ body{font-size:17.5px}
 .orb-core{box-shadow:0 0 0 8px rgba(255,255,255,.12),0 24px 48px -18px rgba(0,0,0,.6)}
 .orb-core span,.orb-arm a em{color:var(--forest)}
 .orb-arm a:hover{background:var(--forest);color:#fff}.orb-arm a:hover em{color:#fff}
+/* orbit: flat, no shadows or glows */
+.orb-core{box-shadow:none}
+.orb-arm a{box-shadow:none}
+.orb-ring.r2{animation:none}
+.hero:has(.orb-wrap) .orb{display:none}
+.hero:has(.orb-wrap){background:var(--forest)}
+.hero:has(.orb-wrap)::after{content:none}
+.hero:has(.orb-wrap) .pill{background:#fff;color:var(--forest)}
