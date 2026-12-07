@@ -441,7 +441,6 @@ body{font-size:17.5px}
 .team .member:hover .ph.photo::after{transform:rotate(-8deg) scale(1.08)}
 .team .member::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(144,238,144,.28),transparent 70%);pointer-events:none}
 .team.founder .member .ph.photo::after{width:58px;height:58px}
-/* natural photos: no tint overlay or badge */
-.team .member .ph.photo::before,.team .member .ph.photo::after{content:none}
 .team.founder .member .ph.photo{box-shadow:none}
 .team.founder .member::after{content:none}.team.founder .ph.photo img{filter:none}
+.team.founder .member .ph.photo::before{content:none}
