@@ -35,7 +35,7 @@ WHY = [
 b = ('<section class="hhero"><div class="hhero-t"><h1>Accounting for US real estate owners and property managers</h1>'
      '<p>Property accounting, multi-entity books and controller support, done inside your Yardi, AppFolio or QuickBooks by a CA-led team that works only on real estate.</p>'
      '<div class="btns">%s%s</div></div>'
-     '<div class="hhero-i"><img src="/assets/img/hero-home.webp" alt="Looking up at a modern glass office building" width="1400" height="933" fetchpriority="high"></div></section>') % (
+     '<div class="hhero-i"><img src="/assets/img/hero-home-pillar.webp" alt="Looking up at a modern office building with a concrete pillar and lit windows" width="1002" height="958" fetchpriority="high"></div></section>') % (
     btn('Book a consultation', CAL), btn('See what we do', '/solutions/', 'ow'))
 
 b += sec('<div class="two"><p class="lead-serif">We run property accounting, CAM and multi-entity reporting for US real estate portfolios of any size, from a handful of buildings to large multi-entity groups.</p>'
