@@ -98,7 +98,11 @@ def highlight(path, body):
     a = body.find('<h1'); b = body.find('</h1>', a)
     if a < 0 or b < 0 or ph not in body[a:b]:
         MISSING_HL.append(path); return body
-    h = body[a:b].replace(ph, '<mark class="hl">%s</mark>' % ph, 1)
+    h = body[a:b]
+    k = h.find(ph) + len(ph)
+    while k < len(h) and h[k] in ',.;:!?': k += 1  # keep trailing punctuation with the last word
+    j = h.find(ph)
+    h = h[:j] + '<mark class="hl">%s</mark>' % h[j:k] + h[k:]
     return body[:a] + words(h) + body[b:]
 
 def words(h):
@@ -118,11 +122,45 @@ def words(h):
     tag = tag[:-1] + ' style="--n:%d">' % n if 'style=' not in tag else tag
     return tag + ''.join(out)
 
+# Photo on the right side of banners that have no fact panel
+PIC = {
+ '/about/': ('about-office', 'Bright open-plan office with a long meeting table'),
+ '/how-we-work/': ('desk-notes', 'Accountant making notes at a desk'),
+ '/contact/': ('handshake', 'Two people shaking hands'),
+ '/data-protection/': ('signing', 'Signing a confidentiality agreement'),
+ '/insights/': ('laptop-report', 'Laptop showing a financial report'),
+ '/insights/how-cam-reconciliations-work/': ('papers-calc', 'Statements and a calculator on a desk'),
+ '/insights/cre-financial-reporting-owners-lenders/': ('laptop-report', 'Laptop showing a financial report'),
+ '/insights/tenant-improvements-landlord-accounting/': ('signing', 'Reviewing a lease document'),
+ '/insights/month-end-close-checklist/': ('desk-notes', 'Working through a checklist at a desk'),
+ '/insights/multi-property-multi-entity-accounting/': ('dashboard', 'Financial dashboard on a screen'),
+ '/insights/when-to-outsource-property-accounting/': ('about-office', 'Modern office'),
+ '/insights/common-yardi-accounting-mistakes/': ('forms-calc', 'Accounting forms and a calculator'),
+ '/insights/sample-reporting-package/': ('dashboard', 'Financial dashboard on a screen'),
+ '/insights/property-level-month-end-close/': ('papers-calc', 'Statements and a calculator on a desk'),
+ '/insights/sample-cam-reconciliation/': ('forms-calc', 'Statements and a calculator'),
+ '/case-studies/': ('towers-blue', 'Glass office towers against a blue sky'),
+ '/case-studies/multi-entity-commercial-portfolio/': ('case-multi', 'Commercial office buildings'),
+ '/case-studies/property-accounting-and-cam/': ('case-cam', 'Commercial property'),
+ '/case-studies/refinancing-support/': ('case-refi', 'City skyline'),
+}
+
+def add_pic(path, body):
+    if path not in PIC: return body
+    a = body.find('<section class="hero"><div class="wrap">')
+    if a < 0 or 'hero-grid' in body[a:body.find('</section>', a)]: return body
+    a2 = a + len('<section class="hero"><div class="wrap">')
+    b = body.find('</div></section>', a2)
+    img, alt = PIC[path]
+    fig = ('<figure class="hero-pic"><img src="/assets/img/%s.webp" alt="%s" width="1000" height="667" '
+           'fetchpriority="high" decoding="async"></figure>' % (img, alt))
+    return body[:a2] + '<div class="hero-grid pic"><div>' + body[a2:b] + '</div>' + fig + '</div>' + body[b:]
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
     desc = e(p['description'])
-    body = highlight(path, p['body']) + (CTA if p.get('cta', True) else '')
+    body = add_pic(path, highlight(path, p['body'])) + (CTA if p.get('cta', True) else '')
     head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
