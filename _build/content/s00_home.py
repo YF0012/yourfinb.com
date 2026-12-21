@@ -60,7 +60,7 @@ b += sec('<div class="two"><div><h2>We work in the software you already use</h2>
          '<p class="sw-list"><a class="ul" href="/software/yardi/">Yardi Breeze and Voyager</a>, <a class="ul" href="/software/appfolio/">AppFolio</a>, '
          '<a class="ul" href="/software/quickbooks/">QuickBooks Online</a>, <a class="ul" href="/software/xero/">Xero</a> and <a class="ul" href="/software/sage-intacct/">Sage Intacct</a>. '
          'Also Buildium, Rent Manager, Entrata, RealPage, MRI, Propertyware, ResMan, NetSuite and Zoho Books.</p></div>'
-         '<div class="photo"><img src="/assets/img/software.webp" alt="Modern office building" width="1100" height="733" loading="lazy"></div></div>', 'bg-grey')
+         '<div class="photo"><img src="/assets/img/building-evening.webp" alt="Modern glass office building at dusk with street lights" width="969" height="717" loading="lazy"></div></div>', 'bg-grey')
 
 TZ = ('<div class="tzc" id="tzclock" data-in-start="13" data-in-end="22" aria-live="off">'
       '<div class="tzc-head"><span class="tzc-dot"></span><span class="tzc-status">Working hours that overlap the US business day</span></div>'
