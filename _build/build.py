@@ -6,7 +6,7 @@ a list of lib.page(...) dicts). Components live in _build/lib.py.
 Output: <path>/index.html at the repo root, plus sitemap.xml, robots.txt and vercel.json redirects.
 Run:  python3 _build/build.py
 """
-import os, sys, json, html, hashlib, importlib, shutil
+import os, re, sys, json, html, hashlib, importlib, shutil
 
 B = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(B)
@@ -99,7 +99,24 @@ def highlight(path, body):
     if a < 0 or b < 0 or ph not in body[a:b]:
         MISSING_HL.append(path); return body
     h = body[a:b].replace(ph, '<mark class="hl">%s</mark>' % ph, 1)
-    return body[:a] + h + body[b:]
+    return body[:a] + words(h) + body[b:]
+
+def words(h):
+    # wrap each word of the H1 in a span so it can be revealed one by one
+    gt = h.index('>') + 1
+    parts = re.split(r'(<[^>]+>)', h[gt:])
+    n = 0; out = []
+    for part in parts:
+        if part.startswith('<'):
+            out.append(part); continue
+        for tok in re.split(r'(\s+)', part):
+            if tok and not tok.isspace():
+                out.append('<span class="w" style="--i:%d">%s</span>' % (n, tok)); n += 1
+            else:
+                out.append(tok)
+    tag = h[:gt]
+    tag = tag[:-1] + ' style="--n:%d">' % n if 'style=' not in tag else tag
+    return tag + ''.join(out)
 
 def render(p):
     path = p['path']
