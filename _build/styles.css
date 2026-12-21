@@ -380,3 +380,9 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 @media (min-width:861px){.hhero{grid-template-columns:56fr 44fr}}
 .hhero-i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(10,27,47,.55) 14%,rgba(10,27,47,0) 38%);pointer-events:none}
 @media (max-width:860px){.hhero-i::after{background:linear-gradient(180deg,var(--navy) 0%,rgba(10,27,47,0) 30%)}}
+/* soft architectural grid background on plain white sections, all pages */
+.sec:not(.bg-beige):not(.bg-grey):not(.bg-navy),.strip{background-color:#fbfbf8;background-image:linear-gradient(rgba(10,27,47,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,27,47,.045) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.bg-beige,.bg-grey{background-image:radial-gradient(rgba(10,27,47,.07) 1px,transparent 1.2px);background-size:22px 22px}
+.sc,.form,.plans,.person,table,.rows>div,.side .sc{background-color:#fff}
+.rows>div{padding-left:20px;padding-right:20px}
+.sec:has(.art):not(.bg-beige):not(.bg-grey):not(.bg-navy){background-image:linear-gradient(rgba(10,27,47,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(10,27,47,.022) 1px,transparent 1px)}
