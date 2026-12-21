@@ -536,3 +536,16 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 @media (max-width:600px){.wa{right:14px;bottom:14px}.wa-lb{display:none}.wa-btn{padding:0 7px;height:52px}}
 @media (prefers-reduced-motion:reduce){.wa-ic::after,.wa-panel,.wa-hint{animation:none}}
 @media print{.wa{display:none}}
+/* Home "software" section: photo fills the right side, fades into the grey background */
+@media (min-width:861px){
+ .sw-sec{position:relative;overflow:hidden}
+ .sw-sec .wrap{min-height:520px;display:flex;align-items:center}
+ .sw-sec .two{display:block;width:100%}
+ .sw-sec .two>div:first-child{max-width:calc(54vw - var(--g) - 40px)}
+ .sw-sec .photo{position:absolute;top:0;right:0;bottom:0;width:46%;border-radius:0}
+ .sw-sec .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--grey) 0%,rgba(239,240,244,0) 30%)}
+}
+@media (max-width:860px){
+ .sw-sec{overflow:hidden}.sw-sec .photo{width:100vw;margin:28px 0 -64px calc(50% - 50vw);border-radius:0;position:relative;aspect-ratio:4/3}
+ .sw-sec .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--grey) 0%,rgba(239,240,244,0) 22%)}
+}
