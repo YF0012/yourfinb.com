@@ -160,6 +160,19 @@ def add_pic(path, body):
     b = body.find('</div></section>', a2)
     return body[:a2] + '<div class="hero-grid pic"><div>' + body[a2:b] + '</div>' + fig + '</div>' + body[b:]
 
+NO_POPUP = ('/contact/', '/software/yardi/breeze-health-check/', '/privacy-policy/', '/terms-of-use/', '/data-protection/', '/sitemap/', '/404/')
+
+def popup():
+    return ('<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>'
+            '<div class="pop-box"><button class="pop-x" type="button" aria-label="Close">&times;</button>'
+            '<div class="pop-img"><div class="pop-paper"><img src="/assets/img/sample-report.webp" alt="First page of the sample monthly reporting package" width="760" height="591" loading="lazy"></div></div>'
+            '<div class="pop-body"><span class="pop-eye">Free sample</span>'
+            '<h2 id="pop-t">See what your monthly owner report could look like</h2>'
+            '<p>Download our sample monthly reporting package for a fictional property: commentary, income statement against budget, rent roll, receivables, bank reconciliation and close sign-off.</p>'
+            '<div class="pop-btns"><a class="btn btn-green" href="/assets/samples/yourfinb-sample-reporting-package.pdf" target="_blank" rel="noopener" data-pop-go>Download the sample (PDF)</a>'
+            '<a class="btn btn-on" href="%s" target="_blank" rel="noopener" data-pop-go>Book a consultation</a></div>'
+            '<button class="pop-no" type="button">No thanks</button></div></div></div>') % CAL
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
@@ -179,7 +192,7 @@ def render(p):
             '</head><body><div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
             '<img src="/assets/logo-white.svg?v=1" width="229" height="69" alt=""></span><span class="splash-bar"></span></div></div>') % (
         e(title), desc, SITE, path, e(title), desc, SITE, path, SITE, VER)
-    page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer()
+    page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer() + ('' if p['path'] in NO_POPUP else popup())
                  + '<script src="/assets/site.js?v=%s" defer></script></body></html>' % VER)
     out = os.path.join(ROOT, '404.html') if path == '/404/' else (
         os.path.join(ROOT, 'index.html') if path == '/' else os.path.join(ROOT, path.strip('/'), 'index.html'))
