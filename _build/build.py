@@ -173,6 +173,25 @@ def popup():
             '<a class="btn btn-on" href="%s" target="_blank" rel="noopener" data-pop-go>Book a consultation</a></div>'
             '<button class="pop-no" type="button">No thanks</button></div></div></div>') % CAL
 
+WA_ICON = ('<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 10 5.1 16 5.1s11 4.8 11 10.7-5 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>')
+CHAT_TOPICS = ['Get a quote for monthly property accounting', 'Help with Yardi, AppFolio or QuickBooks',
+               'CAM reconciliation', 'Books are behind and need a clean-up', 'Something else']
+
+def chat():
+    t = ''.join('<button type="button" class="wa-opt" data-msg="%s">%s</button>' % (x, x) for x in CHAT_TOPICS)
+    return ('<div class="wa" id="wa">'
+            '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB on WhatsApp" hidden>'
+            '<div class="wa-head"><img src="/assets/team/hritik-dang.webp?v=2" alt="" width="44" height="44">'
+            '<div><b>CA Hritik Dang</b><span>YourFinB &middot; replies on WhatsApp</span></div>'
+            '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
+            '<div class="wa-body"><div class="wa-msg">Hi there 👋<br>How can we help with your real estate accounting? Pick a topic or type your question.</div>'
+            '<div class="wa-opts">%s</div></div>'
+            '<form class="wa-form"><input type="text" name="m" placeholder="Type your message" aria-label="Your message" autocomplete="off">'
+            '<button type="submit" aria-label="Send on WhatsApp">&#10148;</button></form>'
+            '<p class="wa-note">Opens WhatsApp with your message ready to send to %s.</p></div>'
+            '<span class="wa-hint" id="wa-hint" hidden>Questions? Chat with us</span>'
+            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel">%s</button></div>') % (t, PHONE, WA_ICON)
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
@@ -192,7 +211,7 @@ def render(p):
             '</head><body><div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
             '<img src="/assets/logo-white.svg?v=1" width="229" height="69" alt=""></span><span class="splash-bar"></span></div></div>') % (
         e(title), desc, SITE, path, e(title), desc, SITE, path, SITE, VER)
-    page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer() + ('' if p['path'] in NO_POPUP else popup())
+    page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer() + ('' if p['path'] in NO_POPUP else popup()) + chat()
                  + '<script src="/assets/site.js?v=%s" defer></script></body></html>' % VER)
     out = os.path.join(ROOT, '404.html') if path == '/404/' else (
         os.path.join(ROOT, 'index.html') if path == '/' else os.path.join(ROOT, path.strip('/'), 'index.html'))

@@ -79,4 +79,18 @@
       document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8&&performance.now()>6000)open()});
     }
   }
+  // WhatsApp chat
+  var wa=document.getElementById('wa');
+  if(wa){
+    var NUM='19143862264',panel=document.getElementById('wa-panel'),wbtn=document.getElementById('wa-btn'),hint=document.getElementById('wa-hint');
+    var go=function(msg){var t=(msg||'').trim()||'Hi YourFinB';t+='\n\n(Sent from '+document.title.split(' | ')[0]+' page: '+location.href+')';
+      window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank','noopener')};
+    var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;var i=panel.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
+    wbtn.addEventListener('click',function(){setOpen(panel.hidden)});
+    panel.querySelector('.wa-x').addEventListener('click',function(){setOpen(false);wbtn.focus()});
+    panel.querySelectorAll('.wa-opt').forEach(function(b){b.addEventListener('click',function(){go('Hi YourFinB, I would like to ask about: '+b.getAttribute('data-msg')+'.')})});
+    panel.querySelector('.wa-form').addEventListener('submit',function(e){e.preventDefault();var v=this.m.value;go(v);this.m.value=''});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
+    try{if(!sessionStorage.getItem('yfb-wa-hint')){setTimeout(function(){if(panel.hidden){hint.hidden=false;sessionStorage.setItem('yfb-wa-hint','1');setTimeout(function(){hint.hidden=true},7000)}},9000)}}catch(e){}
+  }
 })();
