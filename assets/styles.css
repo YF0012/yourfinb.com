@@ -376,3 +376,7 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
  .hero.has-pic .hero-pic::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(10,27,47,.55) 14%,rgba(10,27,47,0) 38%)}
  .hero.has-pic .hero-pic:hover img{transform:none}
 }
+/* home banner: photo blends into navy like the other banners */
+@media (min-width:861px){.hhero{grid-template-columns:56fr 44fr}}
+.hhero-i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(10,27,47,.55) 14%,rgba(10,27,47,0) 38%);pointer-events:none}
+@media (max-width:860px){.hhero-i::after{background:linear-gradient(180deg,var(--navy) 0%,rgba(10,27,47,0) 30%)}}
