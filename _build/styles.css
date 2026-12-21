@@ -41,7 +41,7 @@ p{margin:0 0 1em}
 .hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eceae4}
 .hdr .wrap{display:flex;align-items:center;gap:32px;height:76px}
 .brand{flex:none;display:flex;align-items:center}
-.brand img{height:44px;width:auto;max-width:none}
+.brand img{height:50px;width:auto;max-width:none}
 .nav{display:flex;flex:1;align-items:center;justify-content:space-between;gap:18px;margin:0 clamp(16px,3vw,64px);font-size:14.5px;white-space:nowrap;font-weight:600}
 @media (max-width:1279px){.nav{margin:0 4px;gap:12px}.hdr .wrap{gap:20px}}
 .hdr .btn{flex:none}
@@ -399,7 +399,7 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .hdr .brand img{animation:logoIn .8s cubic-bezier(.2,.7,.2,1) both}
 .hdr .brand::after{content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 45%,rgba(190,255,225,.9) 50%,rgba(255,255,255,.95) 55%,transparent 70%) no-repeat;background-size:250% 100%;background-position:150% 0;
- -webkit-mask:url(/assets/logo-132.png) left center/contain no-repeat;mask:url(/assets/logo-132.png) left center/contain no-repeat;
+ -webkit-mask:url(/assets/logo.svg?v=1) left center/contain no-repeat;mask:url(/assets/logo.svg?v=1) left center/contain no-repeat;
  animation:logoFlash 1.3s ease-in-out .55s both}
 .hdr .brand:hover::after{animation:logoFlash 1s ease-in-out}
 @keyframes logoIn{from{opacity:0}to{opacity:1}}
@@ -414,7 +414,7 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .splash-logo img{display:block;height:clamp(64px,9vw,96px);width:auto}
 .splash-logo::after{content:"";position:absolute;inset:0;
  background:linear-gradient(105deg,transparent 28%,#3fd6a2 42%,#eafff6 50%,#3fd6a2 58%,transparent 72%) no-repeat;background-size:250% 100%;background-position:150% 0;
- -webkit-mask:url(/assets/logo-white-138.png) center/contain no-repeat;mask:url(/assets/logo-white-138.png) center/contain no-repeat;
+ -webkit-mask:url(/assets/logo-white.svg?v=1) center/contain no-repeat;mask:url(/assets/logo-white.svg?v=1) center/contain no-repeat;
  animation:logoFlash .8s ease-in-out .35s both}
 .splash-bar{display:block;width:200px;height:2px;background:rgba(255,255,255,.14);overflow:hidden;position:relative;border-radius:2px}
 .splash-bar::after{content:"";position:absolute;inset:0;background:#34a88a;transform-origin:left;animation:splashBar 1.15s cubic-bezier(.6,0,.3,1) both}
