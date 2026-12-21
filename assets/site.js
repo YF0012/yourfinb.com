@@ -17,4 +17,18 @@
     location.href='mailto:info@yourfinb.com?subject='+encodeURIComponent('Consultation request: '+(d.get('Company name')||d.get('Name')||''))+'&body='+encodeURIComponent(lines.join('\n'));
     var t=document.getElementById('sent');if(t)t.hidden=false;
   });
+  // scroll reveal
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var GRID='.cards,.team4,.plans,.steps,.rg,.dash,.groups,.rows,.links,.rel,.sw-list,.why,.facts,.two,.fgrid,.checks,.proj';
+    var els=document.querySelectorAll('main section:not(.hero):not(.hhero) .wrap>*,main .art>*,'+GRID.split(',').map(function(g){return 'main section:not(.hero):not(.hhero) '+g+'>*'}).join(','));
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    Array.prototype.forEach.call(els,function(el){
+      if(el.matches(GRID)||el.closest('.ftr,form')||el.tagName==='SCRIPT')return;
+      var p=el.parentNode,i=0,s=el;while((s=s.previousElementSibling))if(s.classList.contains('rv'))i++;
+      el.classList.add('rv');el.style.setProperty('--d',Math.min(i,6)*90+'ms');io.observe(el);
+    });
+    // safety net: anything already scrolled past (fast scroll, jump links) is shown at once
+    var tk=0;function sweep(){tk=0;var h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<h){el.classList.add('in');io.unobserve(el)}})}
+    addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(sweep)},{passive:true});addEventListener('resize',sweep);
+  }
 })();
