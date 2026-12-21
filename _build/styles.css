@@ -444,3 +444,24 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .ftr .addrs .addr small{color:#93a9a2}
 .side .addrs .addr{color:var(--muted);padding:12px 14px;background:var(--beige);border-left:3px solid var(--green)}
 .side .addrs .addr small{color:var(--label)}
+/* live US-India clock */
+.tzc{margin-top:28px;max-width:440px;background:#fff;border:1px solid var(--card);border-radius:4px;padding:22px 22px 18px}
+.tzc-head{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.tzc-dot{width:9px;height:9px;border-radius:50%;background:#b8bec8;flex:none}
+.tzc.on .tzc-dot{background:#22a06b;box-shadow:0 0 0 0 rgba(34,160,107,.5);animation:tzPulse 2s infinite}
+@keyframes tzPulse{70%{box-shadow:0 0 0 9px rgba(34,160,107,0)}100%{box-shadow:0 0 0 0 rgba(34,160,107,0)}}
+.tzc-times{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 18px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tzc-times small{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--label);font-weight:600}
+.tzc-times b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink);line-height:1.2;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tzc-times span{font-size:12.5px;color:var(--muted)}
+.tzc-bar{position:relative;height:14px;margin-top:4px}
+.tzc-track{position:absolute;inset:0;background:#eef0f3;border-radius:3px;overflow:hidden}
+.tzc-track i{position:absolute;top:0;bottom:0}
+.tzc-track .b-us{background:#c9d3e1}.tzc-track .b-in{background:#a8dcc4;top:50%}.tzc-track .b-ov{background:var(--green);opacity:.85}
+.tzc-now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--navy);margin-left:-1px;transition:left .6s}
+.tzc-now::after{content:"Now";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;color:var(--navy);font-style:normal}
+.tzc-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.tzc-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin-top:12px}
+.tzc-key span{display:inline-flex;align-items:center;gap:6px}.tzc-key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.k-us{background:#c9d3e1}.k-in{background:#a8dcc4}.k-ov{background:var(--green)}
+.tzc-you{font-size:12px;color:var(--muted);margin:10px 0 0}.tzc-you:empty{display:none}

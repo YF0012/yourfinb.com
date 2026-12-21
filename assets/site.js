@@ -31,4 +31,34 @@
     var tk=0;function sweep(){tk=0;var h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<h){el.classList.add('in');io.unobserve(el)}})}
     addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(sweep)},{passive:true});addEventListener('resize',sweep);
   }
+  // live US-India clock on the Home page
+  var tz=document.getElementById('tzclock');
+  if(tz){
+    var IS=+tz.getAttribute('data-in-start'),IE=+tz.getAttribute('data-in-end'); // India team hours, IST, Mon-Fri
+    var fmt=function(z,o){return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:z},o))};
+    var parts=function(z,d){var p={};fmt(z,{hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short'}).formatToParts(d).forEach(function(x){p[x.type]=x.value});return p};
+    var hm=function(h){h=((h%24)+24)%24;var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm==60){hh=(hh+1)%24;mm=0}var ap=hh<12?'AM':'PM',h12=hh%12||12;return h12+(mm?':'+(mm<10?'0':'')+mm:'')+' '+ap};
+    var track=tz.querySelector('.tzc-track'),now=tz.querySelector('.tzc-now'),st=tz.querySelector('.tzc-status'),you=tz.querySelector('.tzc-you');
+    function offsetHours(z,d){var p=parts(z,d);var u=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute);return (u-Math.floor(d.getTime()/60000)*60000)/3600000}
+    function band(a,b,cls){var out='';a=((a%24)+24)%24;b=((b%24)+24)%24;var seg=a<b?[[a,b]]:[[a,24],[0,b]];seg.forEach(function(s){out+='<i class="'+cls+'" style="left:'+(s[0]/24*100)+'%;width:'+((s[1]-s[0])/24*100)+'%"></i>'});return out}
+    function tick(){
+      var d=new Date();
+      tz.querySelectorAll('[data-tz]').forEach(function(el){el.textContent=fmt(el.getAttribute('data-tz'),{hour:'numeric',minute:'2-digit'}).format(d)});
+      tz.querySelectorAll('[data-day]').forEach(function(el){el.textContent=fmt(el.getAttribute('data-day'),{weekday:'long',month:'short',day:'numeric'}).format(d)});
+      var diff=offsetHours('Asia/Kolkata',d)-offsetHours('America/New_York',d); // IST minus ET
+      var inS=IS-diff,inE=IE-diff; // India hours expressed in ET
+      var ov='',run=-1;for(var q=0;q<=96;q++){var h=q/4,inUS=h>=9&&h<17,ih2=((h+diff)%24+24)%24,inIN=ih2>=IS&&ih2<IE,both=q<96&&inUS&&inIN;
+        if(both&&run<0)run=h;if(!both&&run>=0){ov+=band(run,h,'b-ov');run=-1}}
+      track.innerHTML=band(9,17,'b-us')+band(inS,inE,'b-in')+ov;
+      var e=parts('America/New_York',d);tz.setAttribute('data-ov',ov?'1':'0');now.style.left=((+e.hour%24)+(+e.minute)/60)/24*100+'%';
+      var i=parts('Asia/Kolkata',d),ih=(+i.hour%24)+(+i.minute)/60,wk=['Sat','Sun'].indexOf(i.weekday)<0;
+      var on=wk&&ih>=IS&&ih<IE;tz.classList.toggle('on',on);
+      var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(i.weekday),when;
+      if(wk&&ih<IS)when='today';else if(wd>=1&&wd<=4)when='tomorrow';else when='on Monday';
+      st.textContent=on?'Our team is at work right now':'Our team is offline · back '+when+' at '+hm(IS)+' IST ('+hm(inS)+' ET)';
+      var me=Intl.DateTimeFormat().resolvedOptions().timeZone;
+      you.textContent=(me&&me!=='America/New_York'&&me!=='Asia/Kolkata')?'Your time: '+fmt(me,{hour:'numeric',minute:'2-digit'}).format(d)+' ('+me.split('/').pop().replace(/_/g,' ')+')':'';
+    }
+    tick();setInterval(tick,15000);
+  }
 })();

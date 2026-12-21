@@ -62,7 +62,15 @@ b += sec('<div class="two"><div><h2>We work in the software you already use</h2>
          'Also Buildium, Rent Manager, Entrata, RealPage, MRI, Propertyware, ResMan, NetSuite and Zoho Books.</p></div>'
          '<div class="photo"><img src="/assets/img/software.webp" alt="Modern office building" width="1100" height="733" loading="lazy"></div></div>', 'bg-grey')
 
-b += sec('<div class="two side"><h2>Why clients work with us</h2><div class="why">%s</div></div>'
+TZ = ('<div class="tzc" id="tzclock" data-in-start="13" data-in-end="22" aria-live="off">'
+      '<div class="tzc-head"><span class="tzc-dot"></span><span class="tzc-status">Working hours that overlap the US business day</span></div>'
+      '<div class="tzc-times"><div><small>New York</small><b data-tz="America/New_York">&nbsp;</b><span data-day="America/New_York"></span></div>'
+      '<div><small>Our India office</small><b data-tz="Asia/Kolkata">&nbsp;</b><span data-day="Asia/Kolkata"></span></div></div>'
+      '<div class="tzc-bar" aria-hidden="true"><div class="tzc-track"></div><i class="tzc-now"></i></div>'
+      '<div class="tzc-scale" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>'
+      '<div class="tzc-key"><span><i class="k-us"></i>US business day (ET)</span><span><i class="k-in"></i>Our team at work</span><span><i class="k-ov"></i>Both working</span></div>'
+      '<p class="tzc-you"></p></div>')
+b += sec('<div class="two side"><div><h2>Why clients work with us</h2>' + TZ + '</div><div class="why">%s</div></div>'
          % ''.join('<div><h3>%s</h3><p>%s</p></div>' % x for x in WHY))
 
 b += ('<section class="sec bg-navy"><div class="wrap"><h2>How an engagement starts</h2>'
