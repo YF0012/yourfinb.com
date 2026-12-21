@@ -317,3 +317,4 @@ tr.s td{background:var(--beige);color:var(--ink);font-weight:600}
 @media (max-width:860px){.art.ct,.two.founder{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.team4{grid-template-columns:1fr}}
 @media print{.hdr,.cta,.ftr,.side,.fab{display:none!important}.hero{background:#fff;color:#000}.hero::before{display:none}.hero h1,.hero .lead,.crumbs{color:#000}.art{grid-template-columns:1fr}}
+.bg-grey .form,.bg-grey .sc{background:#fff}

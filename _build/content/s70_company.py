@@ -95,7 +95,7 @@ side = ('<aside class="side"><div class="sc top"><h3>Prefer to pick a time?</h3>
            dash(['A reply within one business day', "Discussed in confidence; we're happy to sign an NDA before detailed conversations", 'No obligation'], top=True)))
 ct = hero([('Home', '/'), ('Contact', '')], 'Book a confidential consultation',
           "Tell us about your portfolio, entities and systems. We'll come back with an honest view of how we could help and what it would cost.", buttons=False)
-ct += '<section class="sec"><div class="wrap art ct">%s%s</div></section>' % (form, side)
+ct += '<section class="sec bg-grey"><div class="wrap art ct">%s%s</div></section>' % (form, side)
 
 PAGES = [
     page('/about/', 'About YourFinB', 'A real estate finance team led by Chartered Accountant Hritik Dang, working inside your systems with a preparer and reviewer on every close.', 'about', about),
