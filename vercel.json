@@ -1,0 +1,164 @@
+{
+ "redirects": [
+  {
+   "source": "/services",
+   "destination": "/solutions/",
+   "permanent": true
+  },
+  {
+   "source": "/property-management-accounting",
+   "destination": "/industries/property-management-companies/",
+   "permanent": true
+  },
+  {
+   "source": "/commercial-real-estate-accounting",
+   "destination": "/industries/commercial-real-estate/",
+   "permanent": true
+  },
+  {
+   "source": "/cam-reconciliation",
+   "destination": "/solutions/cam-reconciliation/",
+   "permanent": true
+  },
+  {
+   "source": "/outsourced-property-accountants",
+   "destination": "/solutions/outsourced-property-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/why-outsource",
+   "destination": "/insights/when-to-outsource-property-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/partners",
+   "destination": "/solutions/white-label-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/software/yardi-breeze",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/software/yardi-voyager",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/software/buildium-rent-manager-quickbooks-xero",
+   "destination": "/software/quickbooks/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/portfolio-accounting",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/multi-entity-controls",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/financial-operations",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/cam-reconciliation",
+   "destination": "/case-studies/property-accounting-and-cam/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/lease-accounting",
+   "destination": "/case-studies/property-accounting-and-cam/",
+   "permanent": true
+  },
+  {
+   "source": "/clients",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services/",
+   "destination": "/solutions/",
+   "permanent": true
+  },
+  {
+   "source": "/property-management-accounting/",
+   "destination": "/industries/property-management-companies/",
+   "permanent": true
+  },
+  {
+   "source": "/commercial-real-estate-accounting/",
+   "destination": "/industries/commercial-real-estate/",
+   "permanent": true
+  },
+  {
+   "source": "/cam-reconciliation/",
+   "destination": "/solutions/cam-reconciliation/",
+   "permanent": true
+  },
+  {
+   "source": "/outsourced-property-accountants/",
+   "destination": "/solutions/outsourced-property-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/why-outsource/",
+   "destination": "/insights/when-to-outsource-property-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/partners/",
+   "destination": "/solutions/white-label-accounting/",
+   "permanent": true
+  },
+  {
+   "source": "/software/yardi-breeze/",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/software/yardi-voyager/",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/software/buildium-rent-manager-quickbooks-xero/",
+   "destination": "/software/quickbooks/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/portfolio-accounting/",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/multi-entity-controls/",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/financial-operations/",
+   "destination": "/case-studies/multi-entity-commercial-portfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/cam-reconciliation/",
+   "destination": "/case-studies/property-accounting-and-cam/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/lease-accounting/",
+   "destination": "/case-studies/property-accounting-and-cam/",
+   "permanent": true
+  },
+  {
+   "source": "/clients/",
+   "destination": "/",
+   "permanent": true
+  }
+ ]
+}
