@@ -405,3 +405,33 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 @keyframes logoIn{from{opacity:0}to{opacity:1}}
 @keyframes logoFlash{from{background-position:150% 0}to{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.hdr .brand img,.hdr .brand::after{animation:none}.hdr .brand::after{display:none}}
+/* ---------- opening screen: logo flash on navy, shown on first visit and on reload ---------- */
+.splash{position:fixed;inset:0;z-index:9999;background:var(--navy);display:grid;place-items:center;pointer-events:none;
+ background-image:radial-gradient(circle at 50% 45%,rgba(52,168,138,.16),transparent 55%);animation:splashOut .45s ease 1.25s forwards}
+.no-splash .splash{display:none}
+.splash-in{display:grid;justify-items:center;gap:22px}
+.splash-logo{position:relative;display:block;animation:splashLogo .5s cubic-bezier(.2,.7,.2,1) both}
+.splash-logo img{display:block;height:clamp(64px,9vw,96px);width:auto}
+.splash-logo::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(105deg,transparent 28%,#3fd6a2 42%,#eafff6 50%,#3fd6a2 58%,transparent 72%) no-repeat;background-size:250% 100%;background-position:150% 0;
+ -webkit-mask:url(/assets/logo-white-138.png) center/contain no-repeat;mask:url(/assets/logo-white-138.png) center/contain no-repeat;
+ animation:logoFlash .8s ease-in-out .35s both}
+.splash-bar{display:block;width:200px;height:2px;background:rgba(255,255,255,.14);overflow:hidden;position:relative;border-radius:2px}
+.splash-bar::after{content:"";position:absolute;inset:0;background:#34a88a;transform-origin:left;animation:splashBar 1.15s cubic-bezier(.6,0,.3,1) both}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@keyframes splashLogo{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splashBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}}
+@media print{.splash{display:none}}
+/* page animations wait until the opening screen has gone */
+.has-splash h1 .w{animation-delay:calc(var(--i) * 70ms + 1.4s)}
+.has-splash h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 1.8s)}
+.has-splash .hero .wrap>*:not(h1):not(.crumbs):not(.hero-grid),.has-splash .hero-grid>div:first-child>*:not(h1):not(.crumbs),.has-splash .hhero-t>*:not(h1){animation-delay:2.15s}
+.has-splash .hero-grid>.facts{animation-delay:2.35s}
+.has-splash .hero-pic{animation-delay:1.5s}
+.has-splash .hhero-i img{animation-delay:1.25s}
+.has-splash .hhero-i::before,.has-splash .hero-pic::before{animation-delay:2.8s}
+.has-splash .hdr .brand img{animation-delay:1.25s}
+.has-splash .hdr .brand::after{animation-delay:1.75s}
+.splash-logo img{animation:splashGlow 1.1s ease-in-out .3s both}
+@keyframes splashGlow{0%{filter:drop-shadow(0 0 0 rgba(63,214,162,0))}50%{filter:drop-shadow(0 0 18px rgba(63,214,162,.65))}100%{filter:drop-shadow(0 0 0 rgba(63,214,162,0))}}
