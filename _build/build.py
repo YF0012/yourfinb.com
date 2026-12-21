@@ -173,7 +173,7 @@ def render(p):
             '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">'
             '<link rel="stylesheet" href="/assets/styles.css?v=%s">'
             '<script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType("navigation")[0],r=n&&n.type==="reload",'
-            's=sessionStorage.getItem("yfb-splash");if(matchMedia("(prefers-reduced-motion: reduce)").matches||(s&&!r)){d.classList.add("no-splash")}'
+            's=sessionStorage.getItem("yfb-splash");h=location.pathname==="/"&&(!n||n.type==="navigate");if(matchMedia("(prefers-reduced-motion: reduce)").matches||(s&&!r&&!h)){d.classList.add("no-splash")}'
             'else{sessionStorage.setItem("yfb-splash","1");d.classList.add("has-splash")}}catch(e){d.classList.add("no-splash")}})()</script>'
             '</head><body><div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
             '<img src="/assets/logo-white.svg?v=1" width="229" height="69" alt=""></span><span class="splash-bar"></span></div></div>') % (
