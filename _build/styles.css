@@ -465,3 +465,7 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .tzc-key span{display:inline-flex;align-items:center;gap:6px}.tzc-key i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .k-us{background:#c9d3e1}.k-in{background:#a8dcc4}.k-ov{background:var(--green)}
 .tzc-you{font-size:12px;color:var(--muted);margin:10px 0 0}.tzc-you:empty{display:none}
+/* clock sits directly on the section background, no card */
+.tzc{background:none;border:0;border-radius:0;padding:0;max-width:520px;margin-top:32px}
+.tzc-times{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tzc-track{background:rgba(10,27,47,.07)}
