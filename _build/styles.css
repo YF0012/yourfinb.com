@@ -42,7 +42,8 @@ p{margin:0 0 1em}
 .hdr .wrap{display:flex;align-items:center;gap:32px;height:76px}
 .brand{flex:none;display:flex;align-items:center}
 .brand img{height:44px;width:auto;max-width:none}
-.nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:14.5px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:14.5px;white-space:nowrap;font-weight:600}
+@media (max-width:1320px){.nav{gap:16px}}
 .hdr .btn{flex:none}
 .nav>a,.dd>button{color:#24272d;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:5px}
 .nav>a:hover,.dd>button:hover,.nav .cur,.nav>a[aria-current]{color:var(--label)}
@@ -269,7 +270,7 @@ tr.s td{background:var(--beige);color:var(--ink);font-weight:600}
   .burger{display:flex}
   .mnav{display:none;border-top:1px solid #eceae4;padding:10px 24px 24px;max-height:calc(100vh - 72px);overflow:auto}
   .mnav.open{display:block}
-  .mnav a,.mnav summary{display:block;padding:12px 0;border-bottom:1px solid #f0efe9;color:var(--ink);text-decoration:none;font-weight:500;cursor:pointer}
+  .mnav a,.mnav summary{display:block;padding:12px 0;border-bottom:1px solid #f0efe9;color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer}
   .mnav .sub a{padding-left:16px;font-weight:400;font-size:15px}
   .mnav .btn{margin-top:18px;width:100%;border:0;color:#fff}
   .ftr-grid{grid-template-columns:1fr 1fr 1fr}
