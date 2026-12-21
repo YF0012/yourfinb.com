@@ -153,7 +153,7 @@ def add_pic(path, body):
     a2 = a + len('<section class="hero"><div class="wrap">')
     b = body.find('</div></section>', a2)
     img, alt = PIC[path]
-    fig = ('<figure class="hero-pic"><img src="/assets/img/%s.webp" alt="%s" width="1000" height="667" '
+    fig = ('<figure class="hero-pic"><img src="/assets/img/%s.webp?v=2" alt="%s" width="1000" height="667" '
            'fetchpriority="high" decoding="async"></figure>' % (img, alt))
     body = body[:a] + '<section class="hero has-pic"><div class="wrap">' + body[a2:]
     a2 = a + len('<section class="hero has-pic"><div class="wrap">')

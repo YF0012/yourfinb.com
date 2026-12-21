@@ -68,13 +68,13 @@ def url(name):
 
 # ---------- case studies ----------
 CASES = {
-    'multi': dict(href='/case-studies/multi-entity-commercial-portfolio/', img='/assets/img/case-multi.webp',
+    'multi': dict(href='/case-studies/multi-entity-commercial-portfolio/', img='/assets/img/case-multi.webp?v=2',
                   eyebrow='Multi-entity commercial real estate', title='Multi-entity accounting for a multi-property commercial portfolio',
                   body='Property-level accounting, intercompany corrections, payables and monthly reporting across multiple legal entities in Yardi Breeze.'),
-    'cam': dict(href='/case-studies/property-accounting-and-cam/', img='/assets/img/case-cam.webp',
+    'cam': dict(href='/case-studies/property-accounting-and-cam/', img='/assets/img/case-cam.webp?v=2',
                 eyebrow='Property accounting and CAM', title='Centralized property accounting, lease billing and CAM reconciliations',
                 body='Translating commercial lease terms into accurate recurring billing, and preparing CAM estimates and tenant recoveries.'),
-    'refi': dict(href='/case-studies/refinancing-support/', img='/assets/img/case-refi.webp',
+    'refi': dict(href='/case-studies/refinancing-support/', img='/assets/img/case-refi.webp?v=2',
                  eyebrow='Real estate finance support', title='Accounting support for a ten-property commercial refinancing in Virginia',
                  body='Reviewing appraisal-related expenditure and classifying refinancing costs across ten properties.'),
 }
