@@ -90,8 +90,8 @@ form = ('<form class="form" id="enquiry"><h2 style="font-size:28px">Request a co
 side = ('<aside class="side"><div class="sc top"><h3>Prefer to pick a time?</h3><p>Book a 30-minute call directly in our calendar.</p>%s</div>'
         '<div class="sc"><h3>Other ways to reach us</h3><p style="color:var(--ink);line-height:2"><a class="ul" href="mailto:%s">%s</a><br><a class="ul" href="tel:%s">%s</a><br>'
         '<a class="ul" href="%s" target="_blank" rel="noopener">WhatsApp</a></p>'
-        '<p class="small">YourFinB LLC &middot; Registered address: %s. This is a registered address, not a staffed office. Our team works from our office at %s.</p></div>%s</aside>'
-        % (btn('Book a consultation', CAL, 'navy'), EMAIL, EMAIL, PHONE_TEL, PHONE, WA, REG_ADDR, IN_ADDR,
+        '<p class="small">YourFinB LLC &middot; Registered address: %s. This is a registered address, not a staffed office. Our team works from our own office in India.</p></div>%s</aside>'
+        % (btn('Book a consultation', CAL, 'navy'), EMAIL, EMAIL, PHONE_TEL, PHONE, WA, REG_ADDR,
            dash(['A reply within one business day', "Discussed in confidence; we're happy to sign an NDA before detailed conversations", 'No obligation'], top=True)))
 ct = hero([('Home', '/'), ('Contact', '')], 'Book a confidential consultation',
           "Tell us about your portfolio, entities and systems. We'll come back with an honest view of how we could help and what it would cost.", buttons=False)

@@ -53,13 +53,13 @@ def footer():
             '<img src="/assets/logo-white.svg?v=1" alt="YourFinB" width="152" height="46" loading="lazy">'
             '<p>Outsourced accounting and finance team for US real estate owners, operators, managers and lenders.</p>'
             '<p><a href="mailto:%s">%s</a><br><a href="tel:%s">%s</a></p>'
-            '<p class="addr">YourFinB LLC, a Wyoming limited liability company.<br>Registered address: %s.<br>India office: %s.</p></div>'
+            '<p class="addr">YourFinB LLC, a Wyoming limited liability company.<br>Registered address: %s.<br>Delivery team: our own office in India.</p></div>'
             '<div><h4>Solutions</h4>%s</div><div><h4>Industries</h4>%s</div><div><h4>Software</h4>%s</div><div><h4>Company</h4>%s</div></div>'
             '<p class="disc">YourFinB is an outsourced accounting and finance firm. It is not a licensed US CPA firm and does not provide audit, review, attest, legal or investment advisory services. Tax returns and attest engagements remain with your CPA.</p>'
             '<div class="ftr-bot"><span>&copy; 2026 YourFinB LLC. All rights reserved.</span><nav aria-label="Legal">'
             '<a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>'
             '<a href="/data-protection/">Data Protection and Confidentiality</a><a href="/sitemap/">Sitemap</a></nav></div>'
-            '</div></footer>') % (EMAIL, EMAIL, PHONE_TEL, PHONE, REG_ADDR, IN_ADDR,
+            '</div></footer>') % (EMAIL, EMAIL, PHONE_TEL, PHONE, REG_ADDR,
                                    col(SOLUTIONS), col(INDUSTRIES), col(SOFTWARE + [('/software/', 'All platforms')]), col(COMPANY))
 
 # Key phrase in each page's H1 gets an animated marker highlight
