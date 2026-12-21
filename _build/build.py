@@ -62,11 +62,50 @@ def footer():
             '</div></footer>') % (EMAIL, EMAIL, PHONE_TEL, PHONE, REG_ADDR, IN_ADDR,
                                    col(SOLUTIONS), col(INDUSTRIES), col(SOFTWARE + [('/software/', 'All platforms')]), col(COMPANY))
 
+# Key phrase in each page's H1 gets an animated marker highlight
+HL = {
+ '/': 'US real estate', '/about/': 'Chartered Accountant', '/case-studies/': 'US commercial real estate',
+ '/case-studies/multi-entity-commercial-portfolio/': 'Multi-entity accounting',
+ '/case-studies/property-accounting-and-cam/': 'CAM reconciliations',
+ '/case-studies/refinancing-support/': 'ten-property commercial refinancing',
+ '/contact/': 'confidential consultation', '/data-protection/': 'Data protection',
+ '/how-we-work/': 'Scope-based engagements', '/industries/commercial-real-estate/': 'Commercial real estate accounting',
+ '/industries/': 'we know well', '/industries/property-management-companies/': 'property management companies',
+ '/industries/real-estate-developers/': 'real estate developers', '/industries/real-estate-lending/': 'private real estate lenders',
+ '/industries/real-estate-private-equity/': 'real estate private equity', '/industries/residential-and-multifamily/': 'Residential and multifamily',
+ '/insights/common-yardi-accounting-mistakes/': 'Yardi accounting mistakes', '/insights/cre-financial-reporting-owners-lenders/': 'owners and lenders',
+ '/insights/how-cam-reconciliations-work/': 'CAM reconciliations', '/insights/': 'real estate owners',
+ '/insights/month-end-close-checklist/': 'month-end close', '/insights/multi-property-multi-entity-accounting/': 'multiple properties and entities',
+ '/insights/property-level-month-end-close/': 'property-level month-end close', '/insights/sample-cam-reconciliation/': 'CAM reconciliation',
+ '/insights/sample-reporting-package/': 'reporting package', '/insights/tenant-improvements-landlord-accounting/': 'tenant improvements',
+ '/insights/when-to-outsource-property-accounting/': 'outsource', '/privacy-policy/': 'Privacy',
+ '/sitemap/': 'Sitemap', '/software/appfolio/': 'AppFolio', '/software/': 'software you already use',
+ '/software/quickbooks/': 'QuickBooks Online', '/software/sage-intacct/': 'Sage Intacct', '/software/xero/': 'Xero',
+ '/software/yardi/breeze-health-check/': 'Yardi Breeze health check', '/software/yardi/': 'Yardi Breeze and Yardi Voyager',
+ '/solutions/accounting-cleanup-and-migration/': 'reconciled starting point', '/solutions/acquisition-accounting/': 'from day one',
+ '/solutions/cam-reconciliation/': 'lease by lease', '/solutions/financial-controller-services/': 'reviewed, documented and on time',
+ '/solutions/fractional-cfo-services/': 'forecasts, budgets and decisions', '/solutions/': 'US real estate',
+ '/solutions/multi-entity-accounting/': 'every LLC clean', '/solutions/outsourced-property-accounting/': 'right every month',
+ '/solutions/real-estate-financial-modeling/': 'tie back to your actual numbers', '/solutions/real-estate-financial-reporting/': 'without a follow-up call',
+ '/solutions/white-label-accounting/': 'adds capacity to your firm', '/terms-of-use/': 'Terms',
+}
+MISSING_HL = []
+
+def highlight(path, body):
+    ph = HL.get(path)
+    if not ph:
+        return body
+    a = body.find('<h1'); b = body.find('</h1>', a)
+    if a < 0 or b < 0 or ph not in body[a:b]:
+        MISSING_HL.append(path); return body
+    h = body[a:b].replace(ph, '<mark class="hl">%s</mark>' % ph, 1)
+    return body[:a] + h + body[b:]
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
     desc = e(p['description'])
-    body = p['body'] + (CTA if p.get('cta', True) else '')
+    body = highlight(path, p['body']) + (CTA if p.get('cta', True) else '')
     head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
@@ -137,3 +176,4 @@ if __name__ == '__main__':
                + [{'source': k, 'destination': v, 'permanent': True} for k, v in REDIRECTS.items()]},
               open(os.path.join(ROOT, 'vercel.json'), 'w'), indent=1)
     print('built', len(pages), 'pages')
+    if MISSING_HL: print('HIGHLIGHT NOT FOUND:', MISSING_HL)
