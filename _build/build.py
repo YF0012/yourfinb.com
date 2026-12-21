@@ -38,7 +38,7 @@ def header(cur):
         sub(SOLUTIONS, '/solutions/', 'All solutions'), sub(INDUSTRIES, '/industries/', 'All industries'),
         sub(SOFTWARE, '/software/', 'All platforms'), btn('Book a consultation', CAL, 'navy'))
     return ('<a class="skip" href="#main">Skip to content</a><header class="hdr"><div class="wrap">'
-            '<a class="brand" href="/" aria-label="YourFinB home"><img src="/assets/logo.webp" alt="YourFinB, Your Finance Buddy" width="146" height="44"></a>'
+            '<a class="brand" href="/" aria-label="YourFinB home"><img src="/assets/logo-44.png" srcset="/assets/logo-44.png 1x, /assets/logo-88.png 2x, /assets/logo-132.png 3x" alt="YourFinB, Your Finance Buddy" width="146" height="44"></a>'
             '<nav class="nav" aria-label="Main">%s</nav>%s'
             '<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>'
             '</div>%s</header>') % (nav, btn('Book a consultation', CAL, 'navy'), mnav)
@@ -50,7 +50,7 @@ CTA = ('<section class="cta"><div class="wrap"><div><h2>Tell us how your books a
 def footer():
     col = lambda items: '<ul>%s</ul>' % ''.join('<li><a href="%s">%s</a></li>' % (x[0], x[1]) for x in items)
     return ('<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div>'
-            '<img src="/assets/logo-white.png" alt="YourFinB" width="152" height="46" loading="lazy">'
+            '<img src="/assets/logo-white-46.png" srcset="/assets/logo-white-46.png 1x, /assets/logo-white-92.png 2x, /assets/logo-white-138.png 3x" alt="YourFinB" width="152" height="46" loading="lazy">'
             '<p>Outsourced accounting and finance team for US real estate owners, operators, managers and lenders.</p>'
             '<p><a href="mailto:%s">%s</a><br><a href="tel:%s">%s</a></p>'
             '<p class="addr">YourFinB LLC, a Wyoming limited liability company.<br>Registered address: %s.<br>India office: %s.</p></div>'

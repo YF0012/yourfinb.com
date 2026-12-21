@@ -399,9 +399,9 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .hdr .brand img{animation:logoIn .8s cubic-bezier(.2,.7,.2,1) both}
 .hdr .brand::after{content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 45%,rgba(190,255,225,.9) 50%,rgba(255,255,255,.95) 55%,transparent 70%) no-repeat;background-size:250% 100%;background-position:150% 0;
- -webkit-mask:url(/assets/logo.webp) left center/contain no-repeat;mask:url(/assets/logo.webp) left center/contain no-repeat;
+ -webkit-mask:url(/assets/logo-132.png) left center/contain no-repeat;mask:url(/assets/logo-132.png) left center/contain no-repeat;
  animation:logoFlash 1.3s ease-in-out .55s both}
 .hdr .brand:hover::after{animation:logoFlash 1s ease-in-out}
-@keyframes logoIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes logoIn{from{opacity:0}to{opacity:1}}
 @keyframes logoFlash{from{background-position:150% 0}to{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.hdr .brand img,.hdr .brand::after{animation:none}.hdr .brand::after{display:none}}
