@@ -178,19 +178,19 @@ CHAT_TOPICS = ['Get a quote for monthly property accounting', 'Help with Yardi, 
                'CAM reconciliation', 'Books are behind and need a clean-up', 'Something else']
 
 def chat():
-    t = ''.join('<button type="button" class="wa-opt" data-msg="%s">%s</button>' % (x, x) for x in CHAT_TOPICS)
+    t = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rarr;</i></button>' % (x, x) for x in CHAT_TOPICS)
     return ('<div class="wa" id="wa">'
             '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB on WhatsApp" hidden>'
             '<div class="wa-head"><img src="/assets/team/hritik-dang.webp?v=2" alt="" width="44" height="44">'
             '<div><b>CA Hritik Dang</b><span>YourFinB &middot; replies on WhatsApp</span></div>'
             '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
-            '<div class="wa-body"><div class="wa-msg">Hi there 👋<br>How can we help with your real estate accounting? Pick a topic or type your question.</div>'
-            '<div class="wa-opts">%s</div></div>'
+            '<div class="wa-body"><div class="wa-msg"><b>Hi there 👋</b>How can we help with your real estate accounting? Choose a topic or type your question.</div>'
+            '<p class="wa-sub">Popular topics</p><div class="wa-opts">%s</div></div>'
             '<form class="wa-form"><input type="text" name="m" placeholder="Type your message" aria-label="Your message" autocomplete="off">'
-            '<button type="submit" aria-label="Send on WhatsApp">&#10148;</button></form>'
-            '<p class="wa-note">Opens WhatsApp with your message ready to send to %s.</p></div>'
+            '<button type="submit" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
+            '<p class="wa-note"><span class="wa-mini">%s</span>Continues in WhatsApp, with your message ready to send.</p></div>'
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Chat with us</span>'
-            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel">%s</button></div>') % (t, PHONE, WA_ICON)
+            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, WA_ICON, WA_ICON)
 
 def render(p):
     path = p['path']
