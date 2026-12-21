@@ -366,3 +366,13 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .hero-grid.pic{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 @media (max-width:860px){.hero-pic{aspect-ratio:16/9;max-height:240px}}
 @media (max-width:860px){.hero-grid,.hero-grid.pic{grid-template-columns:minmax(0,1fr);gap:32px}}
+/* banner photo fills the right side of the frame, edge to edge */
+@media (min-width:861px){
+ .hero.has-pic::before{display:none}
+ .hero.has-pic .wrap{min-height:460px;display:flex;align-items:center}
+ .hero.has-pic .hero-grid.pic{display:block;width:100%}
+ .hero.has-pic .hero-grid>div:first-child{max-width:calc(56vw - var(--g) - 40px)}
+ .hero.has-pic .hero-pic{position:absolute;top:0;right:0;bottom:0;width:44%;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
+ .hero.has-pic .hero-pic::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(10,27,47,.55) 14%,rgba(10,27,47,0) 38%)}
+ .hero.has-pic .hero-pic:hover img{transform:none}
+}
