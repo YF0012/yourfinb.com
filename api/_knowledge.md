@@ -172,6 +172,36 @@ Our team will confirm this for your portfolio. Please share your name and email 
 **Do you use AI or freelancers on our books?**
 Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
 
+**How long has YourFinB been in business, and how many clients do you have?**
+YourFinB draws on our team's more than five years of experience in outsourced accounting for international clients, through our founder's accounting practice, H Dang and Company. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**How soon can you start?**
+We start with a 30-minute introductory call, then review your ledgers and send a written scope and fee. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Is there a minimum monthly fee?**
+Fees are set in a written proposal based on your portfolio and scope. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you do payroll?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you handle security deposits and refunds?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Can you help with audits by our CPA, such as audit schedules and auditor questions?**
+We do not provide audit services ourselves; we work alongside your CPA for tax and assurance work. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do Indian holidays affect our month-end close?**
+Each client has a fixed close calendar agreed in advance. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Are you SOC 2 or otherwise security certified?**
+Our security controls are described on our Data Protection page at /data-protection/. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Can we have calls in our US time zone, early or late?**
+Our working hours overlap the US business day for calls and approvals. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do your accountants speak fluent English on calls?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
 ## Contact
 
 **How can I contact you?**
