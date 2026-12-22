@@ -66,6 +66,8 @@ INSIGHTS = [
     ('/insights/multi-property-multi-entity-accounting/', 'How to manage accounting across multiple properties and entities'),
     ('/insights/cre-financial-reporting-owners-lenders/', 'Commercial real estate financial reporting: what owners and lenders expect'),
     ('/insights/tenant-improvements-landlord-accounting/', "Accounting for tenant improvements from the landlord's side"),
+    ('/insights/yardi-breeze-bank-reconciliation/', 'Yardi Breeze bank reconciliation: a step-by-step guide'),
+    ('/insights/appfolio-owner-statement-checklist/', 'AppFolio owner statement checklist: what to check before statements go out'),
 ]
 
 def url(name):

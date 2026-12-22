@@ -82,6 +82,7 @@ HL = {
  '/insights/when-to-outsource-property-accounting/': 'outsource', '/privacy-policy/': 'Privacy',
  '/software/buildium/': 'Buildium', '/software/rent-manager/': 'Rent Manager', '/software/entrata/': 'Entrata', '/software/realpage/': 'RealPage',
  '/software/mri/': 'MRI Software', '/software/propertyware/': 'Propertyware', '/software/resman/': 'ResMan', '/software/netsuite/': 'NetSuite', '/software/zoho-books/': 'Zoho Books',
+ '/insights/yardi-breeze-bank-reconciliation/': 'bank reconciliation', '/insights/appfolio-owner-statement-checklist/': 'owner statement checklist',
  '/sitemap/': 'Sitemap', '/software/appfolio/': 'AppFolio', '/software/': 'software you already use',
  '/software/quickbooks/': 'QuickBooks Online', '/software/sage-intacct/': 'Sage Intacct', '/software/xero/': 'Xero',
  '/software/yardi/breeze-health-check/': 'Yardi Breeze health check', '/software/yardi/': 'Yardi Breeze and Yardi Voyager',
@@ -142,6 +143,8 @@ PIC = {
  '/insights/sample-reporting-package/': ('dashboard', 'Financial dashboard on a screen'),
  '/insights/property-level-month-end-close/': ('papers-calc', 'Statements and a calculator on a desk'),
  '/insights/sample-cam-reconciliation/': ('forms-calc', 'Statements and a calculator'),
+ '/insights/yardi-breeze-bank-reconciliation/': ('papers-calc', 'Bank statements and a calculator on a desk'),
+ '/insights/appfolio-owner-statement-checklist/': ('desk-notes', 'Reviewing statements at a desk'),
  '/case-studies/': ('towers-blue', 'Glass office towers against a blue sky'),
  '/case-studies/multi-entity-commercial-portfolio/': ('case-multi', 'Commercial office buildings'),
  '/case-studies/property-accounting-and-cam/': ('case-cam', 'Commercial property'),
@@ -205,6 +208,8 @@ def chat():
 
 # ---------- SEO: search-focused titles and descriptions ----------
 SEO = {
+ '/insights/yardi-breeze-bank-reconciliation/': ('Yardi Breeze Bank Reconciliation: Step-by-Step | YourFinB', None),
+ '/insights/appfolio-owner-statement-checklist/': ('AppFolio Owner Statement Checklist | YourFinB', None),
  '/software/buildium/': ('Outsourced Buildium Accounting & Trust Reconciliation | YourFinB', None),
  '/software/rent-manager/': ('Outsourced Rent Manager Accounting Services | YourFinB', None),
  '/software/entrata/': ('Outsourced Entrata Accounting for Multifamily | YourFinB', None),

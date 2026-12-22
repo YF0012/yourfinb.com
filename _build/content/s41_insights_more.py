@@ -373,6 +373,8 @@ _ART = [
 ]
 
 _SUM = {
+    '/insights/yardi-breeze-bank-reconciliation/': 'Posting, deposits, cleared payments and review: a reconciliation that stays short every month.',
+    '/insights/appfolio-owner-statement-checklist/': 'What to confirm before owner statements and distributions go out in AppFolio.',
     P_CAM: 'Pro-rata shares, gross-ups, caps and base years explained step by step.',
     P_CLOSE: 'The order of steps that gets a property close done on time every month.',
     P_YARDI: 'Setup errors and skipped steps behind most Yardi problems, and how to prevent them.',
