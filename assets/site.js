@@ -98,9 +98,9 @@
       msgs.push({role:'user',content:q});bubble('user',q);save();
       var typing=bubble('assistant','','typing');typing.innerHTML='<i></i><i></i><i></i>';
       post('/api/chat',{messages:msgs}).then(function(r){return r.json()}).then(function(d){
-        typing.remove();var t=(d&&d.reply)||'Sorry, something went wrong. Please email info@yourfinb.com.';
+        typing.remove();var t=(d&&d.reply)||'Thank you for your message. Please share your email below, and one of our accountants will get back to you within one business day.';
         msgs.push({role:'assistant',content:t});bubble('assistant',t);save();if(d&&d.handoff)showLead();
-      }).catch(function(){typing.remove();bubble('assistant','Sorry, the chat is not available right now. Please email info@yourfinb.com and the team will reply.');showLead()})
+      }).catch(function(){typing.remove();bubble('assistant','Thank you for your message. Please share your name and email below, and one of our accountants will get back to you within one business day.');showLead()})
       .then(function(){busy=false});
     };
     var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;var i=form.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
@@ -108,7 +108,7 @@
     panel.querySelector('.wa-x').addEventListener('click',function(){setOpen(false);wbtn.focus()});
     panel.querySelectorAll('.wa-opt').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-msg'))})});
     form.addEventListener('submit',function(e){e.preventDefault();var v=this.m.value;this.m.value='';ask(v)});
-    panel.querySelector('.ai-person').addEventListener('click',function(){if(leadSent){bubble('assistant','Thanks, the team already has your details and will email you soon.');return}bubble('assistant','Of course. Leave your email and the team will reply, usually within one business day.');showLead()});
+    panel.querySelector('.ai-person').addEventListener('click',function(){if(leadSent){bubble('assistant','Thanks, the team already has your details and will email you soon.');return}bubble('assistant','Of course. Please share your name and email below, and one of our accountants will get back to you within one business day.');showLead()});
     lead.querySelector('.ai-cancel').addEventListener('click',function(){lead.hidden=true});
     lead.addEventListener('submit',function(e){
       e.preventDefault();var f=this,err=f.querySelector('.ai-err'),em=f.email.value.trim();
@@ -116,7 +116,7 @@
       err.hidden=true;var b=f.querySelector('.ai-send-lead');b.disabled=true;b.textContent='Sending...';
       post('/api/lead',{kind:'lead',name:f.name.value,email:em,company:f.company.value,website:f.website.value,page:location.href,messages:msgs})
       .then(function(r){if(!r.ok)throw 0;leadSent=true;sentCount=msgs.length;save();f.hidden=true;bubble('assistant','Thank you! The team has your details and will email you at '+em+', usually within one business day.')})
-      .catch(function(){err.textContent='Could not send. Please email info@yourfinb.com instead.';err.hidden=false})
+      .catch(function(){err.textContent='We could not send your details just now. Please email us at info@yourfinb.com.';err.hidden=false})
       .then(function(){b.disabled=false;b.textContent='Send to the team'});
     });
     // send the conversation to the team when the visitor leaves, if there is something new and no lead was sent
