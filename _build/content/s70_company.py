@@ -120,6 +120,18 @@ office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p
     + '<div class="og-lb" id="og-lb" hidden role="dialog" aria-modal="true" aria-label="Office photo"><button type="button" class="og-x" aria-label="Close">&times;</button>'
       '<button type="button" class="og-nav og-prev" aria-label="Previous photo">&larr;</button><figure><img alt=""><figcaption></figcaption></figure>'
       '<button type="button" class="og-nav og-next" aria-label="Next photo">&rarr;</button></div>', 'bg-beige')
+XMAS = [('xmas-tree', 'Our Christmas tree', 'Decorated by the team in the founder&rsquo;s cabin.'),
+        ('xmas-door', 'Merry Christmas at the door', 'Stars, stockings and tinsel to welcome everyone in.'),
+        ('xmas-decor', 'Festive touches', 'Tinsel and greenery along the cabin sideboard.')]
+office += sec('<div class="xm"><div class="xm-snow" aria-hidden="true">%s</div>'
+              '<p class="eyebrow">Life at YourFinB</p><h2>Celebrating Christmas <span class="xm-star" aria-hidden="true">&#9733;</span></h2>'
+              '<p class="xm-lead">Our clients are in the US, so Christmas matters to us too. This December the team decorated the office together, from the tree in the founder&rsquo;s cabin to the front door. Merry Christmas and happy holidays from all of us at YourFinB.</p>'
+              '<div class="og xm-g">%s</div></div>' % (
+    ''.join('<i style="--x:%d%%;--t:%ds;--s:%dpx;--w:%ds"></i>' % (x, t, sz, w) for x, t, sz, w in
+            [(4,0,6,11),(13,4,4,14),(22,2,7,12),(31,7,5,15),(40,1,4,13),(49,5,6,11),(58,3,5,16),(67,8,7,12),(76,2,4,14),(85,6,6,13),(94,4,5,15)]),
+    ''.join('<figure class="og-i rv" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp" data-cap="%s" aria-label="View larger: %s">'
+            '<img src="/assets/img/%s-sm.webp" alt="%s" width="700" height="933" loading="lazy" decoding="async"></button>'
+            '<figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (k * 110, img, t, t, img, t, t, d) for k, (img, t, d) in enumerate(XMAS))), 'xm-sec')
 office += sec('<div class="og-visit"><div><p class="eyebrow">Visit us</p><h2>Our India office</h2><p>%s</p>'
               '<p class="muted">Visits are by appointment. Our registered office in the USA is in Sheridan, Wyoming; it is a registered address, not a staffed office.</p></div>'
               '<div class="og-acts">%s<a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Empire+Edge+Gotri+Vasna+Road+Vadodara" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>'

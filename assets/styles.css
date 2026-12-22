@@ -662,3 +662,21 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .og-visit h2{margin-top:0}.og-acts{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 @media (max-width:760px){.og{grid-template-columns:1fr;gap:18px}.og-i.wide .og-b img{aspect-ratio:4/3}.og-visit{grid-template-columns:1fr;gap:20px}.og-lb{padding:56px 10px}.og-nav{top:auto;bottom:14px;transform:none}}
 @media (prefers-reduced-motion:reduce){.og-i.wide.in .og-b img{animation:none}.og-i.rv .og-b{clip-path:none}}
+/* ---------- Christmas section (Our Office page) ---------- */
+section.sec.xm-sec{background:linear-gradient(180deg,#0a1b2f 0%,#102a45 100%)!important;background-size:auto!important;color:#e4ebf4;position:relative;overflow:hidden}
+.xm{position:relative}
+.xm .eyebrow{color:var(--sage)}
+.xm h2{color:#fff;display:flex;align-items:center;gap:12px}
+.xm-star{color:#f4c542;font-size:.85em;display:inline-block;animation:xmStar 2.6s ease-in-out infinite}
+@keyframes xmStar{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 0 rgba(244,197,66,0))}50%{transform:scale(1.2) rotate(18deg);filter:drop-shadow(0 0 10px rgba(244,197,66,.9))}}
+.xm-lead{max-width:720px;color:#cbd7e9;font-size:16px;line-height:1.65;margin:0 0 30px}
+.xm-g{grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.xm-g .og-i{border-color:rgba(255,255,255,.12);background:#0f2540}
+.xm-g .og-b img{aspect-ratio:3/4}
+.xm-g .og-i figcaption{border-top-color:#b8323a}
+.xm-g .og-i figcaption b{color:#fff}.xm-g .og-i figcaption span{color:#b9c6d8}
+.xm-snow{position:absolute;inset:-60px -40px 0;pointer-events:none;z-index:0}
+.xm-snow i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.75);animation:xmFall var(--w) linear var(--t) infinite;opacity:0}
+@keyframes xmFall{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}100%{transform:translate(40px,900px);opacity:0}}
+@media (max-width:760px){.xm-g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-star{animation:none}}
