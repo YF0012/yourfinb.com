@@ -206,7 +206,7 @@ def render(p):
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
     desc = e(p['description'])
     body = add_pic(path, highlight(path, p['body'])) + (CTA if p.get('cta', True) else '')
-    head = ('<!doctype html><html lang="en"><head>' + GTM_HEAD + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    head = ('<!doctype html><html lang="en"><head>' + GTM_HEAD + '<meta charset="utf-8"><meta name="google-site-verification" content="9NCrC-JitgNRkTfJF_i6uPr84G0ap4BgxnHvJCYwggk"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og.png">'
