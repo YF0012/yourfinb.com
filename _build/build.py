@@ -190,14 +190,29 @@ CHAT_TOPICS = ['What services do you offer?', 'Which software do you work in?', 
 CHAT_ICON = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>')
 
 def chat():
-    t = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span><em>%02d</em>%s</span><i aria-hidden="true">&rarr;</i></button>' % (x, n, x) for n, x in enumerate(CHAT_TOPICS, 1))
+    faq = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rsaquo;</i></button>' % (x, x) for x in CHAT_TOPICS)
+    arrow = '<i aria-hidden="true">&rarr;</i>'
+    avs = ''.join('<img src="/assets/team/%s.webp?v=2" alt="" width="30" height="30">' % n for n in ('hritik-dang', 'jinita-panchmatiya', 'dattu-chauhan'))
+    x = '<button type="button" class="wa-x" aria-label="Close chat">&times;</button>'
     return ('<div class="wa" id="wa">'
-            '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB" hidden>'
-            '<div class="wa-head"><img class="wa-logo" src="/assets/logo-white.svg" alt="YourFinB" width="96" height="40">'
-            '<div><span>YourFinB Assistant</span><b>How can we help?</b></div>'
-            '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
-            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div>'
-            '<div class="ai-topics"><p class="wa-sub">Popular questions</p><div class="wa-opts">%s</div></div></div>'
+            '<div class="wa-panel hc" id="wa-panel" role="dialog" aria-label="YourFinB help" hidden>'
+            # ---- Home view
+            '<div class="hc-view hc-home" data-view="home">'
+            '<div class="hc-top"><div class="hc-row"><img class="hc-logo" src="/assets/logo-white.svg" alt="YourFinB" width="110" height="34">'
+            '<div class="hc-avs">' + avs + '</div>' + x + '</div>'
+            '<h3>Hello 👋<br>How can we help?</h3><p>Real estate accounting answers, any time.</p></div>'
+            '<div class="hc-cards">'
+            '<button type="button" class="hc-card main" data-go="chat"><span><b>Ask a question</b><small>Instant answers from our team&rsquo;s guide</small></span>' + arrow + '</button>'
+            '<a class="hc-card" href="' + CAL + '" target="_blank" rel="noopener"><span><b>Book a 30-minute call</b><small>Pick a time with our team</small></span>' + arrow + '</a>'
+            '<a class="hc-card" href="mailto:' + EMAIL + '"><span><b>Email us</b><small>' + EMAIL + '</small></span>' + arrow + '</a></div>'
+            '<form class="hc-search" id="hc-search"><input type="text" name="q" placeholder="Search: CAM, pricing, Yardi&hellip;" aria-label="Search our answers" autocomplete="off" maxlength="300">'
+            '<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16 16l5 5"/></svg></button></form>'
+            '<div class="hc-faq"><p class="wa-sub">Popular questions</p><div class="wa-opts">' + faq + '</div></div></div>'
+            # ---- Chat view
+            '<div class="hc-view hc-chat" data-view="chat" hidden>'
+            '<div class="hc-chead"><button type="button" class="hc-back" data-go="home" aria-label="Back to home">&larr;</button>'
+            '<img src="/assets/team/hritik-dang.webp?v=2" alt="" width="36" height="36"><div><b>YourFinB Assistant</b><span>Our team replies by email</span></div>' + x + '</div>'
+            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! 👋 How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div></div>'
             '<form class="ai-lead" id="ai-lead" hidden novalidate><p class="ai-lead-t">Leave your details and our team will email you</p>'
             '<input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100">'
             '<input type="email" name="email" placeholder="Work email (required)" aria-label="Work email" autocomplete="email" required maxlength="200">'
@@ -206,10 +221,22 @@ def chat():
             '<div class="ai-lead-row"><button type="submit" class="ai-send-lead">Send to the team</button><button type="button" class="ai-cancel">Not now</button></div>'
             '<p class="ai-err" hidden></p></form>'
             '<form class="wa-form" id="ai-form"><input type="text" name="m" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="1200">'
-            '<button type="submit" aria-label="Send">Send</button></form>'
+            '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
             '<p class="wa-note"><button type="button" class="ai-person">Talk to a person</button></p></div>'
+            # ---- Contact view
+            '<div class="hc-view hc-contact" data-view="contact" hidden>'
+            '<div class="hc-chead"><button type="button" class="hc-back" data-go="home" aria-label="Back to home">&larr;</button><div><b>Contact us</b><span>We reply within one business day</span></div>' + x + '</div>'
+            '<div class="hc-clist">'
+            '<a class="hc-card" href="mailto:' + EMAIL + '"><span><b>Email</b><small>' + EMAIL + '</small></span>' + arrow + '</a>'
+            '<a class="hc-card" href="tel:' + PHONE_TEL + '"><span><b>Call or WhatsApp</b><small>' + PHONE + '</small></span>' + arrow + '</a>'
+            '<a class="hc-card" href="' + CAL + '" target="_blank" rel="noopener"><span><b>Book a 30-minute call</b><small>Pick a time that suits you</small></span>' + arrow + '</a>'
+            '<a class="hc-card" href="/contact/"><span><b>Contact page</b><small>Send us your portfolio details</small></span>' + arrow + '</a>'
+            '<p class="hc-addr"><b>India office</b> Office 509, Empire Edge, Gotri - Vasna Rd, Vadodara, Gujarat 390007<br><b>Registered office (USA)</b> 30 N Gould St, Ste N, Sheridan, WY 82801</p></div></div>'
+            # ---- Tabs
+            '<nav class="hc-tabs" aria-label="Help sections"><button type="button" data-go="home" class="on">Home</button><button type="button" data-go="chat">Chat</button><button type="button" data-go="contact">Contact</button></nav>'
+            '</div>'
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Ask us here</span>'
-            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open chat" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Ask YourFinB</span></button></div>') % (t, CHAT_ICON)
+            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open help" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Ask YourFinB</span></button></div>') % CHAT_ICON
 
 # ---------- SEO: search-focused titles and descriptions ----------
 SEO = {

@@ -83,7 +83,7 @@
   var wa=document.getElementById('wa');
   if(wa){
     var panel=document.getElementById('wa-panel'),wbtn=document.getElementById('wa-btn'),hint=document.getElementById('wa-hint');
-    var log=document.getElementById('ai-log'),form=document.getElementById('ai-form'),lead=document.getElementById('ai-lead'),topics=panel.querySelector('.ai-topics');
+    var log=document.getElementById('ai-log'),form=document.getElementById('ai-form'),lead=document.getElementById('ai-lead'),topics=panel.querySelector('.ai-topics')||{};
     var KEY='yfb-chat',msgs=[],busy=false,leadSent=false,sentCount=0,started=false;
     try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved){msgs=saved.m||[];leadSent=!!saved.l;sentCount=saved.s||0;started=!!saved.st}}catch(e){}
     var save=function(){try{sessionStorage.setItem(KEY,JSON.stringify({m:msgs.slice(-30),l:leadSent,s:sentCount,st:started}))}catch(e){}};
@@ -93,8 +93,13 @@
     var showLead=function(){if(leadSent)return;lead.hidden=false;log.scrollTop=log.scrollHeight;var i=lead.querySelector('[name=email]');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)};
     msgs.forEach(function(m){bubble(m.role,m.content)});if(msgs.length)topics.hidden=true;
     var post=function(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})};
+    var views=panel.querySelectorAll('.hc-view'),tabs=panel.querySelectorAll('.hc-tabs button');
+    var go=function(v){views.forEach(function(x){x.hidden=x.getAttribute('data-view')!==v});tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('data-go')===v)});
+      if(v==='chat'){log.scrollTop=log.scrollHeight;var i=form.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
+    panel.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'))})});
+    var hs=document.getElementById('hc-search');if(hs)hs.addEventListener('submit',function(e){e.preventDefault();var v=this.q.value;this.q.value='';if(v.trim())ask(v);else go('chat')});
     var ask=function(q){
-      q=(q||'').trim();if(!q||busy)return;busy=true;topics.hidden=true;
+      q=(q||'').trim();if(!q||busy)return;go('chat');busy=true;topics.hidden=true;
       msgs.push({role:'user',content:q});bubble('user',q);if(!started){started=true;post('/api/lead',{kind:'start',page:location.href,messages:msgs}).catch(function(){})}save();
       var typing=bubble('assistant','','typing');typing.innerHTML='<i></i><i></i><i></i>';
       post('/api/chat',{messages:msgs}).then(function(r){return r.json()}).then(function(d){
@@ -103,9 +108,9 @@
       }).catch(function(){typing.remove();bubble('assistant','Thank you for your message. Please share your name and email below, and one of our accountants will get back to you within one business day.');showLead()})
       .then(function(){busy=false});
     };
-    var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;var i=form.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
+    var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;go(msgs.length?'chat':'home')}};
     wbtn.addEventListener('click',function(){setOpen(panel.hidden)});
-    panel.querySelector('.wa-x').addEventListener('click',function(){setOpen(false);wbtn.focus()});
+    panel.querySelectorAll('.wa-x').forEach(function(x){x.addEventListener('click',function(){setOpen(false);wbtn.focus()})});
     panel.querySelectorAll('.wa-opt').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-msg'))})});
     form.addEventListener('submit',function(e){e.preventDefault();var v=this.m.value;this.m.value='';ask(v)});
     panel.querySelector('.ai-person').addEventListener('click',function(){if(leadSent){bubble('assistant','Thanks, the team already has your details and will email you soon.');return}bubble('assistant','Of course. Please share your name and email below, and one of our accountants will get back to you within one business day.');showLead()});

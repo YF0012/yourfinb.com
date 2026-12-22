@@ -586,46 +586,47 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .ai-lead[hidden],.ai-topics[hidden],.ai-err[hidden]{display:none}
 .wa-panel:not([hidden]){display:flex;flex-direction:column;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}.wa-panel .wa-body{flex:1 1 auto;min-height:110px;max-height:none}.wa-head,.ai-lead,.wa-form,.wa-note{flex:none}
 
-/* ---------- Chat: Premium navy design ---------- */
-.wa-panel{background:var(--navy);border:0;border-top:4px solid var(--sage);border-radius:0;color:#e4ebf4;width:min(380px,calc(100vw - 28px))}
-.wa-head{background:var(--navy);padding:18px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1);gap:14px}
-.wa-head .wa-logo{width:auto;height:34px;border:0;border-radius:0;object-fit:contain}
-.wa-head div span{display:block;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
-.wa-head div b{font:600 20px var(--serif);color:#fff;margin-top:2px}
-.wa-body{background:var(--navy);padding:18px 20px 10px;gap:12px}
-.wa-msg{border-radius:0!important;font-size:14px;line-height:1.55}
-.wa-msg.bot{background:rgba(255,255,255,.07);border-left:2px solid var(--sage);color:#e4ebf4;max-width:94%}
-.wa-msg.bot b{color:#fff}
-.wa-msg.me{background:#fff;color:var(--ink)}
-.wa-msg a{color:var(--sage)}.wa-msg.me a{color:var(--green)}
-.wa-msg.typing i{background:var(--sage)}
-.wa-sub{color:var(--sage)}
-.wa-opts{border-top:1px solid rgba(255,255,255,.12)}
-.wa-opt{color:#e4ebf4;border-bottom:1px solid rgba(255,255,255,.12)}
-.wa-opt em{font-style:normal;color:var(--sage);font-weight:600;margin-right:10px;font-variant-numeric:tabular-nums}
-.wa-opt i{color:var(--sage)}.wa-opt:hover{color:#fff}
-.wa-form{gap:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.wa-form input{border:0;border-radius:0;background:transparent;color:#fff;padding:16px 20px;font-size:14px}
-.wa-form input::placeholder{color:#8796ab}
-.wa-form input:focus{outline:2px solid var(--sage);outline-offset:-2px}
-.wa-form button{width:auto;height:auto;border-radius:0;background:var(--sage);color:var(--navy);padding:0 20px;font:700 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.wa-form button:hover{background:#a6d0bf}
-.wa-note{background:var(--navy);padding:8px 20px 14px}
-.ai-person{color:var(--sage)}
-.wa-x{color:#cbd7e9}
-.ai-lead{background:#13283f;border-top:1px solid rgba(255,255,255,.12)}
-.ai-lead-t{color:#fff}
-.ai-lead input{border-radius:0;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
-.ai-lead input::placeholder{color:#8796ab}
-.ai-lead input:focus{outline:2px solid var(--sage);border-color:var(--sage)}
-.ai-send-lead{border-radius:0;background:var(--sage);color:var(--navy);text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;font-weight:700}
-.ai-send-lead:hover{background:#a6d0bf}
-.ai-cancel{color:#8796ab}.ai-err{color:#fca5a5}
-.wa-btn{border-radius:0;height:50px;padding:0 20px 0 14px;border-left:4px solid var(--sage);gap:10px}
+/* ---------- Chat: Help centre home (design D) ---------- */
+.wa-btn{border-radius:0;height:50px;padding:0 20px 0 14px;border-left:4px solid var(--sage);gap:10px;outline:1px solid rgba(255,255,255,.35)}
 .wa-btn:hover{background:#13304f}
-.wa-ic{width:auto;height:auto;background:none;border-radius:0;color:var(--sage)}
-.wa-ic::after{display:none}
-.wa-hint{border-radius:0;border:0;border-left:3px solid var(--sage);background:#fff}
-.wa-body::-webkit-scrollbar{width:6px}.wa-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)}
+.wa-ic{width:auto;height:auto;background:none;border-radius:0;color:var(--sage)}.wa-ic::after{display:none}
+.wa-hint{border-radius:0;border:0;border-left:3px solid var(--sage)}
+.wa-panel.hc{width:min(380px,calc(100vw - 28px));border-radius:0;border:1px solid var(--card);background:#fff}
+.wa-panel.hc:not([hidden]){height:min(640px,calc(100dvh - 110px));max-height:none}
+.hc-view{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.hc-view[hidden]{display:none}
+.hc-top{background:var(--navy);color:#fff;padding:20px 20px 58px}
+.hc-row{display:flex;align-items:center;gap:10px}.hc-logo{height:30px;width:auto;margin-right:auto}
+.hc-avs{display:flex}.hc-avs img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);margin-left:-8px}.hc-avs img:first-child{margin-left:0}
+.hc-top .wa-x{color:#fff}
+.hc-top h3{font:600 26px/1.2 var(--serif);margin:20px 0 6px;color:#fff}.hc-top p{margin:0;color:#cbd7e9;font-size:14px}
+.hc-cards{display:grid;gap:10px;margin:-40px 14px 0;position:relative}
+.hc-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e3e6ea;padding:14px 16px;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.hc-card:hover{border-color:var(--green);transform:translateY(-1px)}
+.hc-card b{display:block;font-size:14.5px;color:var(--ink)}.hc-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.hc-card i{font-style:normal;color:var(--green);font-size:18px}
+.hc-card.main{border-left:4px solid var(--green)}
+.hc-search{display:flex;margin:12px 14px 0;border:1px solid #e3e6ea}
+.hc-search input{flex:1;min-width:0;border:0;padding:12px 14px;font:14px var(--sans)}
+.hc-search input:focus{outline:2px solid var(--green);outline-offset:-2px}
+.hc-search button{border:0;background:none;color:var(--green);padding:0 14px;cursor:pointer}
+.hc-faq{padding:0 16px 14px}.hc-faq .wa-sub{margin:16px 0 4px}
+.hc-faq .wa-opt i{font-size:18px}
+.hc-chead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:3px solid var(--green);flex:none}
+.hc-chead img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.hc-chead div{flex:1;line-height:1.3}.hc-chead b{display:block;font-size:14.5px;color:var(--ink)}.hc-chead span{font-size:12px;color:var(--green);font-weight:600}
+.hc-chead .wa-x{color:var(--muted)}
+.hc-back{background:none;border:0;font-size:20px;color:var(--ink);cursor:pointer;padding:2px 4px}
+.hc-chat .wa-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto}
+.hc .wa-msg{border-radius:0}
+.hc .wa-msg.bot{background:var(--mint);color:var(--ink);border-left:2px solid var(--green)}
+.hc .wa-msg.me{background:var(--navy);color:#fff;border-radius:0}
+.hc .wa-form{border-top:1px solid var(--rule);padding:12px 14px 6px}
+.hc .wa-form input,.hc .wa-form button,.hc .ai-lead input,.hc .ai-send-lead{border-radius:0}
+.hc .wa-note{padding:4px 14px 10px}
+.hc-clist{display:grid;gap:10px;padding:16px 14px}
+.hc-addr{margin:6px 2px 0;font-size:12.5px;color:var(--body);line-height:1.6}.hc-addr b{display:block;color:var(--ink);font-size:12px;margin-top:6px}
+.hc-tabs{display:flex;border-top:1px solid #e3e6ea;flex:none;background:#fff}
+.hc-tabs button{flex:1;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:12px 0;font:600 12.5px var(--sans);color:var(--muted);cursor:pointer}
+.hc-tabs button.on{color:var(--green);border-top-color:var(--green)}
 @media (max-width:600px){.wa-lb{display:inline}.wa-btn{padding:0 16px 0 12px;height:48px}}
-.wa-btn{outline:1px solid rgba(255,255,255,.35);outline-offset:0}
