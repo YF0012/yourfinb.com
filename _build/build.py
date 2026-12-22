@@ -143,6 +143,10 @@ WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.8 12.8
 
 CALC = open(os.path.join(B, 'calculator.html'), encoding='utf-8').read() if os.path.exists(os.path.join(B, 'calculator.html')) else ''
 
+# Google tag (Google Analytics), placed right after <head> on every page.
+GTAG = ('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5STXMKDX"></script>'
+        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());</script>')
+
 def render(frag):
     m = re.match(r'\s*<!--(.*?)-->', frag, re.S)
     if not m: raise SystemExit('missing front matter')
@@ -157,7 +161,7 @@ def render(frag):
     path = meta['path']
     title = meta['title'] if path == '/' else meta['title'] + ' | YourFinB'
     desc = html.escape(meta.get('description', ''), quote=True)
-    head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    head = ('<!doctype html><html lang="en"><head>' + GTAG + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og.png">'
             '<meta name="theme-color" content="#06402A"><link rel="icon" href="/assets/favicon.png">'
