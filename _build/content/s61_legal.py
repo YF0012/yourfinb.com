@@ -157,7 +157,7 @@ def _sitemap():
     c1 = col([('Home', '/', None),
               ('Solutions', '/solutions/', [(h, t) for h, t, _ in SOLUTIONS]),
               ('Industries', '/industries/', [(h, t) for h, t, _ in INDUSTRIES])])
-    c2 = col([('Software', '/software/', [(h, t) for h, t, _ in SOFTWARE] + [('/software/yardi/breeze-health-check/', 'Free Yardi Breeze Health Check')]),
+    c2 = col([('Software', '/software/', [(h, t) for h, t, _ in SOFTWARE + OTHER_SW] + [('/software/yardi/breeze-health-check/', 'Free Yardi Breeze Health Check')]),
               ('Case studies', '/case-studies/', [(CASES[k]['href'], CASES[k]['title']) for k in ('multi', 'cam', 'refi')])])
     c3 = col([('Insights', '/insights/', list(INSIGHTS) + [('/insights/sample-reporting-package/', 'Sample monthly reporting package'),
                                                          ('/insights/sample-cam-reconciliation/', 'Sample CAM reconciliation statement'),

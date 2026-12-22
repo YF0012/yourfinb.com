@@ -15,11 +15,14 @@ def _index():
                 'so there is nothing to migrate.',
                 [('Access', 'Named user logins you control'), ('Data', 'Stays in your system')])
     body += sec('<div class="cards">%s</div>' % cards)
-    body += sec('<div class="two side"><div><h2>Other platforms</h2></div><div>'
-                '<p class="sw-list">Buildium, Rent Manager, Entrata, RealPage, MRI, Propertyware, ResMan, NetSuite and Zoho Books.</p>'
-                '<p>We work under named logins you create and can switch off at any time, and we never move your data out of your system. '
+    ocards = ''.join('<article class="card scard"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">Learn more &rarr;</a></article>' % (t, d, h)
+                     for h, t, d in OTHER_SW)
+    body += sec('<h2>Other platforms we work in</h2>'
+                '<p class="intro" style="max-width:820px">Buildium, Rent Manager, Entrata, RealPage, MRI, Propertyware, ResMan, NetSuite and Zoho Books. '
+                'We work under named logins you create and can switch off at any time, and we never move your data out of your system. '
                 'If your platform is not listed, tell us on the introductory call and we will explain how we would work in it.</p>'
-                '<p class="note">Software names are trademarks of their owners. YourFinB is independent of them.</p></div></div>', bg='bg-beige')
+                '<div class="cards">%s</div>'
+                '<p class="note" style="margin-top:22px">Software names are trademarks of their owners. YourFinB is independent of them.</p>' % ocards, bg='bg-beige')
     return page('/software/', 'Real estate accounting software we work in',
                 'Outsourced real estate accounting inside Yardi, AppFolio, QuickBooks Online, Xero, Sage Intacct and other property platforms you already use.',
                 'software', body)

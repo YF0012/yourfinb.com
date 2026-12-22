@@ -41,6 +41,17 @@ SOFTWARE = [
     ('/software/xero/', 'Xero Accounting', 'Xero with tracking categories by property and entity.'),
     ('/software/sage-intacct/', 'Sage Intacct Accounting', 'Multi-entity real estate in Sage Intacct.'),
 ]
+OTHER_SW = [
+    ('/software/buildium/', 'Buildium Accounting', 'Trust accounting, owner statements and HOA books for residential managers.'),
+    ('/software/rent-manager/', 'Rent Manager Accounting', 'Residential and commercial portfolios, including CAM and recurring charges.'),
+    ('/software/entrata/', 'Entrata Accounting', 'Multifamily, student and affordable communities on one platform.'),
+    ('/software/realpage/', 'RealPage Accounting', 'Multifamily accounting for OneSite and RealPage Accounting users.'),
+    ('/software/mri/', 'MRI Software Accounting', 'Commercial and residential portfolios with recoveries and lease data.'),
+    ('/software/propertyware/', 'Propertyware Accounting', 'Single-family rental portfolios with owner and property-level reporting.'),
+    ('/software/resman/', 'ResMan Accounting', 'Multifamily and affordable housing communities.'),
+    ('/software/netsuite/', 'NetSuite Accounting', 'Multi-subsidiary general ledger and consolidation for real estate groups.'),
+    ('/software/zoho-books/', 'Zoho Books Accounting', 'Smaller portfolios with reporting tags by property and entity.'),
+]
 COMPANY = [
     ('/about/', 'About Us'), ('/how-we-work/', 'How We Work and Pricing'), ('/case-studies/', 'Case Studies'),
     ('/insights/', 'Insights'), ('/software/yardi/breeze-health-check/', 'Free Yardi Breeze Health Check'),
@@ -59,7 +70,7 @@ INSIGHTS = [
 
 def url(name):
     """Look up a path by its display title (solutions, industries, software, insights)."""
-    for lst in (SOLUTIONS, INDUSTRIES, SOFTWARE):
+    for lst in (SOLUTIONS, INDUSTRIES, SOFTWARE, OTHER_SW):
         for h, t, _ in lst:
             if t == name: return h
     for h, t in INSIGHTS + COMPANY:

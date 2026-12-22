@@ -80,6 +80,8 @@ HL = {
  '/insights/property-level-month-end-close/': 'property-level month-end close', '/insights/sample-cam-reconciliation/': 'CAM reconciliation',
  '/insights/sample-reporting-package/': 'reporting package', '/insights/tenant-improvements-landlord-accounting/': 'tenant improvements',
  '/insights/when-to-outsource-property-accounting/': 'outsource', '/privacy-policy/': 'Privacy',
+ '/software/buildium/': 'Buildium', '/software/rent-manager/': 'Rent Manager', '/software/entrata/': 'Entrata', '/software/realpage/': 'RealPage',
+ '/software/mri/': 'MRI Software', '/software/propertyware/': 'Propertyware', '/software/resman/': 'ResMan', '/software/netsuite/': 'NetSuite', '/software/zoho-books/': 'Zoho Books',
  '/sitemap/': 'Sitemap', '/software/appfolio/': 'AppFolio', '/software/': 'software you already use',
  '/software/quickbooks/': 'QuickBooks Online', '/software/sage-intacct/': 'Sage Intacct', '/software/xero/': 'Xero',
  '/software/yardi/breeze-health-check/': 'Yardi Breeze health check', '/software/yardi/': 'Yardi Breeze and Yardi Voyager',
@@ -203,6 +205,15 @@ def chat():
 
 # ---------- SEO: search-focused titles and descriptions ----------
 SEO = {
+ '/software/buildium/': ('Outsourced Buildium Accounting & Trust Reconciliation | YourFinB', None),
+ '/software/rent-manager/': ('Outsourced Rent Manager Accounting Services | YourFinB', None),
+ '/software/entrata/': ('Outsourced Entrata Accounting for Multifamily | YourFinB', None),
+ '/software/realpage/': ('Outsourced RealPage Accounting for Multifamily | YourFinB', None),
+ '/software/mri/': ('Outsourced MRI Software Accounting & CAM | YourFinB', None),
+ '/software/propertyware/': ('Outsourced Propertyware Accounting Services | YourFinB', None),
+ '/software/resman/': ('Outsourced ResMan Accounting for Multifamily | YourFinB', None),
+ '/software/netsuite/': ('NetSuite Accounting for Real Estate Companies | YourFinB', None),
+ '/software/zoho-books/': ('Zoho Books Accounting for Real Estate | YourFinB', None),
  '/case-studies/multi-entity-commercial-portfolio/': ('Case Study: Multi-Entity Commercial Portfolio | YourFinB', None),
  '/case-studies/property-accounting-and-cam/': ('Case Study: Property Accounting and CAM | YourFinB', None),
  '/case-studies/refinancing-support/': ('Case Study: Ten-Property Refinancing Support | YourFinB', None),
