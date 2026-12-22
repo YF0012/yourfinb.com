@@ -84,9 +84,9 @@
   if(wa){
     var panel=document.getElementById('wa-panel'),wbtn=document.getElementById('wa-btn'),hint=document.getElementById('wa-hint');
     var log=document.getElementById('ai-log'),form=document.getElementById('ai-form'),lead=document.getElementById('ai-lead'),topics=panel.querySelector('.ai-topics');
-    var KEY='yfb-chat',msgs=[],busy=false,leadSent=false,sentCount=0;
-    try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved){msgs=saved.m||[];leadSent=!!saved.l;sentCount=saved.s||0}}catch(e){}
-    var save=function(){try{sessionStorage.setItem(KEY,JSON.stringify({m:msgs.slice(-30),l:leadSent,s:sentCount}))}catch(e){}};
+    var KEY='yfb-chat',msgs=[],busy=false,leadSent=false,sentCount=0,started=false;
+    try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved){msgs=saved.m||[];leadSent=!!saved.l;sentCount=saved.s||0;started=!!saved.st}}catch(e){}
+    var save=function(){try{sessionStorage.setItem(KEY,JSON.stringify({m:msgs.slice(-30),l:leadSent,s:sentCount,st:started}))}catch(e){}};
     var esc=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
     var fmt=function(t){return esc(t).replace(/(^|[\s(])(\/[a-z0-9\-\/]+\/)/g,'$1<a href="$2">$2</a>').replace(/([\w.+-]+@yourfinb\.com)/g,'<a href="mailto:$1">$1</a>').replace(/\n/g,'<br>')};
     var bubble=function(role,text,cls){var d=document.createElement('div');d.className='wa-msg '+(role==='user'?'me':'bot')+(cls?' '+cls:'');d.innerHTML=fmt(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
@@ -95,7 +95,7 @@
     var post=function(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})};
     var ask=function(q){
       q=(q||'').trim();if(!q||busy)return;busy=true;topics.hidden=true;
-      msgs.push({role:'user',content:q});bubble('user',q);save();
+      msgs.push({role:'user',content:q});bubble('user',q);if(!started){started=true;post('/api/lead',{kind:'start',page:location.href,messages:msgs}).catch(function(){})}save();
       var typing=bubble('assistant','','typing');typing.innerHTML='<i></i><i></i><i></i>';
       post('/api/chat',{messages:msgs}).then(function(r){return r.json()}).then(function(d){
         typing.remove();var t=(d&&d.reply)||'Thank you for your message. Please share your email below, and one of our accountants will get back to you within one business day.';

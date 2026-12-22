@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   const name = clip(body.name, 100), email = clip(body.email, 200), company = clip(body.company, 150);
   const note = String(body.note || "").slice(0, 2000).trim();
   const page = clip(body.page, 300);
-  const kind = body.kind === "lead" ? "lead" : "transcript";
+  const kind = ["lead", "start"].includes(body.kind) ? body.kind : "transcript";
   if (kind === "lead" && !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "email" });
 
   const transcript = (Array.isArray(body.messages) ? body.messages : []).slice(-40)
@@ -30,14 +30,17 @@ export default async function handler(req, res) {
   if (kind === "lead") {
     lines.push("A website visitor left their details in the chat.", "", `Name: ${name || "-"}`, `Email: ${email}`, `Company: ${company || "-"}`);
     if (note) lines.push(`Message: ${note}`);
+  } else if (kind === "start") {
+    lines.push("A visitor has just started a chat on the website. The full conversation will follow by email when they leave or share their details.");
   } else {
     lines.push("A website chat conversation ended (the visitor did not leave contact details).");
   }
   lines.push(`Page: ${page || "-"}`, `Time (UTC): ${new Date().toISOString()}`, "", "--- Conversation ---", "", transcript || "(no messages)");
 
+  const firstQ = clip(((Array.isArray(body.messages) ? body.messages : []).find((m) => m && m.role !== "assistant") || {}).content, 70);
   const subject = kind === "lead"
     ? `New chat lead: ${name || email}${company ? " (" + company + ")" : ""}`
-    : "Website chat conversation";
+    : kind === "start" ? `New chat started: "${firstQ}"` : "Website chat conversation";
 
   try {
     const r = await fetch("https://api.resend.com/emails", {
