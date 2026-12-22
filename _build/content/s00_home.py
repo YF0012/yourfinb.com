@@ -34,7 +34,8 @@ WHY = [
 
 b = ('<section class="hhero"><div class="hhero-t"><h1>Accounting for US real estate owners and property managers</h1>'
      '<p>Property accounting, multi-entity books and controller support, done inside your Yardi, AppFolio or QuickBooks by a CA-led team that works only on real estate.</p>'
-     '<div class="btns">%s%s</div></div>'
+     '<div class="btns">%s%s</div>'
+     '<a class="hproof" href="/case-studies/multi-entity-commercial-portfolio/"><b>Current work:</b> accounting for a 30&ndash;40 property US commercial portfolio in Yardi Breeze <span aria-hidden="true">&rarr;</span></a></div>'
      '<div class="hhero-i"><img src="/assets/img/hero-home-pillar.webp" alt="Looking up at a modern office building with a concrete pillar and lit windows" width="1002" height="958" fetchpriority="high"></div></section>') % (
     btn('Book a consultation', CAL), btn('See what we do', '/solutions/', 'ow'))
 
@@ -42,6 +43,9 @@ b += sec('<div class="two"><p class="lead-serif">We run property accounting, CAM
          '<div><p>YourFinB is led by Hritik Dang, a Chartered Accountant. Our team brings more than five years of experience in outsourced accounting for international clients, working from our own office in India. Our working hours overlap the US working day.</p>'
          '<p>We work only in real estate, and every close is prepared by one accountant and reviewed by another before it reaches you.</p>'
          '<a class="lnk" href="/about/">About the team &rarr;</a></div></div>')
+
+b += sec('<h2>Recent work</h2><p class="intro">Anonymized examples from our engagement with a US commercial real estate group. We describe what we did, not invented savings figures.</p>'
+         '<div class="cards">%s%s%s</div><p class="note">%s</p>' % (case_card('multi'), case_card('cam'), case_card('refi'), CASE_NOTE))
 
 b += problems(PROBS, 'More properties usually means messier books',
               'Each new property brings tenants, leases, bank accounts and often another LLC. These are the problems we are usually called in to fix.', 'bg-beige')
@@ -76,9 +80,6 @@ b += sec('<div class="two side"><div><h2>Why clients work with us</h2>' + TZ + '
 b += ('<section class="sec bg-navy"><div class="wrap"><h2>How an engagement starts</h2>'
       '<p>Typically about four weeks from first call to the first close we run together.</p>%s'
       '<div class="btns" style="margin-top:40px">%s%s</div></div></section>') % (steps(ENGAGE_STEPS), btn('Book a consultation', CAL), btn('How we work', '/how-we-work/', 'ow'))
-
-b += sec('<h2>Recent work</h2><p class="intro">Anonymized examples from our engagement with a US commercial real estate group. We describe what we did, not invented savings figures.</p>'
-         '<div class="cards">%s%s%s</div><p class="note">%s</p>' % (case_card('multi'), case_card('cam'), case_card('refi'), CASE_NOTE))
 
 ins = [INSIGHTS[0], INSIGHTS[1], INSIGHTS[2], INSIGHTS[3]]
 b += sec('<div class="two"><div><h2>See what you would receive</h2>'

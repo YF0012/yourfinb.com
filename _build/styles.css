@@ -549,3 +549,10 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
  .sw-sec{overflow:hidden}.sw-sec .photo{width:100vw;margin:28px 0 -64px calc(50% - 50vw);border-radius:0;position:relative;aspect-ratio:4/3}
  .sw-sec .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--grey) 0%,rgba(239,240,244,0) 22%)}
 }
+/* Home hero: proof line linking to the main case study */
+.hproof{display:inline-flex;gap:6px;align-items:baseline;margin-top:26px;padding:10px 14px;border:1px solid rgba(255,255,255,.18);border-left:3px solid #3fae7a;color:var(--on-navy);font-size:14.5px;line-height:1.45;text-decoration:none;max-width:560px;transition:border-color .2s,background .2s}
+.hproof b{color:#fff;white-space:nowrap}
+.hproof span{color:#7fd3a8}
+.hproof:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.35)}
+@media (max-width:600px){.hproof{display:block;font-size:14px}}
+@media print{.sec,.bg-grey,.bg-beige{background:#fff!important;background-image:none!important}.splash,.pop,.wa,.hproof{display:none!important}}

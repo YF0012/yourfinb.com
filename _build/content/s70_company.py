@@ -63,8 +63,8 @@ pr += faq([("Why don't you publish a single price?", 'Two portfolios with the sa
            ('Do you offer a trial?', 'You can start with a fixed-fee project, such as a reconciliation catch-up or a CAM reconciliation, before committing to monthly work. Yardi Breeze users can also book our free 30-minute health check.')])
 
 # ---------- Contact ----------
-def sel(name, opts):
-    return '<select name="%s" id="f-%s"><option value="">Select</option>%s</select>' % (name, name.lower().replace(' ', '-'), ''.join('<option>%s</option>' % o for o in opts))
+def sel(name, opts, req=False):
+    return '<select name="%s" id="f-%s"%s><option value="">Select</option>%s</select>' % (name, name.lower().replace(' ', '-'), ' required' if req else '', ''.join('<option>%s</option>' % o for o in opts))
 
 def fld(label, inner, opt=False):
     lid = 'f-' + label.lower().replace(' ', '-').replace('(', '').replace(')', '')
@@ -72,16 +72,16 @@ def fld(label, inner, opt=False):
 
 SERV = ['Property accounting', 'Multi-entity accounting', 'CAM reconciliation', 'Controller services', 'Fractional CFO', 'Financial reporting',
         'Acquisition accounting', 'Financial modeling', 'Cleanup or migration', 'White-label (CPA firm)']
-form = ('<form class="form" id="enquiry"><h2 style="font-size:28px">Request a consultation</h2><p class="small muted">Takes about two minutes. Fields marked optional can be skipped.</p><div class="fgrid">'
+form = ('<form class="form" id="enquiry"><h2 style="font-size:28px">Request a consultation</h2><p class="small muted">Only your name, work email and number of properties are required. Everything else is optional.</p><div class="fgrid">'
         + fld('Name', '<input type="text" id="f-name" name="Name" autocomplete="name" required>')
-        + fld('Company name', '<input type="text" id="f-company-name" name="Company name" autocomplete="organization" required>')
+        + fld('Company name', '<input type="text" id="f-company-name" name="Company name" autocomplete="organization">', opt=True)
         + fld('Work email', '<input type="email" id="f-work-email" name="Work email" autocomplete="email" required>')
         + '<div><label for="f-website">Website <span>(optional)</span></label><input type="url" id="f-website" name="Website" placeholder="https://"></div>'
-        + '<div><label for="f-number-of-properties">Number of properties</label>%s</div>' % sel('Number of properties', ['1-5', '6-20', '21-50', '51-150', 'More than 150'])
-        + '<div><label for="f-number-of-entities">Number of entities</label>%s</div>' % sel('Number of entities', ['1', '2-5', '6-20', 'More than 20'])
-        + '<div><label for="f-accounting-software">Accounting software</label>%s</div>' % sel('Accounting software', ['Yardi Breeze', 'Yardi Voyager', 'AppFolio', 'QuickBooks Online', 'Xero', 'Sage Intacct', 'Buildium', 'Rent Manager', 'Other', 'Not sure yet'])
-        + '<div><label for="f-expected-timeline">Expected timeline</label>%s</div>' % sel('Expected timeline', ['As soon as possible', 'Within 1-3 months', 'Within 3-6 months', 'Just exploring'])
-        + '</div><fieldset class="fs" style="border:0;padding:0;margin:20px 0 0"><legend style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;padding:0">Services required</legend><div class="checks">%s</div></fieldset>'
+        + '<div><label for="f-number-of-properties">Number of properties</label>%s</div>' % sel('Number of properties', req=True, opts= ['1-5', '6-20', '21-50', '51-150', 'More than 150'])
+        + '<div><label for="f-number-of-entities">Number of entities <span>(optional)</span></label>%s</div>' % sel('Number of entities', ['1', '2-5', '6-20', 'More than 20'])
+        + '<div><label for="f-accounting-software">Accounting software <span>(optional)</span></label>%s</div>' % sel('Accounting software', ['Yardi Breeze', 'Yardi Voyager', 'AppFolio', 'QuickBooks Online', 'Xero', 'Sage Intacct', 'Buildium', 'Rent Manager', 'Other', 'Not sure yet'])
+        + '<div><label for="f-expected-timeline">Expected timeline <span>(optional)</span></label>%s</div>' % sel('Expected timeline', ['As soon as possible', 'Within 1-3 months', 'Within 3-6 months', 'Just exploring'])
+        + '</div><fieldset class="fs" style="border:0;padding:0;margin:20px 0 0"><legend style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;padding:0">Services you need <span style="font-weight:400;color:var(--muted)">(optional)</span></legend><div class="checks">%s</div></fieldset>'
         % ''.join('<label><input type="checkbox" name="services" value="%s"> %s</label>' % (s, s) for s in SERV)
         + '<div class="fs"><label for="f-challenges">Current accounting challenges <span>(optional)</span></label><textarea id="f-challenges" name="Current accounting challenges" placeholder="For example: close takes six weeks, CAM not reconciled for 2025, moving to Yardi."></textarea></div>'
         + '<p class="small muted" style="margin-top:16px">Please do not send financial statements, bank details, tenant data or other confidential documents through this form. If needed, we will set up a secure channel after our first conversation. See our <a class="ul" href="/privacy-policy/">Privacy Policy</a>.</p>'

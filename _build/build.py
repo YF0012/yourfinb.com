@@ -178,7 +178,7 @@ def popup():
             '<div class="pop-body"><span class="pop-eye">Free sample</span>'
             '<h2 id="pop-t">See what your monthly owner report could look like</h2>'
             '<p>Download our sample monthly reporting package for a fictional property: commentary, income statement against budget, rent roll, receivables, bank reconciliation and close sign-off.</p>'
-            '<div class="pop-btns"><a class="btn btn-green" href="/assets/samples/yourfinb-sample-reporting-package.pdf" target="_blank" rel="noopener" data-pop-go>Download the sample (PDF)</a>'
+            '<div class="pop-btns"><a class="btn btn-green" href="/assets/samples/yourfinb-sample-reporting-package.pdf?v=2" target="_blank" rel="noopener" data-pop-go>Download the sample (PDF)</a>'
             '<a class="btn btn-on" href="%s" target="_blank" rel="noopener" data-pop-go>Book a consultation</a></div>'
             '<button class="pop-no" type="button">No thanks</button></div></div></div>') % CAL
 
@@ -245,6 +245,23 @@ REDIRECTS = {
     '/case-studies/cam-reconciliation/': '/case-studies/property-accounting-and-cam/',
     '/case-studies/lease-accounting/': '/case-studies/property-accounting-and-cam/',
     '/clients/': '/',
+    '/contact-us/': '/contact/',
+    '/contactus/': '/contact/',
+    '/about-us/': '/about/',
+    '/aboutus/': '/about/',
+    '/our-team/': '/about/',
+    '/team/': '/about/',
+    '/pricing/': '/how-we-work/',
+    '/blog/': '/insights/',
+    '/resources/': '/insights/',
+    '/book/': '/contact/',
+    '/book-a-consultation/': '/contact/',
+    '/consultation/': '/contact/',
+    '/home/': '/',
+    '/yardi/': '/software/yardi/',
+    '/yardi-breeze/': '/software/yardi/',
+    '/appfolio/': '/software/appfolio/',
+    '/services/cam-reconciliation/': '/solutions/cam-reconciliation/',
 }
 OLD_DIRS = ['services', 'property-management-accounting', 'commercial-real-estate-accounting', 'cam-reconciliation',
             'outsourced-property-accountants', 'why-outsource', 'partners', 'clients', 'software/yardi-breeze', 'software/yardi-voyager',

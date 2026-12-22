@@ -70,7 +70,7 @@ def url(name):
 CASES = {
     'multi': dict(href='/case-studies/multi-entity-commercial-portfolio/', img='/assets/img/case-multi.webp?v=2',
                   eyebrow='Multi-entity commercial real estate', title='Multi-entity accounting for a multi-property commercial portfolio',
-                  body='Property-level accounting, intercompany corrections, payables and monthly reporting across multiple legal entities in Yardi Breeze.'),
+                  body='Property-level accounting, intercompany corrections, payables and monthly reporting for a 30&ndash;40 property portfolio across multiple legal entities in Yardi Breeze.'),
     'cam': dict(href='/case-studies/property-accounting-and-cam/', img='/assets/img/case-cam.webp?v=2',
                 eyebrow='Property accounting and CAM', title='Centralized property accounting, lease billing and CAM reconciliations',
                 body='Translating commercial lease terms into accurate recurring billing, and preparing CAM estimates and tenant recoveries.'),

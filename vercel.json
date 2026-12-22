@@ -81,6 +81,91 @@
    "permanent": true
   },
   {
+   "source": "/contact-us",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/contactus",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/about-us",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/aboutus",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/our-team",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/team",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/pricing",
+   "destination": "/how-we-work/",
+   "permanent": true
+  },
+  {
+   "source": "/blog",
+   "destination": "/insights/",
+   "permanent": true
+  },
+  {
+   "source": "/resources",
+   "destination": "/insights/",
+   "permanent": true
+  },
+  {
+   "source": "/book",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/book-a-consultation",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/consultation",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/home",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/yardi",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/yardi-breeze",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/appfolio",
+   "destination": "/software/appfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/services/cam-reconciliation",
+   "destination": "/solutions/cam-reconciliation/",
+   "permanent": true
+  },
+  {
    "source": "/services/",
    "destination": "/solutions/",
    "permanent": true
@@ -158,6 +243,91 @@
   {
    "source": "/clients/",
    "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/contactus/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/about-us/",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/aboutus/",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/our-team/",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/team/",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/pricing/",
+   "destination": "/how-we-work/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/",
+   "destination": "/insights/",
+   "permanent": true
+  },
+  {
+   "source": "/resources/",
+   "destination": "/insights/",
+   "permanent": true
+  },
+  {
+   "source": "/book/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/book-a-consultation/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/consultation/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/home/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/yardi/",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/yardi-breeze/",
+   "destination": "/software/yardi/",
+   "permanent": true
+  },
+  {
+   "source": "/appfolio/",
+   "destination": "/software/appfolio/",
+   "permanent": true
+  },
+  {
+   "source": "/services/cam-reconciliation/",
+   "destination": "/solutions/cam-reconciliation/",
    "permanent": true
   }
  ]

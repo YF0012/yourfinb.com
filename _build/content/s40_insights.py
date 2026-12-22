@@ -70,7 +70,7 @@ rep = SAMPLE_NOTE + '''<h2>Maple Commerce Center: monthly reporting package, Nov
 <li><strong>Landscaping and snow removal ran 2,050 over budget</strong> after the early-season snow event on November 18-19.</li>
 <li><strong>Capital expenditure of 12,500</strong> for parking lot resealing was approved in October and is capitalized, not recovered from tenants in 2026.</li>
 <li><strong>Receivables:</strong> Summit Fitness has not paid October or November rent (30,400 outstanding). The property manager has issued a default notice; we recommend a decision on next steps before the December close. The 1,140 Harbor Dental balance over 90 days relates to a disputed 2025 CAM item and is under review.</li>
-<li><strong>Occupancy:</strong> 45,600 of 48,000 sq ft leased (95.0%). Suite 105 remains vacant. Two leases expire within 12 months (Lakeview Title Co., Oak &amp; Pine Architects).</li></ul>
+<li><strong>Occupancy:</strong> 45,600 of 48,000 sq ft leased (95.0%). Suite 105 remains vacant. One lease expires within the next 12 months (Oak &amp; Pine Architects, August 2027) and one shortly after (Lakeview Title Co., December 2027).</li></ul>
 <h3>2. Income statement: actual vs. budget</h3>''' + table(
     ['November 2026', 'Actual', 'Budget', 'Variance'],
     [('Revenue', '', '', ''), ('Base rent', '89,850', '89,850', '0'), ('CAM recoveries', '13,680', '13,680', '0'),
@@ -87,7 +87,7 @@ rep = SAMPLE_NOTE + '''<h2>Maple Commerce Center: monthly reporting package, Nov
      ('Cash flow after debt service and capital', '35,625', '52,321', '(16,696)')], N,
     total=('Total revenue', 'Total operating expenses', 'Net operating income (NOI)', 'Cash flow after debt service and capital'),
     sec_rows=('Revenue', 'Operating expenses', 'Below NOI')) + \
-    '<p class="tnote">Amounts in US dollars. Brackets show expenses, outflows and unfavorable variances.</p><h3>3. Rent roll</h3>' + table(
+    '<p class="tnote">Amounts in US dollars. Brackets show expenses, outflows and unfavorable variances. <strong>Basis:</strong> this statement is prepared on the accrual basis. NOI is accrued revenue less accrued operating expenses for the month. &ldquo;Cash flow after debt service and capital&rdquo; is NOI less interest, loan principal and capital spending; it is not a statement of cash flows and does not reflect timing differences such as uncollected rent or unpaid bills (see receivables in section 4).</p><h3>3. Rent roll</h3>' + table(
     ['Suite', 'Tenant', 'Sq ft', 'Share', 'Lease end', 'Monthly base rent'],
     [('101', 'Northside Pharmacy', '8,400', '17.5%', 'Jun 2031', '16,800'), ('102', 'Harbor Dental Group', '3,200', '6.7%', 'Sep 2028', '7,200'),
      ('103', 'Summit Fitness', '9,600', '20.0%', 'Mar 2030', '15,200'), ('104', 'Lakeview Title Co.', '3,600', '7.5%', 'Dec 2027', '7,650'),
@@ -113,7 +113,7 @@ rep_page = hero([('Home', '/'), ('Insights', '/insights/'), ('Sample reporting p
                 'What our clients receive after each month-end close: commentary first, then the income statement against budget, rent roll, receivables, bank reconciliation and close sign-off.',
                 buttons=False)
 rep_page += '<section class="sec"><div class="wrap art"><div class="prose">%s</div>%s</div></section>' % (rep, side_sample(
-    '/assets/samples/yourfinb-sample-reporting-package.pdf',
+    '/assets/samples/yourfinb-sample-reporting-package.pdf?v=2',
     [('/insights/sample-cam-reconciliation/', 'Sample CAM reconciliation statement'), ('/software/yardi/breeze-health-check/', 'Free Yardi Breeze health check'),
      ('/solutions/real-estate-financial-reporting/', 'Real Estate Financial Reporting')]))
 
