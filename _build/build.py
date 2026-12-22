@@ -21,20 +21,22 @@ def dd(key, label, items, all_href, all_label, cur):
     return ('<div class="dd" data-dd><button type="button" aria-expanded="false"%s>%s %s</button><div class="dd-panel">%s</div></div>'
             % (' class="cur"' if cur == key else '', label, CHEV, links))
 
+ABOUT_MENU = [('/about/', 'About Us', ''), ('/about/our-office/', 'Our Office', ''), ('/how-we-work/', 'How We Work and Pricing', '')]
+
 def header(cur):
     a = lambda href, label, key: '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if cur == key else '', label)
     nav = (a('/', 'Home', 'home') + dd('solutions', 'Solutions', SOLUTIONS, '/solutions/', 'All solutions', cur)
            + dd('industries', 'Industries', INDUSTRIES, '/industries/', 'All industries', cur)
            + dd('software', 'Software Expertise', SOFTWARE, '/software/', 'All platforms', cur)
            + a('/case-studies/', 'Case Studies', 'cases') + a('/insights/', 'Insights', 'insights')
-           + a('/about/', 'About Us', 'about') + a('/contact/', 'Contact', 'contact'))
+           + dd('about', 'About Us', ABOUT_MENU, '/contact/', 'Contact us', cur) + a('/contact/', 'Contact', 'contact'))
     sub = lambda items, h, l: ''.join('<a href="%s">%s</a>' % (x[0], x[1]) for x in items) + '<a href="%s">%s</a>' % (h, l)
     mnav = ('<div class="mnav" id="mnav"><a href="/">Home</a>'
             '<details><summary>Solutions</summary><div class="sub">%s</div></details>'
             '<details><summary>Industries</summary><div class="sub">%s</div></details>'
             '<details><summary>Software Expertise</summary><div class="sub">%s</div></details>'
-            '<a href="/case-studies/">Case Studies</a><a href="/insights/">Insights</a><a href="/about/">About Us</a>'
-            '<a href="/how-we-work/">How We Work and Pricing</a><a href="/contact/">Contact</a>%s</div>') % (
+            '<a href="/case-studies/">Case Studies</a><a href="/insights/">Insights</a><details><summary>About Us</summary><div class="sub"><a href="/about/">About Us</a><a href="/about/our-office/">Our Office</a><a href="/how-we-work/">How We Work and Pricing</a></div></details>'
+            '<a href="/contact/">Contact</a>%s</div>') % (
         sub(SOLUTIONS, '/solutions/', 'All solutions'), sub(INDUSTRIES, '/industries/', 'All industries'),
         sub(SOFTWARE, '/software/', 'All platforms'), btn('Book a consultation', CAL, 'navy'))
     return ('<a class="skip" href="#main">Skip to content</a><header class="hdr"><div class="wrap">'
