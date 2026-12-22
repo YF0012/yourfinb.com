@@ -65,7 +65,7 @@ def footer():
 
 # Key phrase in each page's H1 gets an animated marker highlight
 HL = {
- '/': 'US real estate', '/about/': 'Chartered Accountant', '/case-studies/': 'US commercial real estate',
+ '/': 'US real estate', '/about/': 'Chartered Accountant', '/about/our-office/': 'Vadodara office', '/case-studies/': 'US commercial real estate',
  '/case-studies/multi-entity-commercial-portfolio/': 'Multi-entity accounting',
  '/case-studies/property-accounting-and-cam/': 'CAM reconciliations',
  '/case-studies/refinancing-support/': 'ten-property commercial refinancing',
@@ -128,6 +128,7 @@ def words(h):
 # Photo on the right side of banners that have no fact panel
 PIC = {
  '/about/': ('about-office', 'Bright open-plan office with a long meeting table'),
+ '/about/our-office/': ('office-hero', 'The founder&rsquo;s cabin at the YourFinB office in Vadodara'),
  '/how-we-work/': ('desk-notes', 'Accountant making notes at a desk'),
  '/contact/': ('handshake', 'Two people shaking hands'),
  '/data-protection/': ('signing', 'Signing a confidentiality agreement'),
@@ -289,6 +290,7 @@ SEO = {
  '/industries/real-estate-lending/': ('Accounting for Real Estate Lenders | YourFinB', None),
  '/how-we-work/': ('Real Estate Accounting Pricing & How We Work | YourFinB', None),
  '/about/': ('About Us: CA-Led Real Estate Accounting Team | YourFinB', None),
+ '/about/our-office/': ('Our Office in Vadodara, India | YourFinB', None),
  '/contact/': ('Contact Us: Book a Consultation | YourFinB', None),
 }
 

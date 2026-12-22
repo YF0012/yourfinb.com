@@ -630,3 +630,35 @@ h1 mark.hl{animation-delay:calc(var(--n,6) * 70ms + 550ms)}
 .hc-tabs button{flex:1;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:12px 0;font:600 12.5px var(--sans);color:var(--muted);cursor:pointer}
 .hc-tabs button.on{color:var(--green);border-top-color:var(--green)}
 @media (max-width:600px){.wa-lb{display:inline}.wa-btn{padding:0 16px 0 12px;height:48px}}
+/* ---------- Our Office gallery ---------- */
+.og-tip{margin:-4px 0 26px;font-size:14px}
+.og{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.og-i{margin:0;background:#fff;border:1px solid var(--rule);overflow:hidden}
+.og-i.wide{grid-column:1 / -1}
+.og-b{display:block;width:100%;padding:0;border:0;background:#0a1b2f;cursor:zoom-in;overflow:hidden;position:relative}
+.og-b img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.og-i.wide .og-b img{aspect-ratio:21/9}
+.og-b::after{content:"⤢";position:absolute;right:14px;bottom:14px;width:38px;height:38px;display:grid;place-items:center;background:rgba(10,27,47,.75);color:#fff;font-size:17px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.og-b:hover img,.og-b:focus-visible img{transform:scale(1.05)}
+.og-b:hover::after,.og-b:focus-visible::after{opacity:1;transform:none}
+.og-i figcaption{padding:16px 20px 18px;border-top:3px solid var(--green)}
+.og-i figcaption b{display:block;font:600 19px var(--serif);color:var(--ink);margin-bottom:4px}
+.og-i figcaption span{font-size:14.5px;color:var(--body);line-height:1.55}
+/* slow "Ken Burns" drift on the wide photo once it is in view */
+.og-i.wide.in .og-b img{animation:ogDrift 14s ease-in-out infinite alternate}
+@keyframes ogDrift{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.5%)}}
+/* image wipes in from the left as it appears */
+.og-i.rv .og-b{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d,0ms) + 150ms)}
+.og-i.rv.in .og-b{clip-path:inset(0 0 0 0)}
+.og-lb{position:fixed;inset:0;z-index:200;background:rgba(6,15,27,.94);display:flex;align-items:center;justify-content:center;padding:60px 70px;animation:fadeUp .3s ease both}
+.og-lb[hidden]{display:none}
+.og-lb figure{margin:0;max-width:min(1400px,100%);text-align:center}
+.og-lb img{max-width:100%;max-height:calc(100vh - 170px);width:auto;height:auto;display:block;margin:0 auto}
+.og-lb figcaption{color:#e4ebf4;font:600 18px var(--serif);margin-top:14px}
+.og-x{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer;line-height:1}
+.og-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer}
+.og-nav:hover{background:rgba(255,255,255,.16)}.og-prev{left:14px}.og-next{right:14px}
+.og-visit{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.og-visit h2{margin-top:0}.og-acts{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media (max-width:760px){.og{grid-template-columns:1fr;gap:18px}.og-i.wide .og-b img{aspect-ratio:4/3}.og-visit{grid-template-columns:1fr;gap:20px}.og-lb{padding:56px 10px}.og-nav{top:auto;bottom:14px;transform:none}}
+@media (prefers-reduced-motion:reduce){.og-i.wide.in .og-b img{animation:none}.og-i.rv .og-b{clip-path:none}}

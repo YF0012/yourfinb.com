@@ -23,7 +23,7 @@ about += sec('<h2>How we are set up, stated plainly</h2><div class="cards">%s</d
 about += sec('<h2>The people on your account</h2><div class="team4">%s</div>' % ''.join(
     '<div class="person"><div class="pi"><img src="/assets/team/%s.webp?v=5" alt="%s, %s" width="640" height="800" loading="lazy"></div><div class="pt"><h3>%s</h3><p class="r">%s</p><p>%s</p></div></div>'
     % (img, n, r, n, r, q) for n, r, q, img in TEAM))
-about += sec('<div class="two side"><h2>Real estate, and only the work we do well</h2><div>%s<p style="margin-top:20px"><a class="lnk" href="/data-protection/">How we protect client data &rarr;</a></p></div></div>'
+about += sec('<div class="two side"><h2>Real estate, and only the work we do well</h2><div>%s<p style="margin-top:20px"><a class="lnk" href="/about/our-office/">See inside our office &rarr;</a> &nbsp; <a class="lnk" href="/data-protection/">How we protect client data &rarr;</a></p></div></div>'
              % dash(['We work with US real estate owners, operators, property managers, developers, lenders and the CPA firms that serve them.',
                      'We work in your systems: Yardi Breeze, Yardi Voyager, AppFolio, QuickBooks Online, Xero, Sage Intacct and others.',
                      'We describe our experience accurately: anonymized case studies, no invented statistics or testimonials.',
@@ -98,8 +98,36 @@ ct = hero([('Home', '/'), ('Contact', '')], 'Book a confidential consultation',
           "Tell us about your portfolio, entities and systems. We'll come back with an honest view of how we could help and what it would cost.", buttons=False)
 ct += '<section class="sec bg-grey"><div class="wrap art ct">%s%s</div></section>' % (form, side)
 
+
+# ---------- Our Office ----------
+GALLERY = [
+    ('office-cabin', 'The founder&rsquo;s cabin', 'Where CA Hritik Dang reviews engagements, agrees scope with clients and joins calls with client leadership.', 'wide'),
+    ('office-team-workspace', 'The accounting team&rsquo;s workspace', 'Our accountants work side by side here, so every close has a preparer and a reviewer in the same room.', 'tall'),
+    ('office-cabin-desk', 'Video calls with clients', 'A quiet, wood-panelled room with a large screen for walkthroughs, month-end reviews and onboarding calls.', ''),
+    ('office-terrace', 'The terrace garden', 'An open-air space for breaks and informal team discussions after a long close.', 'wide'),
+]
+office = hero([('Home', '/'), ('About Us', '/about/'), ('Our Office', '')], 'Inside our Vadodara office',
+              'Your books are prepared and reviewed by our own team, working together from our office in Vadodara, India, not by freelancers working from home.')
+office += sec('<div class="two side"><h2>A real office, a real team</h2><div>%s</div></div>' % dash([
+    'Our accountants work together from Office 509, Empire Edge, in Vadodara, Gujarat.',
+    'Work is done on company-managed devices, with working hours that overlap the US business day for calls and approvals.',
+    'Each engagement has a named preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.'], top=True))
+office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p class="muted og-tip">Click any photo to see it larger.</p><div class="og">%s</div>' % ''.join(
+    '<figure class="og-i rv %s" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp" data-cap="%s" aria-label="View larger: %s">'
+    '<img src="/assets/img/%s-sm.webp" srcset="/assets/img/%s-sm.webp 800w, /assets/img/%s.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="%s" width="800" height="600" loading="lazy" decoding="async"></button>'
+    '<figcaption><b>%s</b><span>%s</span></figcaption></figure>'
+    % (c, k * 90, img, t, t, img, img, img, t, t, d) for k, (img, t, d, c) in enumerate(GALLERY))
+    + '<div class="og-lb" id="og-lb" hidden role="dialog" aria-modal="true" aria-label="Office photo"><button type="button" class="og-x" aria-label="Close">&times;</button>'
+      '<button type="button" class="og-nav og-prev" aria-label="Previous photo">&larr;</button><figure><img alt=""><figcaption></figcaption></figure>'
+      '<button type="button" class="og-nav og-next" aria-label="Next photo">&rarr;</button></div>', 'bg-beige')
+office += sec('<div class="og-visit"><div><p class="eyebrow">Visit us</p><h2>Our India office</h2><p>%s</p>'
+              '<p class="muted">Visits are by appointment. Our registered office in the USA is in Sheridan, Wyoming; it is a registered address, not a staffed office.</p></div>'
+              '<div class="og-acts">%s<a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Empire+Edge+Gotri+Vasna+Road+Vadodara" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>'
+              '<a class="lnk" href="/about/">Meet the team &rarr;</a></div></div>' % (IN_ADDR, btn('Book a consultation', CAL)))
+
 PAGES = [
     page('/about/', 'About YourFinB', 'A real estate finance team led by Chartered Accountant Hritik Dang, working inside your systems with a preparer and reviewer on every close.', 'about', about),
+    page('/about/our-office/', 'Our Office', 'Photos of the YourFinB office in Vadodara, India, where our accountants prepare and review client books on company-managed devices.', 'about', office),
     page('/how-we-work/', 'How we work and pricing', 'Scope-based engagements for recurring real estate accounting: what determines the fee, how we start and what stays with your team.', 'about', pr),
     page('/contact/', 'Contact', 'Book a confidential consultation with YourFinB. Tell us about your portfolio, entities and systems; we reply within one business day.', 'contact', ct, cta=False),
 ]

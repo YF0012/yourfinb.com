@@ -53,7 +53,7 @@ OTHER_SW = [
     ('/software/zoho-books/', 'Zoho Books Accounting', 'Smaller portfolios with reporting tags by property and entity.'),
 ]
 COMPANY = [
-    ('/about/', 'About Us'), ('/how-we-work/', 'How We Work and Pricing'), ('/case-studies/', 'Case Studies'),
+    ('/about/', 'About Us'), ('/about/our-office/', 'Our Office'), ('/how-we-work/', 'How We Work and Pricing'), ('/case-studies/', 'Case Studies'),
     ('/insights/', 'Insights'), ('/software/yardi/breeze-health-check/', 'Free Yardi Breeze Health Check'),
     ('/insights/sample-reporting-package/', 'Sample Reporting Package'),
     ('/insights/month-end-close-checklist/', 'Month-End Close Checklist'), ('/contact/', 'Contact'),
