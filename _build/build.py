@@ -190,13 +190,13 @@ CHAT_TOPICS = ['What services do you offer?', 'Which software do you work in?', 
 CHAT_ICON = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>')
 
 def chat():
-    t = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rarr;</i></button>' % (x, x) for x in CHAT_TOPICS)
+    t = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span><em>%02d</em>%s</span><i aria-hidden="true">&rarr;</i></button>' % (x, n, x) for n, x in enumerate(CHAT_TOPICS, 1))
     return ('<div class="wa" id="wa">'
             '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB" hidden>'
-            '<div class="wa-head"><img src="/assets/team/hritik-dang.webp?v=2" alt="" width="44" height="44">'
-            '<div><b>YourFinB Assistant</b><span>Instant answers &middot; our team replies by email</span></div>'
+            '<div class="wa-head"><img class="wa-logo" src="/assets/logo-white.svg" alt="YourFinB" width="96" height="40">'
+            '<div><span>YourFinB Assistant</span><b>How can we help?</b></div>'
             '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
-            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! 👋 How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div>'
+            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div>'
             '<div class="ai-topics"><p class="wa-sub">Popular questions</p><div class="wa-opts">%s</div></div></div>'
             '<form class="ai-lead" id="ai-lead" hidden novalidate><p class="ai-lead-t">Leave your details and our team will email you</p>'
             '<input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100">'
@@ -206,10 +206,10 @@ def chat():
             '<div class="ai-lead-row"><button type="submit" class="ai-send-lead">Send to the team</button><button type="button" class="ai-cancel">Not now</button></div>'
             '<p class="ai-err" hidden></p></form>'
             '<form class="wa-form" id="ai-form"><input type="text" name="m" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="1200">'
-            '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
+            '<button type="submit" aria-label="Send">Send</button></form>'
             '<p class="wa-note"><button type="button" class="ai-person">Talk to a person</button></p></div>'
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Ask us here</span>'
-            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open chat" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, CHAT_ICON)
+            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open chat" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Ask YourFinB</span></button></div>') % (t, CHAT_ICON)
 
 # ---------- SEO: search-focused titles and descriptions ----------
 SEO = {
