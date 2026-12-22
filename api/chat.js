@@ -37,17 +37,39 @@ for (const block of KNOWLEDGE.split(/\n(?=\*\*)/)) {
 }
 const STOP = new Set("a an the is are do does did you your yours we our us i me my to of for in on at and or with about can could would will what which who how when where why it its this that be have has please tell know want need like just any some there their them they get".split(" "));
 const SYN = { price: "cost", pricing: "cost", fee: "cost", fees: "cost", charge: "cost", quote: "cost", much: "cost", rates: "cost",
-  software: "software", platform: "software", platforms: "software", system: "software", yardi: "software yardi", appfolio: "software", quickbooks: "software", xero: "software", buildium: "software",
+  software: "software", platform: "software", platforms: "software", system: "software", yardi: "yardi", appfolio: "software", quickbooks: "software", xero: "software", buildium: "software",
   service: "services", offer: "services", provide: "services", help: "services", work: "services",
   start: "started", begin: "started", onboarding: "started", process: "started",
   secure: "protect", security: "protect", safe: "protect", confidential: "protect", data: "protect",
-  located: "based", location: "based", office: "based", india: "based", where: "based",
+  located: "based", location: "based", office: "based", offices: "based", india: "based", where: "based", headquarter: "based", headquarters: "based", hq: "based", head: "based", quarter: "based", quarters: "based", address: "based", situated: "based", country: "based", wyoming: "based", vadodara: "based", usa: "based", america: "based", time: "hours", timing: "hours", timings: "hours", hour: "hours",
   cpa: "cpa", tax: "cpa", audit: "cpa", contact: "contact", email: "contact", phone: "contact", call: "contact",
   cam: "cam", reconciliation: "cam", recoveries: "cam", cleanup: "behind", catch: "behind", backlog: "behind",
-  trial: "trial", minimum: "trial", contract: "trial", nda: "nda", founder: "leads", owner: "leads", hritik: "leads", team: "experienced" };
+  trial: "trial", minimum: "trial", contract: "trial", nda: "nda", founder: "lead", owner: "lead", hritik: "lead", ceo: "lead", director: "lead", leader: "lead", experience: "experienced", years: "experienced" };
+// synonyms first (so "where" still counts), then drop filler words
 const words = (t) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
-  .filter((w) => w && !STOP.has(w)).flatMap((w) => (SYN[w] || SYN[w.replace(/e?s$/, "")] || w.replace(/s$/, "")).split(" "));
+  .flatMap((w) => (w ? (SYN[w] || SYN[w.replace(/e?s$/, "")] || (STOP.has(w) ? "" : w.replace(/s$/, ""))).split(" ") : []))
+  .filter(Boolean);
 const QA_WORDS = QA.map((x) => ({ ...x, qw: new Set(words(x.q)), aw: new Set(words(x.a)) }));
+// spelling tolerance: map an unknown word to the closest known word (1 typo, 2 for long words)
+const VOCAB = new Set([...QA_WORDS.flatMap((x) => [...x.qw, ...x.aw]), ...Object.values(SYN).flatMap((v) => v.split(" "))]);
+const SYN_KEYS = Object.keys(SYN);
+function dist(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function fixSpelling(t) {
+  return t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).map((w) => {
+    if (w.length < 4 || STOP.has(w) || SYN[w] || VOCAB.has(w) || VOCAB.has(w.replace(/s$/, ""))) return w;
+    const max = w.length >= 7 ? 2 : 1;
+    let best = w, bd = max + 1;
+    for (const v of [...SYN_KEYS, ...VOCAB]) { if (v.length < 4) continue; const dd = dist(w, v); if (dd < bd) { bd = dd; best = v; } }
+    return best;
+  }).join(" ");
+}
 
 function builtInAnswer(text) {
   const t = text.toLowerCase().trim();
@@ -56,7 +78,7 @@ function builtInAnswer(text) {
   if (/^(thanks|thank you|thx|ok|okay|great|cool|perfect)\b/.test(t))
     return { reply: "You're welcome! Is there anything else I can help you with?", handoff: false };
   const person = /\b(talk|speak|call|meet|human|person|someone|contact me|book|consultation|quote|proposal)\b/.test(t);
-  const w = words(t);
+  const w = words(fixSpelling(t));
   let best = null, bestScore = 0;
   for (const x of QA_WORDS) {
     let s = 0;
