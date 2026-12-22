@@ -18,6 +18,7 @@ const SYSTEM = `You are the website assistant for YourFinB, an outsourced accoun
 Rules you must always follow:
 - Answer ONLY with information in the APPROVED ANSWERS below. You may rephrase and combine them, but never add facts, numbers, prices, timelines, promises, names or advice that are not stated there.
 - If the visitor asks something the approved answers do not cover (including specific prices, accounting or tax advice for their situation, or anything unrelated to YourFinB), do not apologise or say you are unable; say politely that this is a question for our team and ask the visitor to share their name and email below so an accountant can get back to them, and end your reply with ${HANDOFF} on its own line.
+- If the approved answer you use asks the visitor to share their name and email, end your reply with ${HANDOFF} on its own line.
 - If the visitor asks to speak to a person, wants a quote or proposal, or wants to book or be contacted, answer helpfully from the approved answers and end your reply with ${HANDOFF} on its own line.
 - Never ask for or accept financial statements, bank details, tenant data or passwords.
 - Keep replies short: 1 to 4 sentences, plain text, no markdown headings or tables. Use the website paths from the approved answers when pointing to a page.
@@ -63,7 +64,8 @@ function builtInAnswer(text) {
     if (s > bestScore) { bestScore = s; best = x; }
   }
   if (best && bestScore >= 3) {
-    return { reply: best.a.replace(/\*\*/g, "") + (person ? "\n\nWould you like the team to contact you? Leave your details below." : ""), handoff: person };
+    const toTeam = /share your name and email below/.test(best.a);
+    return { reply: best.a.replace(/\*\*/g, "") + (person && !toTeam ? "\n\nWould you like our team to contact you? Please share your name and email below." : ""), handoff: person || toTeam };
   }
   if (person) return { reply: "We'd be glad to connect you with our team. Please share your name and email below, and one of our accountants will get back to you within one business day.", handoff: true };
   return { reply: "That's a great question for our team. Please share your name and email below, and one of our accountants will get back to you within one business day. You can also reach us at info@yourfinb.com.", handoff: true };

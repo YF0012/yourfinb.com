@@ -87,6 +87,71 @@ Yes. We are happy to sign a non-disclosure agreement before detailed information
 **Can I send documents through this chat?**
 No. Please do not share financial statements, bank details, tenant data or passwords in this chat. The team agrees a secure channel for documents after the first conversation.
 
+## Working together
+
+**Do you work with small landlords or only large portfolios?**
+We work with portfolios of any size, from a handful of buildings to large multi-entity groups.
+
+**Can you prepare budgets and forecasts?**
+Yes. Forecasting and budgets are part of our controller and CFO support, scoped in the proposal.
+
+**Do you prepare lender and investor reports?**
+Yes. Lender and investor reporting support is part of our controller and CFO support and our reporting packages.
+
+**Do you do three-way trust reconciliations?**
+Yes. We prepare three-way trust reconciliations for property managers, for example in Buildium and AppFolio.
+
+**Do you work with HOAs and associations?**
+Yes. We keep association books and reporting, for example in Buildium.
+
+**Can we see a sample of your reports?**
+Yes. A sample monthly reporting package is at /insights/sample-reporting-package/ and a sample CAM reconciliation is at /insights/sample-cam-reconciliation/.
+
+**Will you pay our bills or move money from our bank account?**
+No, not unless agreed in writing. We prepare payables for approval; releasing payments and controlling bank accounts stays with your team.
+
+**Do you need our bank login or passwords?**
+No. We work under named logins you create in your accounting system, with only the permissions the scope needs. Bank access and payments stay with your team.
+
+**Who will be my point of contact?**
+You get named accountants on your account: a preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.
+
+**Can we cancel the service?**
+Yes. The notice period for monthly work is set out in the written proposal before work starts.
+
+**What are your working hours?**
+Our working hours overlap the US business day for calls and approvals. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**How do we communicate with your team? Email, calls, Teams or Slack?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**How soon after month-end will we get our reports?**
+The close calendar is agreed for each client. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**How long does onboarding take?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**What happens if you make a mistake?**
+Every close is prepared by one accountant and reviewed by another to catch errors before reports reach you. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you prepare 1099s?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you collect rent or call tenants about late payments?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**How do you invoice and what are the payment terms?**
+Contracts and invoicing are with our US entity, YourFinB LLC. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Can you give us references from current clients?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you have professional liability insurance?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
+**Do you use AI or freelancers on our books?**
+Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+
 ## Contact
 
 **How can I contact you?**
