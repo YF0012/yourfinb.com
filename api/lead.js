@@ -42,12 +42,19 @@ export default async function handler(req, res) {
     ? `New chat lead: ${name || email}${company ? " (" + company + ")" : ""}`
     : kind === "start" ? `New chat started: "${firstQ}"` : "Website chat conversation";
 
+  const send = (from) => fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [TO], subject, text: lines.join("\n"), ...(kind === "lead" ? { reply_to: email } : {}) }),
+  });
   try {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [TO], subject, text: lines.join("\n"), ...(kind === "lead" ? { reply_to: email } : {}) }),
-    });
+    let r = await send(FROM);
+    // Until yourfinb.com is verified in Resend, send from Resend's shared test address
+    // (allowed only to the email the Resend account was created with: sign up with info@yourfinb.com).
+    if (!r.ok && (r.status === 403 || r.status === 422) && !FROM.includes("resend.dev")) {
+      console.error("lead: sender domain not verified yet, using Resend test sender", r.status, await r.text());
+      r = await send("YourFinB Website Chat <onboarding@resend.dev>");
+    }
     if (!r.ok) { console.error("lead: Resend error", r.status, await r.text()); return res.status(502).json({ ok: false }); }
     return res.status(200).json({ ok: true });
   } catch (err) {
