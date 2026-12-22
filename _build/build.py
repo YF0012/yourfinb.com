@@ -207,7 +207,7 @@ def chat():
             '<p class="ai-err" hidden></p></form>'
             '<form class="wa-form" id="ai-form"><input type="text" name="m" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="1200">'
             '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
-            '<p class="wa-note"><button type="button" class="ai-person">Talk to a person</button><span>AI answers from approved information. Please don&rsquo;t share financial or personal data.</span></p></div>'
+            '<p class="wa-note"><button type="button" class="ai-person">Talk to a person</button></p></div>'
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Ask us here</span>'
             '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open chat" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, CHAT_ICON)
 
