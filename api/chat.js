@@ -41,8 +41,8 @@ const SYN = { price: "cost", pricing: "cost", fee: "cost", fees: "cost", charge:
   service: "services", offer: "services", provide: "services", help: "services", work: "services",
   start: "started", begin: "started", onboarding: "started", process: "started",
   secure: "protect", security: "protect", safe: "protect", confidential: "protect", data: "protect",
-  located: "based", location: "based", office: "based", offices: "based", india: "based", where: "based", headquarter: "based", headquarters: "based", hq: "based", head: "based", quarter: "based", quarters: "based", address: "based", situated: "based", country: "based", wyoming: "based", vadodara: "based", usa: "based", america: "based", time: "hours", timing: "hours", timings: "hours", hour: "hours",
-  cpa: "cpa", tax: "cpa", audit: "cpa", contact: "contact", email: "contact", phone: "contact", call: "contact",
+  located: "based", location: "based", office: "based", offices: "based", india: "based", where: "based", headquarter: "based", headquarters: "based", hq: "based", head: "based", quarter: "based", quarters: "based", address: "based", situated: "based", country: "based", wyoming: "based", vadodara: "based", america: "usa", time: "hours", timing: "hours", timings: "hours", hour: "hours",
+  cpa: "cpa", tax: "tax", taxes: "tax", irs: "tax", filing: "tax", file: "tax", audit: "audit", audits: "audit", attest: "audit", contact: "contact", mail: "email", mobile: "phone", telephone: "phone", whatsapp: "phone", number: "phone", call: "phone", name: "name", called: "name", legal: "name", mean: "mean", meaning: "mean", stand: "mean", stands: "mean", full: "mean", form: "mean", american: "usa", registered: "usa", company: "company",
   cam: "cam", reconciliation: "cam", recoveries: "cam", cleanup: "behind", catch: "behind", backlog: "behind",
   trial: "trial", minimum: "trial", contract: "trial", nda: "nda", founder: "lead", owner: "lead", hritik: "lead", ceo: "lead", director: "lead", leader: "lead", experience: "experienced", years: "experienced" };
 // synonyms first (so "where" still counts), then drop filler words
@@ -83,7 +83,7 @@ function builtInAnswer(text) {
   for (const x of QA_WORDS) {
     let s = 0;
     for (const k of w) { if (x.qw.has(k)) s += 3; else if (x.aw.has(k)) s += 1; }
-    if (s > bestScore) { bestScore = s; best = x; }
+    if (s > bestScore || (s === bestScore && s > 0 && best && x.qw.size < best.qw.size)) { bestScore = s; best = x; }
   }
   if (best && bestScore >= 3) {
     const toTeam = /share your name and email below/.test(best.a);

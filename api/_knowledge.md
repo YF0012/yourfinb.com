@@ -2,6 +2,26 @@
 
 This file is the only information the website chat assistant may use. Edit, add or delete answers here. Anything not covered here, the assistant will not answer; it will offer to pass the question to the team.
 
+## Company basics
+
+**What is your company address?**
+Registered office (USA): YourFinB LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA. This is a registered address, not a staffed office. India office, where our team works: Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India.
+
+**What is your phone number?**
+You can call or WhatsApp us on +1 914-386-2264, or email info@yourfinb.com.
+
+**What is your email address?**
+Our email is info@yourfinb.com. You can also call or WhatsApp +1 914-386-2264.
+
+**What is your company name?**
+Our legal name is YourFinB LLC, a Wyoming limited liability company in the USA.
+
+**What does YourFinB mean?**
+YourFinB stands for "Your Finance Buddy": an accounting and finance team for US real estate companies, led by a Chartered Accountant.
+
+**Is YourFinB a US company?**
+Yes. YourFinB LLC is a US company registered in Wyoming, and contracts and invoicing are with the US entity. Our accounting team works from our own office in Vadodara, India.
+
 ## About YourFinB
 
 **What does YourFinB do?**
@@ -10,7 +30,7 @@ YourFinB provides outsourced accounting for US real estate owners, property mana
 **Who leads YourFinB?**
 YourFinB is led by Hritik Dang, a Chartered Accountant (Institute of Chartered Accountants of India). He oversees every engagement personally, agrees scope with clients and sets the review standards.
 
-**Is YourFinB a US CPA firm?**
+**Do you file taxes or do audits? Is YourFinB a US CPA firm?**
 No. Hritik is not a US CPA, and YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
 
 **Where is the team based?**
@@ -36,7 +56,7 @@ Yes. We prepare year-end CAM, real estate tax and insurance reconciliations leas
 **Can you clean up books that are behind?**
 Yes. Catch-up bookkeeping, historical reconciliations and system migrations are quoted as fixed-fee projects after a short review of the ledgers.
 
-**Do you work with CPA firms?**
+**Do you offer white-label accounting for CPA firms?**
 Yes. We offer white-label real estate accounting for US CPA firms. We work under the firm's brand, sign a mutual NDA and a non-solicit agreement before any client data is shared, never contact the firm's clients outside the engagement, and the firm reviews and signs off before work reaches the client.
 
 **Which industries do you serve?**
@@ -113,7 +133,7 @@ No, not unless agreed in writing. We prepare payables for approval; releasing pa
 **Do you need our bank login or passwords?**
 No. We work under named logins you create in your accounting system, with only the permissions the scope needs. Bank access and payments stay with your team.
 
-**Who will be my point of contact?**
+**Who will be my account manager or point of contact?**
 You get named accountants on your account: a preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.
 
 **Can we cancel the service?**
