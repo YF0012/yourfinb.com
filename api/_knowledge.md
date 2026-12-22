@@ -34,7 +34,7 @@ YourFinB is led by Hritik Dang, a Chartered Accountant (Institute of Chartered A
 No. Hritik is not a US CPA, and YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
 
 **Where is the team based?**
-YourFinB LLC is a Wyoming limited liability company; contracts and invoicing are with the US entity. The Sheridan, Wyoming address is a registered address, not a staffed office. Our accountants work from our own office in Vadodara, India, with working hours that overlap the US business day for calls and approvals.
+Our accountants work from our own office at Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India, with working hours that overlap the US business day for calls and approvals. Our US company, YourFinB LLC, is registered at 30 N Gould St, Ste N, Sheridan, WY 82801, USA; contracts and invoicing are with the US entity. The Wyoming address is a registered address, not a staffed office.
 
 **How experienced is the team?**
 The team draws on more than five years of experience in outsourced accounting for international clients. The people on client accounts are Dattu Chauhan (Manager), Jinita Panchmatiya (Senior Account Manager) and Nachiket Bhagwat (Account Manager). Hemang Bhatt handles international business development.
