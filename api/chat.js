@@ -27,7 +27,49 @@ Rules you must always follow:
 APPROVED ANSWERS:
 ${KNOWLEDGE}`;
 
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the Vercel environment
+
+// ---- Built-in answers (used when the AI key is not set or the AI is unavailable) ----
+const QA = [];
+for (const block of KNOWLEDGE.split(/\n(?=\*\*)/)) {
+  const m = block.match(/^\*\*(.+?)\*\*\s*\n([\s\S]+)/);
+  if (m) QA.push({ q: m[1].trim(), a: m[2].split(/\n## /)[0].trim() });
+}
+const STOP = new Set("a an the is are do does did you your yours we our us i me my to of for in on at and or with about can could would will what which who how when where why it its this that be have has please tell know want need like just any some there their them they get".split(" "));
+const SYN = { price: "cost", pricing: "cost", fee: "cost", fees: "cost", charge: "cost", quote: "cost", much: "cost", rates: "cost",
+  software: "software", platform: "software", platforms: "software", system: "software", yardi: "software yardi", appfolio: "software", quickbooks: "software", xero: "software", buildium: "software",
+  service: "services", offer: "services", provide: "services", help: "services", work: "services",
+  start: "started", begin: "started", onboarding: "started", process: "started",
+  secure: "protect", security: "protect", safe: "protect", confidential: "protect", data: "protect",
+  located: "based", location: "based", office: "based", india: "based", where: "based",
+  cpa: "cpa", tax: "cpa", audit: "cpa", contact: "contact", email: "contact", phone: "contact", call: "contact",
+  cam: "cam", reconciliation: "cam", recoveries: "cam", cleanup: "behind", catch: "behind", backlog: "behind",
+  trial: "trial", minimum: "trial", contract: "trial", nda: "nda", founder: "leads", owner: "leads", hritik: "leads", team: "experienced" };
+const words = (t) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
+  .filter((w) => w && !STOP.has(w)).flatMap((w) => (SYN[w] || SYN[w.replace(/e?s$/, "")] || w.replace(/s$/, "")).split(" "));
+const QA_WORDS = QA.map((x) => ({ ...x, qw: new Set(words(x.q)), aw: new Set(words(x.a)) }));
+
+function builtInAnswer(text) {
+  const t = text.toLowerCase().trim();
+  if (/^(hi|hello|hey|hii+|good (morning|afternoon|evening)|namaste|greetings)\b[\s!.,]*$/.test(t))
+    return { reply: "Hello! 👋 How can I help you today? You can ask about our services, the software we work in, pricing or how to get started.", handoff: false };
+  if (/^(thanks|thank you|thx|ok|okay|great|cool|perfect)\b/.test(t))
+    return { reply: "You're welcome! Is there anything else I can help you with?", handoff: false };
+  const person = /\b(talk|speak|call|meet|human|person|someone|contact me|book|consultation|quote|proposal)\b/.test(t);
+  const w = words(t);
+  let best = null, bestScore = 0;
+  for (const x of QA_WORDS) {
+    let s = 0;
+    for (const k of w) { if (x.qw.has(k)) s += 3; else if (x.aw.has(k)) s += 1; }
+    if (s > bestScore) { bestScore = s; best = x; }
+  }
+  if (best && bestScore >= 3) {
+    return { reply: best.a.replace(/\*\*/g, "") + (person ? "\n\nWould you like the team to contact you? Leave your details below." : ""), handoff: person };
+  }
+  if (person) return { reply: "Happy to connect you with our team. Leave your name and email below and they'll reply, usually within one business day.", handoff: true };
+  return { reply: "I'm not sure I have an answer for that here. Our team can help: leave your email below and they'll reply, or write to info@yourfinb.com.", handoff: true };
+}
+
+const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null; // reads ANTHROPIC_API_KEY from the Vercel environment
 
 // best-effort per-instance rate limit
 const hits = new Map();
@@ -69,6 +111,8 @@ export default async function handler(req, res) {
   const messages = cleanMessages(body.messages);
   if (!messages) return res.status(400).json({ error: "bad request" });
 
+  if (!client) return res.status(200).json(builtInAnswer(messages[messages.length - 1].content));
+
   try {
     const response = await client.beta.messages.create({
       model: MODEL,
@@ -90,6 +134,6 @@ export default async function handler(req, res) {
     if (err instanceof Anthropic.RateLimitError) console.error("chat: rate limited");
     else if (err instanceof Anthropic.APIError) console.error("chat: API error", err.status, err.message);
     else console.error("chat: error", err);
-    return res.status(200).json({ reply: "Sorry, the assistant is unavailable right now. Leave your email below and the team will reply, or write to info@yourfinb.com.", handoff: true });
+    return res.status(200).json(builtInAnswer(messages[messages.length - 1].content));
   }
 }

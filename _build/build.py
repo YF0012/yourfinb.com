@@ -196,7 +196,7 @@ def chat():
             '<div class="wa-head"><img src="/assets/team/hritik-dang.webp?v=2" alt="" width="44" height="44">'
             '<div><b>YourFinB Assistant</b><span>Instant answers &middot; our team replies by email</span></div>'
             '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
-            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hi there 👋</b>I can answer questions about YourFinB&rsquo;s services, software, pricing and how to get started. For anything else, our team will reply by email.</div>'
+            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! 👋 How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div>'
             '<div class="ai-topics"><p class="wa-sub">Popular questions</p><div class="wa-opts">%s</div></div></div>'
             '<form class="ai-lead" id="ai-lead" hidden novalidate><p class="ai-lead-t">Leave your details and our team will email you</p>'
             '<input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100">'
