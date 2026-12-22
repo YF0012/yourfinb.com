@@ -113,8 +113,8 @@ office += sec('<div class="two side"><h2>A real office, a real team</h2><div>%s<
     'Work is done on company-managed devices, with working hours that overlap the US business day for calls and approvals.',
     'Each engagement has a named preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.'], top=True))
 office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p class="muted og-tip">Click any photo to see it larger.</p><div class="og">%s</div>' % ''.join(
-    '<figure class="og-i rv %s" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp?v=3" data-cap="%s" aria-label="View larger: %s">'
-    '<img src="/assets/img/%s-sm.webp?v=3" srcset="/assets/img/%s-sm.webp?v=3 800w, /assets/img/%s.webp?v=3 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="%s" width="800" height="600" loading="lazy" decoding="async"></button>'
+    '<figure class="og-i rv %s" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp?v=2" data-cap="%s" aria-label="View larger: %s">'
+    '<img src="/assets/img/%s-sm.webp?v=2" srcset="/assets/img/%s-sm.webp?v=2 800w, /assets/img/%s.webp?v=2 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="%s" width="800" height="600" loading="lazy" decoding="async"></button>'
     '<figcaption><b>%s</b><span>%s</span></figcaption></figure>'
     % (c, k * 90, img, t, t, img, img, img, t, t, d) for k, (img, t, d, c) in enumerate(GALLERY))
     + '<div class="og-lb" id="og-lb" hidden role="dialog" aria-modal="true" aria-label="Office photo"><button type="button" class="og-x" aria-label="Close">&times;</button>'
