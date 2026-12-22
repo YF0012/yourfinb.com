@@ -192,12 +192,16 @@ def chat():
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Chat with us</span>'
             '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, WA_ICON, WA_ICON)
 
+# Google tag (Google Analytics), placed right after <head> on every page.
+GTAG = ('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5STXMKDX"></script>'
+        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());</script>')
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
     desc = e(p['description'])
     body = add_pic(path, highlight(path, p['body'])) + (CTA if p.get('cta', True) else '')
-    head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    head = ('<!doctype html><html lang="en"><head>' + GTAG + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og.png">'
