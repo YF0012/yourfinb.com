@@ -42,6 +42,49 @@ The team draws on more than five years of experience in outsourced accounting fo
 **How is quality checked?**
 Every close is prepared by one accountant and reviewed by another before it reaches the client, with founder-level oversight. Each engagement has a named preparer and a separate reviewer.
 
+## Real estate accounting
+
+**Do you have experience with real estate accounting?**
+Yes. YourFinB specializes exclusively in real estate accounting and financial support. Our team has experience working with US-based real estate businesses, including commercial real estate portfolios, property management companies, and multi-entity businesses. We provide accounting support tailored to the specific needs of real estate operations.
+
+**Can you manage accounting for multiple properties?**
+Absolutely. We can manage property-level accounting for portfolios with multiple properties and legal entities. Our services include tracking income and expenses, managing intercompany balances, maintaining property-level financial records, and preparing consolidated reports. We currently have experience supporting a US commercial real estate portfolio of approximately 30–40 properties using Yardi Breeze.
+
+**Do you handle Accounts Payable (AP) and Accounts Receivable (AR)?**
+Yes. We handle both Accounts Payable and Accounts Receivable as part of our property accounting services.
+• AP: Vendor bills, expense recording, payment tracking, and payable management.
+• AR: Tenant billing, rent schedules, payment tracking, tenant ledgers, and outstanding balance monitoring.
+Our goal is to keep financial records accurate and organized.
+
+**Can you manage monthly bank reconciliations?**
+Yes. We handle monthly bank reconciliations to ensure that bank transactions match the accounting records. We also identify discrepancies, investigate unmatched transactions, and help maintain accurate financial records across properties and entities.
+
+**Do you prepare monthly financial statements?**
+Yes. We prepare monthly financial reports that help property owners and managers understand their financial performance. These can include:
+• Profit and Loss Statements.
+• Balance Sheets.
+• Cash Flow Reports.
+• Property-level financial statements.
+• Budget vs. Actual Reports.
+• Receivables and rent roll reports.
+We can also provide consolidated reporting for multiple properties and entities.
+
+**Can you handle CAM reconciliation?**
+Yes. CAM (Common Area Maintenance) reconciliation is one of our specialized services. We help calculate and reconcile common area maintenance expenses, review commercial lease recovery terms, prepare CAM estimates, calculate tenant recoveries, and identify billing differences. This helps property owners ensure that recoverable expenses are properly allocated and billed to tenants.
+
+**Do you manage owner statements and reporting?**
+Yes. We provide real estate financial reporting to help owners understand the financial performance of their properties. Our reporting can include:
+• Monthly income and expense summaries.
+• Property-level financial statements.
+• Cash flow information.
+• Tenant receivables.
+• Rent roll information.
+• Budget vs. actual performance.
+Reports can be prepared based on the client's portfolio structure and reporting requirements.
+
+**Can you handle month-end closing?**
+Yes. We provide monthly closing support, including bank reconciliations, AP/AR reviews, expense classification, accruals, intercompany reconciliations, and financial reporting. We follow a structured closing process. One accountant prepares the close, another accountant reviews it, and our founder oversees the engagement to help ensure accuracy before reports are shared with the client. Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.
+
 ## Services
 
 **What services do you offer?**
@@ -49,9 +92,6 @@ Outsourced property accounting, CAM reconciliation, multi-entity accounting and 
 
 **What is included in monthly property accounting?**
 Tenant accounting and receivables, payables, bank and deposit reconciliations, month-end close and property financial statements, with a preparer and a reviewer on every close. Larger engagements can add multi-entity and intercompany work, CAM and recoveries, and reporting packages.
-
-**Do you do CAM reconciliations?**
-Yes. We prepare year-end CAM, real estate tax and insurance reconciliations lease by lease, including pro-rata shares, gross-ups, caps, base years and exclusions, and produce tenant statements. CAM reconciliations can be done as a fixed-fee project. A sample CAM reconciliation is on the website under Insights.
 
 **Can you clean up books that are behind?**
 Yes. Catch-up bookkeeping, historical reconciliations and system migrations are quoted as fixed-fee projects after a short review of the ledgers.
@@ -149,7 +189,7 @@ Our team will confirm this for your portfolio. Please share your name and email 
 The close calendar is agreed for each client. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
 
 **How long does onboarding take?**
-Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.
 
 **What happens if you make a mistake?**
 Every close is prepared by one accountant and reviewed by another to catch errors before reports reach you. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
@@ -176,7 +216,7 @@ Our team will confirm this for your portfolio. Please share your name and email 
 YourFinB draws on our team's more than five years of experience in outsourced accounting for international clients, through our founder's accounting practice, H Dang and Company. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
 
 **How soon can you start?**
-We start with a 30-minute introductory call, then review your ledgers and send a written scope and fee. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+We start with a 30-minute introductory call, then review your ledgers and send a written scope and fee. Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.
 
 **Is there a minimum monthly fee?**
 Fees are set in a written proposal based on your portfolio and scope. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
