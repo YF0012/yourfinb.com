@@ -1,0 +1,93 @@
+# YourFinB approved answers
+
+This file is the only information the website chat assistant may use. Edit, add or delete answers here. Anything not covered here, the assistant will not answer; it will offer to pass the question to the team.
+
+## About YourFinB
+
+**What does YourFinB do?**
+YourFinB provides outsourced accounting for US real estate owners, property managers and CPA firms. We run property accounting, CAM reconciliations, multi-entity books, month-end close and reporting inside the client's own software. We work only in real estate.
+
+**Who leads YourFinB?**
+YourFinB is led by Hritik Dang, a Chartered Accountant (Institute of Chartered Accountants of India). He oversees every engagement personally, agrees scope with clients and sets the review standards.
+
+**Is YourFinB a US CPA firm?**
+No. Hritik is not a US CPA, and YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
+
+**Where is the team based?**
+YourFinB LLC is a Wyoming limited liability company; contracts and invoicing are with the US entity. The Sheridan, Wyoming address is a registered address, not a staffed office. Our accountants work from our own office in Vadodara, India, with working hours that overlap the US business day for calls and approvals.
+
+**How experienced is the team?**
+The team draws on more than five years of experience in outsourced accounting for international clients. The people on client accounts are Dattu Chauhan (Manager), Jinita Panchmatiya (Senior Account Manager) and Nachiket Bhagwat (Account Manager). Hemang Bhatt handles international business development.
+
+**How is quality checked?**
+Every close is prepared by one accountant and reviewed by another before it reaches the client, with founder-level oversight. Each engagement has a named preparer and a separate reviewer.
+
+## Services
+
+**What services do you offer?**
+Outsourced property accounting, CAM reconciliation, multi-entity accounting and intercompany reconciliation, financial controller services, fractional CFO services, real estate financial reporting, acquisition accounting and onboarding, accounting cleanup and software migration, real estate financial modeling, and white-label accounting for CPA firms.
+
+**What is included in monthly property accounting?**
+Tenant accounting and receivables, payables, bank and deposit reconciliations, month-end close and property financial statements, with a preparer and a reviewer on every close. Larger engagements can add multi-entity and intercompany work, CAM and recoveries, and reporting packages.
+
+**Do you do CAM reconciliations?**
+Yes. We prepare year-end CAM, real estate tax and insurance reconciliations lease by lease, including pro-rata shares, gross-ups, caps, base years and exclusions, and produce tenant statements. CAM reconciliations can be done as a fixed-fee project. A sample CAM reconciliation is on the website under Insights.
+
+**Can you clean up books that are behind?**
+Yes. Catch-up bookkeeping, historical reconciliations and system migrations are quoted as fixed-fee projects after a short review of the ledgers.
+
+**Do you work with CPA firms?**
+Yes. We offer white-label real estate accounting for US CPA firms. We work under the firm's brand, sign a mutual NDA and a non-solicit agreement before any client data is shared, never contact the firm's clients outside the engagement, and the firm reviews and signs off before work reaches the client.
+
+**Which industries do you serve?**
+Commercial real estate (office, retail, industrial, mixed-use), property management companies, residential and multifamily, real estate developers, real estate private equity, and real estate lenders.
+
+## Software
+
+**Which software do you work in?**
+Yardi Breeze, Breeze Premier and Voyager, AppFolio, QuickBooks Online, Xero and Sage Intacct. We also work in Buildium, Rent Manager, Entrata, RealPage, MRI Software, Propertyware, ResMan, NetSuite and Zoho Books. If a platform is not listed, the team can explain on the introductory call how they would work in it.
+
+**Do we need to move to new software?**
+No. We work inside the client's existing system under named logins the client creates and can switch off at any time. Data stays in the client's system.
+
+**Are you a Yardi, AppFolio or other software partner?**
+No. YourFinB is independent and is not a partner or reseller of any software company. Licensing, configuration and implementation stay with the vendor or the client's implementation partner.
+
+**What is the free Yardi Breeze health check?**
+A free 30-minute screen-share review of a Yardi Breeze database with a property accountant. We never ask for a login; the client shares their screen and opens the reports we ask for. The client receives a short summary to use however they like, with no obligation. We can sign an NDA first. The same review is available for Yardi Voyager and AppFolio. Book it on the website at /software/yardi/breeze-health-check/.
+
+## Pricing and getting started
+
+**How much does it cost?**
+We don't publish fixed prices because no two portfolios need the same work. Monthly work is a fixed monthly fee and projects are a fixed fee, both agreed in writing in a proposal after an introductory call and a review of the client's setup.
+
+**What affects the fee?**
+Number of properties, legal entities and bank accounts, tenant count and lease complexity, accounting software, transaction volume, reporting requirements and deadlines, CAM and intercompany complexity, and the staffing and seniority required.
+
+**Is there a minimum term or a trial?**
+The notice period for monthly work is set out in the written proposal before work starts. Clients can begin with a fixed-fee project, such as a reconciliation catch-up or a CAM reconciliation, before committing to monthly work. Yardi Breeze users can also book the free health check.
+
+**How do we get started?**
+1. Introductory call: 30 minutes on the portfolio, entities, systems and what is not working.
+2. Review and proposal: we look at ledgers and reconciliations, then send a written scope and fee.
+3. Handover: we document procedures and run the first close alongside the client's team.
+4. Monthly close: a fixed close calendar, reviewed reports and a regular call.
+
+**How can I book a consultation?**
+Book a time with the "Book a consultation" button on any page, send an enquiry through the Contact page at /contact/, or email info@yourfinb.com.
+
+## Security and confidentiality
+
+**How do you protect our data?**
+We work inside the client's system under individual named logins the client controls, with only the permissions the scope needs. Releasing payments and controlling bank accounts stays with the client unless agreed in writing. Every team member signs a confidentiality agreement. Work is done on company-managed computers with full-disk encryption, we use multi-factor authentication on email and on client systems wherever supported, and our office is access-controlled. Details are on the Data Protection page at /data-protection/.
+
+**Will you sign an NDA?**
+Yes. We are happy to sign a non-disclosure agreement before detailed information is shared.
+
+**Can I send documents through this chat?**
+No. Please do not share financial statements, bank details, tenant data or passwords in this chat. The team agrees a secure channel for documents after the first conversation.
+
+## Contact
+
+**How can I contact you?**
+Email info@yourfinb.com, call or WhatsApp +1 914-386-2264, or use the Contact page at /contact/.

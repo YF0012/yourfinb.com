@@ -330,5 +330,14 @@
    "destination": "/solutions/cam-reconciliation/",
    "permanent": true
   }
- ]
+ ],
+ "functions": {
+  "api/chat.js": {
+   "includeFiles": "api/_knowledge.md",
+   "maxDuration": 30
+  },
+  "api/lead.js": {
+   "maxDuration": 15
+  }
+ }
 }

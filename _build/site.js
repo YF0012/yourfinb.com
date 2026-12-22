@@ -79,17 +79,51 @@
       document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8&&performance.now()>6000)open()});
     }
   }
-  // WhatsApp chat
+  // AI chat (answers from approved information; leads and transcripts emailed to the team)
   var wa=document.getElementById('wa');
   if(wa){
-    var NUM='19143862264',panel=document.getElementById('wa-panel'),wbtn=document.getElementById('wa-btn'),hint=document.getElementById('wa-hint');
-    var go=function(msg){var t=(msg||'').trim()||'Hi YourFinB';t+='\n\n(Sent from '+document.title.split(' | ')[0]+' page: '+location.href+')';
-      window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank','noopener')};
-    var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;var i=panel.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
+    var panel=document.getElementById('wa-panel'),wbtn=document.getElementById('wa-btn'),hint=document.getElementById('wa-hint');
+    var log=document.getElementById('ai-log'),form=document.getElementById('ai-form'),lead=document.getElementById('ai-lead'),topics=panel.querySelector('.ai-topics');
+    var KEY='yfb-chat',msgs=[],busy=false,leadSent=false,sentCount=0;
+    try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved){msgs=saved.m||[];leadSent=!!saved.l;sentCount=saved.s||0}}catch(e){}
+    var save=function(){try{sessionStorage.setItem(KEY,JSON.stringify({m:msgs.slice(-30),l:leadSent,s:sentCount}))}catch(e){}};
+    var esc=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var fmt=function(t){return esc(t).replace(/(^|[\s(])(\/[a-z0-9\-\/]+\/)/g,'$1<a href="$2">$2</a>').replace(/([\w.+-]+@yourfinb\.com)/g,'<a href="mailto:$1">$1</a>').replace(/\n/g,'<br>')};
+    var bubble=function(role,text,cls){var d=document.createElement('div');d.className='wa-msg '+(role==='user'?'me':'bot')+(cls?' '+cls:'');d.innerHTML=fmt(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+    var showLead=function(){if(leadSent)return;lead.hidden=false;log.scrollTop=log.scrollHeight;var i=lead.querySelector('[name=email]');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)};
+    msgs.forEach(function(m){bubble(m.role,m.content)});if(msgs.length)topics.hidden=true;
+    var post=function(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})};
+    var ask=function(q){
+      q=(q||'').trim();if(!q||busy)return;busy=true;topics.hidden=true;
+      msgs.push({role:'user',content:q});bubble('user',q);save();
+      var typing=bubble('assistant','','typing');typing.innerHTML='<i></i><i></i><i></i>';
+      post('/api/chat',{messages:msgs}).then(function(r){return r.json()}).then(function(d){
+        typing.remove();var t=(d&&d.reply)||'Sorry, something went wrong. Please email info@yourfinb.com.';
+        msgs.push({role:'assistant',content:t});bubble('assistant',t);save();if(d&&d.handoff)showLead();
+      }).catch(function(){typing.remove();bubble('assistant','Sorry, the chat is not available right now. Please email info@yourfinb.com and the team will reply.');showLead()})
+      .then(function(){busy=false});
+    };
+    var setOpen=function(o){panel.hidden=!o;wa.classList.toggle('open',o);wbtn.setAttribute('aria-expanded',o);if(o){hint.hidden=true;var i=form.querySelector('input');if(matchMedia('(min-width:700px)').matches)setTimeout(function(){i.focus()},50)}};
     wbtn.addEventListener('click',function(){setOpen(panel.hidden)});
     panel.querySelector('.wa-x').addEventListener('click',function(){setOpen(false);wbtn.focus()});
-    panel.querySelectorAll('.wa-opt').forEach(function(b){b.addEventListener('click',function(){go('Hi YourFinB, I would like to ask about: '+b.getAttribute('data-msg')+'.')})});
-    panel.querySelector('.wa-form').addEventListener('submit',function(e){e.preventDefault();var v=this.m.value;go(v);this.m.value=''});
+    panel.querySelectorAll('.wa-opt').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-msg'))})});
+    form.addEventListener('submit',function(e){e.preventDefault();var v=this.m.value;this.m.value='';ask(v)});
+    panel.querySelector('.ai-person').addEventListener('click',function(){if(leadSent){bubble('assistant','Thanks, the team already has your details and will email you soon.');return}bubble('assistant','Of course. Leave your email and the team will reply, usually within one business day.');showLead()});
+    lead.querySelector('.ai-cancel').addEventListener('click',function(){lead.hidden=true});
+    lead.addEventListener('submit',function(e){
+      e.preventDefault();var f=this,err=f.querySelector('.ai-err'),em=f.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Please enter a valid email address.';err.hidden=false;return}
+      err.hidden=true;var b=f.querySelector('.ai-send-lead');b.disabled=true;b.textContent='Sending...';
+      post('/api/lead',{kind:'lead',name:f.name.value,email:em,company:f.company.value,website:f.website.value,page:location.href,messages:msgs})
+      .then(function(r){if(!r.ok)throw 0;leadSent=true;sentCount=msgs.length;save();f.hidden=true;bubble('assistant','Thank you! The team has your details and will email you at '+em+', usually within one business day.')})
+      .catch(function(){err.textContent='Could not send. Please email info@yourfinb.com instead.';err.hidden=false})
+      .then(function(){b.disabled=false;b.textContent='Send to the team'});
+    });
+    // send the conversation to the team when the visitor leaves, if there is something new and no lead was sent
+    var flush=function(){if(leadSent||msgs.length<=sentCount||!msgs.some(function(m){return m.role==='user'}))return;
+      try{navigator.sendBeacon('/api/lead',new Blob([JSON.stringify({kind:'transcript',page:location.href,messages:msgs})],{type:'application/json'}));sentCount=msgs.length;save()}catch(e){}};
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+    window.addEventListener('pagehide',flush);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
     try{if(!sessionStorage.getItem('yfb-wa-hint')){setTimeout(function(){if(panel.hidden){hint.hidden=false;sessionStorage.setItem('yfb-wa-hint','1');setTimeout(function(){hint.hidden=true},7000)}},9000)}}catch(e){}
   }

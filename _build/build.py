@@ -185,23 +185,31 @@ def popup():
             '<button class="pop-no" type="button">No thanks</button></div></div></div>') % CAL
 
 WA_ICON = ('<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 10 5.1 16 5.1s11 4.8 11 10.7-5 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>')
-CHAT_TOPICS = ['Get a quote for monthly property accounting', 'Help with Yardi, AppFolio or QuickBooks',
-               'CAM reconciliation', 'Books are behind and need a clean-up', 'Something else']
+CHAT_TOPICS = ['What services do you offer?', 'Which software do you work in?', 'How does pricing work?',
+               'How do we get started?', 'How do you protect our data?']
+CHAT_ICON = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>')
 
 def chat():
     t = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rarr;</i></button>' % (x, x) for x in CHAT_TOPICS)
     return ('<div class="wa" id="wa">'
-            '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB on WhatsApp" hidden>'
+            '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with YourFinB" hidden>'
             '<div class="wa-head"><img src="/assets/team/hritik-dang.webp?v=2" alt="" width="44" height="44">'
-            '<div><b>CA Hritik Dang</b><span>YourFinB &middot; replies on WhatsApp</span></div>'
+            '<div><b>YourFinB Assistant</b><span>Instant answers &middot; our team replies by email</span></div>'
             '<button type="button" class="wa-x" aria-label="Close chat">&times;</button></div>'
-            '<div class="wa-body"><div class="wa-msg"><b>Hi there 👋</b>How can we help with your real estate accounting? Choose a topic or type your question.</div>'
-            '<p class="wa-sub">Popular topics</p><div class="wa-opts">%s</div></div>'
-            '<form class="wa-form"><input type="text" name="m" placeholder="Type your message" aria-label="Your message" autocomplete="off">'
-            '<button type="submit" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
-            '<p class="wa-note"><span class="wa-mini">%s</span>Continues in WhatsApp, with your message ready to send.</p></div>'
-            '<span class="wa-hint" id="wa-hint" hidden>Questions? Chat with us</span>'
-            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, WA_ICON, WA_ICON)
+            '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hi there 👋</b>I can answer questions about YourFinB&rsquo;s services, software, pricing and how to get started. For anything else, our team will reply by email.</div>'
+            '<div class="ai-topics"><p class="wa-sub">Popular questions</p><div class="wa-opts">%s</div></div></div>'
+            '<form class="ai-lead" id="ai-lead" hidden novalidate><p class="ai-lead-t">Leave your details and our team will email you</p>'
+            '<input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100">'
+            '<input type="email" name="email" placeholder="Work email (required)" aria-label="Work email" autocomplete="email" required maxlength="200">'
+            '<input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization" maxlength="150">'
+            '<input type="text" name="website" class="ai-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            '<div class="ai-lead-row"><button type="submit" class="ai-send-lead">Send to the team</button><button type="button" class="ai-cancel">Not now</button></div>'
+            '<p class="ai-err" hidden></p></form>'
+            '<form class="wa-form" id="ai-form"><input type="text" name="m" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="1200">'
+            '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>'
+            '<p class="wa-note"><button type="button" class="ai-person">Talk to a person</button><span>AI answers from approved information. Please don&rsquo;t share financial or personal data.</span></p></div>'
+            '<span class="wa-hint" id="wa-hint" hidden>Questions? Ask us here</span>'
+            '<button type="button" class="wa-btn" id="wa-btn" aria-label="Open chat" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, CHAT_ICON)
 
 # ---------- SEO: search-focused titles and descriptions ----------
 SEO = {
@@ -400,7 +408,8 @@ if __name__ == '__main__':
         % ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls))
     open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     json.dump({'redirects': [{'source': k.rstrip('/'), 'destination': v, 'permanent': True} for k, v in REDIRECTS.items()]
-               + [{'source': k, 'destination': v, 'permanent': True} for k, v in REDIRECTS.items()]},
+               + [{'source': k, 'destination': v, 'permanent': True} for k, v in REDIRECTS.items()],
+               'functions': {'api/chat.js': {'includeFiles': 'api/_knowledge.md', 'maxDuration': 30}, 'api/lead.js': {'maxDuration': 15}}},
               open(os.path.join(ROOT, 'vercel.json'), 'w'), indent=1)
     print('built', len(pages), 'pages')
     if MISSING_HL: print('HIGHLIGHT NOT FOUND:', MISSING_HL)
