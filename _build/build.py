@@ -214,7 +214,7 @@ def chat():
             # ---- Chat view
             '<div class="hc-view hc-chat" data-view="chat" hidden>'
             '<div class="hc-chead"><button type="button" class="hc-back" data-go="home" aria-label="Back to home">&larr;</button>'
-            '<img src="/assets/team/hritik-dang.webp?v=2" alt="" width="36" height="36"><div><b>YourFinB Assistant</b><span>Our team replies by email</span></div>' + x + '</div>'
+            '<span class="hc-av" aria-hidden="true">' + CHAT_ICON + '</span><div><b>YourFinB AI Partner</b><span>Our team replies by email</span></div>' + x + '</div>'
             '<div class="wa-body" id="ai-log" aria-live="polite"><div class="wa-msg bot"><b>Hello! 👋 How can I help you today?</b>Ask me about our services, the software we work in, pricing or how to get started. For anything else, our team will reply by email.</div></div>'
             '<form class="ai-lead" id="ai-lead" hidden novalidate><p class="ai-lead-t">Leave your details and our team will email you</p>'
             '<input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100">'

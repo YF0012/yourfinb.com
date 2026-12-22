@@ -680,3 +680,4 @@ section.sec.xm-sec{background:linear-gradient(180deg,#0a1b2f 0%,#102a45 100%)!im
 @keyframes xmFall{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}100%{transform:translate(40px,900px);opacity:0}}
 @media (max-width:760px){.xm-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-star{animation:none}}
+.hc-av{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--sage);display:grid;place-items:center;flex:none}.hc-av svg{width:19px;height:19px}
