@@ -106,10 +106,10 @@ GALLERY = [
     ('office-cabin-desk', 'Video calls with clients', 'A quiet, wood-panelled room with a large screen for walkthroughs, month-end reviews and onboarding calls.', ''),
     ('office-terrace', 'The terrace garden', 'An open-air space for breaks and informal team discussions after a long close.', 'wide'),
 ]
-office = hero([('Home', '/'), ('About Us', '/about/'), ('Our Office', '')], 'Inside our Vadodara office',
-              'Your books are prepared and reviewed by our own team, working together from our office in Vadodara, India, not by freelancers working from home.')
+office = hero([('Home', '/'), ('About Us', '/about/'), ('Our Office', '')], 'Inside our office',
+              'Your books are prepared and reviewed by our own team, working together from our own office in India, not by freelancers working from home.')
 office += sec('<div class="two side"><h2>A real office, a real team</h2><div>%s</div></div>' % dash([
-    'Our accountants work together from Office 509, Empire Edge, in Vadodara, Gujarat.',
+    'Our accountants work together from our own office, not from home.',
     'Work is done on company-managed devices, with working hours that overlap the US business day for calls and approvals.',
     'Each engagement has a named preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.'], top=True))
 office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p class="muted og-tip">Click any photo to see it larger.</p><div class="og">%s</div>' % ''.join(
@@ -132,14 +132,13 @@ office += sec('<div class="xm"><div class="xm-snow" aria-hidden="true">%s</div>'
     ''.join('<figure class="og-i rv" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp" data-cap="%s" aria-label="View larger: %s">'
             '<img src="/assets/img/%s-sm.webp" alt="%s" width="700" height="933" loading="lazy" decoding="async"></button>'
             '<figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (k * 110, img, t, t, img, t, t, d) for k, (img, t, d) in enumerate(XMAS))), 'xm-sec')
-office += sec('<div class="og-visit"><div><p class="eyebrow">Visit us</p><h2>Our India office</h2><p>%s</p>'
-              '<p class="muted">Visits are by appointment. Our registered office in the USA is in Sheridan, Wyoming; it is a registered address, not a staffed office.</p></div>'
-              '<div class="og-acts">%s<a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Empire+Edge+Gotri+Vasna+Road+Vadodara" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>'
-              '<a class="lnk" href="/about/">Meet the team &rarr;</a></div></div>' % (IN_ADDR, btn('Book a consultation', CAL)))
+office += sec('<div class="og-visit"><div><p class="eyebrow">See it for yourself</p><h2>Meet the team behind your books</h2>'
+              '<p>Book a 30-minute call and meet the people who would prepare and review your books. We are happy to show you around the office on video.</p></div>'
+              '<div class="og-acts">%s<a class="lnk" href="/about/">Meet the team &rarr;</a></div></div>' % btn('Book a consultation', CAL))
 
 PAGES = [
     page('/about/', 'About YourFinB', 'A real estate finance team led by Chartered Accountant Hritik Dang, working inside your systems with a preparer and reviewer on every close.', 'about', about),
-    page('/about/our-office/', 'Our Office', 'Photos of the YourFinB office in Vadodara, India, where our accountants prepare and review client books on company-managed devices.', 'about', office),
+    page('/about/our-office/', 'Our Office', 'Photos of the YourFinB office in India, where our accountants prepare and review client books on company-managed devices.', 'about', office),
     page('/how-we-work/', 'How we work and pricing', 'Scope-based engagements for recurring real estate accounting: what determines the fee, how we start and what stays with your team.', 'about', pr),
     page('/contact/', 'Contact', 'Book a confidential consultation with YourFinB. Tell us about your portfolio, entities and systems; we reply within one business day.', 'contact', ct, cta=False),
 ]
