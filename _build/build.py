@@ -201,10 +201,103 @@ def chat():
             '<span class="wa-hint" id="wa-hint" hidden>Questions? Chat with us</span>'
             '<button type="button" class="wa-btn" id="wa-btn" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-panel"><span class="wa-ic">%s</span><span class="wa-lb">Chat with us</span></button></div>') % (t, WA_ICON, WA_ICON)
 
+# ---------- SEO: search-focused titles and descriptions ----------
+SEO = {
+ '/case-studies/multi-entity-commercial-portfolio/': ('Case Study: Multi-Entity Commercial Portfolio | YourFinB', None),
+ '/case-studies/property-accounting-and-cam/': ('Case Study: Property Accounting and CAM | YourFinB', None),
+ '/case-studies/refinancing-support/': ('Case Study: Ten-Property Refinancing Support | YourFinB', None),
+ '/insights/cre-financial-reporting-owners-lenders/': ('CRE Financial Reporting for Owners and Lenders | YourFinB', None),
+ '/insights/multi-property-multi-entity-accounting/': ('Multi-Property, Multi-Entity Accounting Guide | YourFinB', None),
+ '/insights/tenant-improvements-landlord-accounting/': ('Tenant Improvement Accounting for Landlords | YourFinB', None),
+ '/industries/real-estate-developers/': ('Real Estate Developer Accounting Services | YourFinB', None),
+ '/software/quickbooks/': ('QuickBooks Bookkeeping for Rental Properties | YourFinB', None),
+ '/': ('Outsourced Real Estate Accounting Firm | YourFinB',
+       'Outsourced real estate and property accounting for US owners, property managers and CPA firms. Yardi Breeze, AppFolio and QuickBooks bookkeeping, CAM reconciliation and month-end close by a CA-led team.'),
+ '/solutions/': ('Real Estate Accounting Services | YourFinB', None),
+ '/solutions/outsourced-property-accounting/': ('Outsourced Property Accounting Services | YourFinB',
+       'Outsourced property accounting and bookkeeping for US real estate: bank and trust reconciliations, payables, tenant receivables, owner statements and month-end close inside Yardi, AppFolio or QuickBooks.'),
+ '/solutions/cam-reconciliation/': ('CAM Reconciliation Services for Commercial Landlords | YourFinB',
+       'Outsourced CAM reconciliation services: year-end CAM, real estate tax and insurance reconciliations prepared lease by lease with pro-rata shares, gross-ups, caps and tenant-ready statements.'),
+ '/solutions/multi-entity-accounting/': ('Multi-Entity Real Estate Accounting | YourFinB', None),
+ '/solutions/financial-controller-services/': ('Outsourced Controller Services for Real Estate | YourFinB', None),
+ '/solutions/fractional-cfo-services/': ('Fractional CFO Services for Real Estate Companies | YourFinB', None),
+ '/solutions/accounting-cleanup-and-migration/': ('Real Estate Catch-Up Bookkeeping & Cleanup | YourFinB', None),
+ '/solutions/acquisition-accounting/': ('Property Acquisition Accounting | YourFinB', None),
+ '/solutions/real-estate-financial-reporting/': ('Real Estate Financial Reporting Services | YourFinB', None),
+ '/solutions/real-estate-financial-modeling/': ('Real Estate Financial Modeling Services | YourFinB', None),
+ '/solutions/white-label-accounting/': ('White-Label Real Estate Accounting for CPA Firms | YourFinB',
+       'White-label and outsourced real estate accounting for US CPA firms: property bookkeeping, CAM reconciliations and multi-entity close delivered under your brand with NDA and senior review.'),
+ '/software/': ('Yardi, AppFolio & QuickBooks Accounting Experts | YourFinB', None),
+ '/software/yardi/': ('Outsourced Yardi Breeze & Voyager Accounting | YourFinB',
+       'Outsourced Yardi accountants for Yardi Breeze, Breeze Premier and Voyager: tenant ledgers, CAM, bank reconciliations, payables and month-end close for US property owners and managers.'),
+ '/software/yardi/breeze-health-check/': ('Free Yardi Breeze Health Check for Property Accounting | YourFinB', None),
+ '/software/appfolio/': ('Outsourced AppFolio Bookkeeping Services | YourFinB',
+       'Outsourced AppFolio bookkeeping for property managers: trust account reconciliations, owner statements and distributions, payables, tenant ledgers and month-end close.'),
+ '/software/xero/': ('Xero Bookkeeping for Real Estate & Rental Properties | YourFinB', None),
+ '/software/sage-intacct/': ('Sage Intacct Accounting for Real Estate Companies | YourFinB', None),
+ '/industries/': ('Real Estate Accounting by Industry | YourFinB', None),
+ '/industries/commercial-real-estate/': ('Commercial Real Estate Accounting Services (CRE) | YourFinB', None),
+ '/industries/property-management-companies/': ('Property Management Company Accounting | YourFinB', None),
+ '/industries/residential-and-multifamily/': ('Multifamily & Residential Property Accounting Services | YourFinB', None),
+ '/industries/real-estate-private-equity/': ('Real Estate Private Equity Accounting | YourFinB', None),
+ '/industries/real-estate-lending/': ('Accounting for Real Estate Lenders | YourFinB', None),
+ '/how-we-work/': ('Real Estate Accounting Pricing & How We Work | YourFinB', None),
+ '/about/': ('About Us: CA-Led Real Estate Accounting Team | YourFinB', None),
+ '/contact/': ('Contact Us: Book a Consultation | YourFinB', None),
+}
+
+# ---------- SEO: structured data (JSON-LD) ----------
+def _txt(h):
+    return html.unescape(re.sub(r'<[^>]+>', '', h)).replace('\xa0', ' ').strip()
+
+ORG_LD = {
+  '@type': ['ProfessionalService', 'AccountingService'], '@id': SITE + '/#org',
+  'name': 'YourFinB', 'legalName': 'YourFinB LLC', 'url': SITE + '/',
+  'logo': SITE + '/assets/logo.svg', 'image': SITE + '/assets/og.png',
+  'email': EMAIL, 'telephone': PHONE_TEL,
+  'description': 'Outsourced accounting for US real estate owners, property managers and CPA firms: property accounting, CAM reconciliation, multi-entity accounting, controller and fractional CFO services in Yardi, AppFolio, QuickBooks, Xero and Sage Intacct.',
+  'founder': {'@type': 'Person', 'name': 'Hritik Dang', 'jobTitle': 'Founder, Chartered Accountant'},
+  'address': [
+    {'@type': 'PostalAddress', 'streetAddress': '30 N Gould St, Ste N', 'addressLocality': 'Sheridan', 'addressRegion': 'WY', 'postalCode': '82801', 'addressCountry': 'US'},
+    {'@type': 'PostalAddress', 'streetAddress': 'Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna', 'addressLocality': 'Vadodara', 'addressRegion': 'Gujarat', 'postalCode': '390007', 'addressCountry': 'IN'}],
+  'areaServed': {'@type': 'Country', 'name': 'United States'},
+  'knowsAbout': ['Real estate accounting', 'Property accounting', 'CAM reconciliation', 'Yardi Breeze', 'Yardi Voyager', 'AppFolio', 'QuickBooks Online', 'Xero', 'Sage Intacct', 'Multi-entity accounting', 'Trust accounting', 'Month-end close'],
+  'serviceType': ['Outsourced property accounting', 'CAM reconciliation', 'Multi-entity accounting', 'Financial controller services', 'Fractional CFO services', 'White-label accounting for CPA firms', 'Accounting cleanup and migration'],
+}
+
+def jsonld(path, title, desc, body):
+    g = [dict(ORG_LD), {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'YourFinB', 'publisher': {'@id': SITE + '/#org'}}]
+    if path != '/':
+        g = [{'@type': ORG_LD['@type'], '@id': SITE + '/#org', 'name': 'YourFinB', 'url': SITE + '/'}]
+    g.append({'@type': 'WebPage', '@id': SITE + path + '#page', 'url': SITE + path, 'name': title, 'description': desc,
+              'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#org'}})
+    m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, re.S)
+    if m:
+        items = [(_txt(t), SITE + u) for u, t in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1))]
+        last = re.search(r'aria-current="page"[^>]*>(.*?)</span>', m.group(1), re.S)
+        if last: items.append((_txt(last.group(1)), SITE + path))
+        g.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]})
+    qs = re.findall(r'<details class="q"><summary>(.*?)</summary><div class="a">(.*?)</div></details>', body, re.S)
+    if qs:
+        g.append({'@type': 'FAQPage', '@id': SITE + path + '#faq', 'mainEntity': [
+            {'@type': 'Question', 'name': _txt(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _txt(a)}} for q, a in qs]})
+    if path.startswith('/solutions/') and path != '/solutions/':
+        g.append({'@type': 'Service', 'name': _txt(title.split(' | ')[0]), 'description': desc, 'url': SITE + path,
+                  'provider': {'@id': SITE + '/#org'}, 'areaServed': {'@type': 'Country', 'name': 'United States'}})
+    if path.startswith('/insights/') and path != '/insights/':
+        g.append({'@type': 'Article', 'headline': _txt(title.split(' | ')[0])[:110], 'description': desc, 'mainEntityOfPage': SITE + path,
+                  'author': {'@type': 'Person', 'name': 'Hritik Dang'}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/assets/og.png'})
+    return '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+
 def render(p):
     path = p['path']
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
-    desc = e(p['description'])
+    desc_raw = p['description']
+    if path in SEO:
+        title = SEO[path][0]
+        if SEO[path][1]: desc_raw = SEO[path][1]
+    desc = e(desc_raw)
     body = add_pic(path, highlight(path, p['body'])) + (CTA if p.get('cta', True) else '')
     head = ('<!doctype html><html lang="en"><head>' + GTM_HEAD + '<meta charset="utf-8"><meta name="google-site-verification" content="9NCrC-JitgNRkTfJF_i6uPr84G0ap4BgxnHvJCYwggk"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
@@ -220,6 +313,7 @@ def render(p):
             '</head><body>' + GTM_BODY + '<div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
             '<img src="/assets/logo-white.svg?v=1" width="229" height="69" alt=""></span><span class="splash-bar"></span></div></div>') % (
         e(title), desc, SITE, path, e(title), desc, SITE, path, SITE, VER)
+    head = head.replace('</head>', jsonld(path, title, desc_raw, body) + '</head>', 1)
     page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer() + ('' if p['path'] in NO_POPUP else popup()) + chat()
                  + '<script src="/assets/site.js?v=%s" defer></script></body></html>' % VER)
     out = os.path.join(ROOT, '404.html') if path == '/404/' else (
