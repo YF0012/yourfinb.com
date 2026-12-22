@@ -160,6 +160,15 @@ def add_pic(path, body):
     b = body.find('</div></section>', a2)
     return body[:a2] + '<div class="hero-grid pic"><div>' + body[a2:b] + '</div>' + fig + '</div>' + body[b:]
 
+# Google Tag Manager (container GTM-5STXMKDX, which loads Google Analytics), on every page.
+GTM_ID = 'GTM-5STXMKDX'
+GTM_HEAD = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            "})(window,document,'script','dataLayer','%s');</script>" % GTM_ID)
+GTM_BODY = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s" height="0" width="0" '
+            'style="display:none;visibility:hidden"></iframe></noscript>' % GTM_ID)
+
 NO_POPUP = ('/contact/', '/software/yardi/breeze-health-check/', '/privacy-policy/', '/terms-of-use/', '/data-protection/', '/sitemap/', '/404/')
 
 def popup():
@@ -197,7 +206,7 @@ def render(p):
     title = p['title'] if path == '/' else p['title'] + ' | YourFinB'
     desc = e(p['description'])
     body = add_pic(path, highlight(path, p['body'])) + (CTA if p.get('cta', True) else '')
-    head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    head = ('<!doctype html><html lang="en"><head>' + GTM_HEAD + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">'
             '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og.png">'
@@ -208,7 +217,7 @@ def render(p):
             '<script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType("navigation")[0],r=n&&n.type==="reload",'
             's=sessionStorage.getItem("yfb-splash");h=location.pathname==="/"&&(!n||n.type==="navigate");if(matchMedia("(prefers-reduced-motion: reduce)").matches||(s&&!r&&!h)){d.classList.add("no-splash")}'
             'else{sessionStorage.setItem("yfb-splash","1");d.classList.add("has-splash")}}catch(e){d.classList.add("no-splash")}})()</script>'
-            '</head><body><div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
+            '</head><body>' + GTM_BODY + '<div class="splash" aria-hidden="true"><div class="splash-in"><span class="splash-logo">'
             '<img src="/assets/logo-white.svg?v=1" width="229" height="69" alt=""></span><span class="splash-bar"></span></div></div>') % (
         e(title), desc, SITE, path, e(title), desc, SITE, path, SITE, VER)
     page_html = (head + header(p.get('nav', '')) + '<main id="main">' + body + '</main>' + footer() + ('' if p['path'] in NO_POPUP else popup()) + chat()
