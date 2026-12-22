@@ -7,15 +7,33 @@ def _crumb(title):
     return [('Home', '/'), SW, (title, '')]
 
 
+HUB_DESC = {
+    '/software/yardi/': 'Yardi Breeze, Breeze Premier and Voyager. Tenant ledgers, CAM, bank reconciliations, payables and month-end close, plus a free Breeze health check.',
+    '/software/appfolio/': 'Residential, commercial and association portfolios. Trust account reconciliations, owner statements and draws, payables and month-end close.',
+    '/software/quickbooks/': 'QuickBooks Online set up for property-level reporting. Classes by property, separate entity books, rent and deposit tracking and clean year-end packages.',
+    '/software/xero/': 'Xero with tracking categories by property and entity. Bank reconciliations, bills, loan splits and combined portfolio reporting.',
+    '/software/sage-intacct/': 'Multi-entity real estate in Sage Intacct. Entity close, dimensions by property, intercompany reconciliation and consolidated reporting.',
+    '/software/buildium/': 'Trust accounting, owner statements and HOA books for residential managers. Three-way trust reconciliations, owner draws and association reporting.',
+    '/software/rent-manager/': 'Residential and commercial portfolios, including CAM and recurring charges. Rent escalations checked against leases and year-end recovery reconciliations.',
+    '/software/entrata/': 'Multifamily, student and affordable communities on one platform. Resident ledgers, invoice processing, delinquency tracking and community-level close.',
+    '/software/realpage/': 'Multifamily accounting for OneSite and RealPage Accounting users. Resident activity reconciled to the ledger, payables, accruals and owner packages.',
+    '/software/mri/': 'Commercial and residential portfolios with recoveries and lease data. CAM, tax and insurance reconciliations, lease charge review and entity close.',
+    '/software/propertyware/': 'Single-family rental portfolios with owner and property-level reporting. Owner statements and distributions, turnover costs and trust reconciliations.',
+    '/software/resman/': 'Multifamily and affordable housing communities. Resident balances, payables, bank reconciliations and monthly financial statements with commentary.',
+    '/software/netsuite/': 'Multi-subsidiary general ledger and consolidation for real estate groups. Subsidiary close, intercompany and property system reconciliation.',
+    '/software/zoho-books/': 'Smaller portfolios with reporting tags by property and entity. Bank reconciliations, rent and deposit tracking, loan splits and year-end packages.',
+}
+
+
 def _index():
-    cards = ''.join('<article class="card scard"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">Learn more &rarr;</a></article>' % (t, d, h)
+    cards = ''.join('<article class="card scard"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">Learn more &rarr;</a></article>' % (t, HUB_DESC.get(h, d), h)
                     for h, t, d in SOFTWARE)
     body = hero([('Home', '/'), ('Software Expertise', '')], 'We work in the software you already use',
                 'Property accounting works the same way underneath, whichever platform holds it. We join your system, follow your setup and close the books there, '
                 'so there is nothing to migrate.',
                 [('Access', 'Named user logins you control'), ('Data', 'Stays in your system')])
     body += sec('<div class="cards">%s</div>' % cards)
-    ocards = ''.join('<article class="card scard"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">Learn more &rarr;</a></article>' % (t, d, h)
+    ocards = ''.join('<article class="card scard"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">Learn more &rarr;</a></article>' % (t, HUB_DESC.get(h, d), h)
                      for h, t, d in OTHER_SW)
     body += sec('<h2>Other platforms we work in</h2>'
                 '<p class="intro" style="max-width:820px">Buildium, Rent Manager, Entrata, RealPage, MRI, Propertyware, ResMan, NetSuite and Zoho Books. '
