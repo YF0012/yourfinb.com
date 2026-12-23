@@ -78,16 +78,29 @@ function builtInAnswer(text) {
   if (/^(thanks|thank you|thx|ok|okay|great|cool|perfect)\b/.test(t))
     return { reply: "You're welcome! Is there anything else I can help you with?", handoff: false };
   const person = /\b(talk|speak|call|meet|human|person|someone|contact me|book|consultation|quote|proposal)\b/.test(t);
-  const w = words(fixSpelling(t));
-  let best = null, bestScore = 0;
-  for (const x of QA_WORDS) {
-    let s = 0;
-    for (const k of w) { if (x.qw.has(k)) s += 3; else if (x.aw.has(k)) s += 1; }
-    if (s > bestScore || (s === bestScore && s > 0 && best && x.qw.size < best.qw.size)) { bestScore = s; best = x; }
-  }
-  if (best && bestScore >= 3) {
-    const toTeam = /share your name and email below/.test(best.a);
-    return { reply: best.a.replace(/\*\*/g, "") + (person && !toTeam ? "\n\nWould you like our team to contact you? Please share your name and email below." : ""), handoff: person || toTeam };
+  const pick = (q) => {
+    const w = words(fixSpelling(q));
+    let best = null, bestScore = 0;
+    const wantsReview = /health|check|review|audit|free/.test(q);
+    for (const x of QA_WORDS) {
+      if (!wantsReview && /health check|free.*review|screen-share review/i.test(x.q)) continue;
+      let sc = 0;
+      for (const k of w) { if (x.qw.has(k)) sc += 3; else if (x.aw.has(k)) sc += 1; }
+      if (sc > bestScore || (sc === bestScore && sc > 0 && best && x.qw.size < best.qw.size)) { bestScore = sc; best = x; }
+    }
+    return bestScore >= 3 ? best : null;
+  };
+  // a question with several parts ("Yardi and price?") gets one answer per part
+  const parts = t.split(/\?|\band also\b|\balso\b|\bplus\b|\band\b|[;&]/)
+    .map((x) => x.trim()).filter((x) => words(x).length >= 1);
+  let found = [];
+  if (parts.length > 1) for (const part of parts) { const b = pick(part); if (b && !found.includes(b)) found.push(b); }
+  if (found.length < 2) { const b = pick(t); found = b ? [b] : []; }
+  found = found.slice(0, 3);
+  if (found.length) {
+    const toTeam = found.some((b) => /share your name and email below/.test(b.a));
+    const reply = found.map((b) => b.a.replace(/\*\*/g, "")).join("\n\n");
+    return { reply: reply + (person && !toTeam ? "\n\nWould you like our team to contact you? Please share your name and email below." : ""), handoff: person || toTeam };
   }
   if (person) return { reply: "We'd be glad to connect you with our team. Please share your name and email below, and one of our accountants will get back to you within one business day.", handoff: true };
   return { reply: "That's a great question for our team. Please share your name and email below, and one of our accountants will get back to you within one business day. You can also reach us at info@yourfinb.com.", handoff: true };
