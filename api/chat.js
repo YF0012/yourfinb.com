@@ -122,6 +122,41 @@ function cleanMessages(raw) {
   return out;
 }
 
+// ---- Google Gemini (used when GEMINI_API_KEY is set and no Claude key is) ----
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+async function geminiAnswer(messages) {
+  const last = messages[messages.length - 1].content;
+  const transcript = messages.map((m) => (m.role === "user" ? "Visitor: " : "YourFinB: ") + m.content).join("\n\n");
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY, "Api-Revision": "2026-05-20" },
+      body: JSON.stringify({
+        model: GEMINI_MODEL,
+        store: false,
+        system_instruction: SYSTEM,
+        input: [{ type: "user_input", content: "Conversation so far on the YourFinB website chat:\n\n" + transcript + "\n\nWrite YourFinB's next reply to the visitor's last message, following your instructions exactly. Reply with the message text only." }],
+      }),
+    });
+    clearTimeout(timer);
+    if (!r.ok) { console.error("chat: Gemini error", r.status, (await r.text()).slice(0, 300)); return builtInAnswer(last); }
+    const data = await r.json();
+    let text = (data.steps || []).filter((st) => st.type === "model_output")
+      .flatMap((st) => st.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
+    text = text.replace(/^YourFinB:\s*/i, "");
+    const handoff = text.includes(HANDOFF);
+    text = text.split(HANDOFF).join("").trim();
+    if (!text) return builtInAnswer(last);
+    return { reply: text, handoff };
+  } catch (err) {
+    console.error("chat: Gemini request failed", err && err.message);
+    return builtInAnswer(last);
+  }
+}
+
 const FALLBACK_REPLY = "That's a great question for our team. Please share your name and email below, and one of our accountants will get back to you within one business day. You can also reach us at info@yourfinb.com.";
 
 export default async function handler(req, res) {
@@ -135,6 +170,7 @@ export default async function handler(req, res) {
   const messages = cleanMessages(body.messages);
   if (!messages) return res.status(400).json({ error: "bad request" });
 
+  if (!client && process.env.GEMINI_API_KEY) return res.status(200).json(await geminiAnswer(messages));
   if (!client) return res.status(200).json(builtInAnswer(messages[messages.length - 1].content));
 
   try {
