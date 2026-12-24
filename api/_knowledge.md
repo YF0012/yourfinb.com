@@ -17,7 +17,7 @@ Our email is info@yourfinb.com. You can also call or WhatsApp +1 914-386-2264.
 Our legal name is YourFinB LLC, a Wyoming limited liability company in the USA.
 
 **What does YourFinB mean?**
-YourFinB stands for "Your Finance Buddy": an accounting and finance team for US real estate companies, led by a Chartered Accountant.
+YourFinB stands for "Your Finance Buddy": an accounting and finance team for US real estate companies, with a named preparer and a separate reviewer on every close.
 
 **Is YourFinB a US company?**
 Yes. YourFinB LLC is a US company registered in Wyoming, and contracts and invoicing are with the US entity. Our accounting team works from our own office in Vadodara, India.
@@ -28,10 +28,10 @@ Yes. YourFinB LLC is a US company registered in Wyoming, and contracts and invoi
 YourFinB provides outsourced accounting for US real estate owners, property managers and CPA firms. We run property accounting, CAM reconciliations, multi-entity books, month-end close and reporting inside the client's own software. We work only in real estate.
 
 **Who leads YourFinB?**
-YourFinB is led by Hritik Dang, a Chartered Accountant (Institute of Chartered Accountants of India). He oversees every engagement personally, agrees scope with clients and sets the review standards.
+YourFinB is run by an experienced team that works only on US real estate accounting. Every engagement has a named preparer and a separate senior reviewer who agrees scope with the client and sets the review standards.
 
 **Do you file taxes or do audits? Is YourFinB a US CPA firm?**
-No. Hritik is not a US CPA, and YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
+No. YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
 
 **Where is the team based?**
 Our accountants work from our own office at Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India, with working hours that overlap the US business day for calls and approvals. Our US company, YourFinB LLC, is registered at 30 N Gould St, Ste N, Sheridan, WY 82801, USA; contracts and invoicing are with the US entity. The Wyoming address is a registered address, not a staffed office.
@@ -40,7 +40,7 @@ Our accountants work from our own office at Office 509, Empire Edge, Gotri - Vas
 The team draws on more than five years of experience in outsourced accounting for international clients. The people on client accounts are Dattu Chauhan (Manager), Jinita Panchmatiya (Senior Account Manager) and Nachiket Bhagwat (Account Manager). Hemang Bhatt handles international business development.
 
 **How is quality checked?**
-Every close is prepared by one accountant and reviewed by another before it reaches the client, with founder-level oversight. Each engagement has a named preparer and a separate reviewer.
+Every close is prepared by one accountant and reviewed by another before it reaches the client, with senior oversight. Each engagement has a named preparer and a separate reviewer.
 
 ## Real estate accounting
 
@@ -83,7 +83,7 @@ Yes. We provide real estate financial reporting to help owners understand the fi
 Reports can be prepared based on the client's portfolio structure and reporting requirements.
 
 **Can you handle month-end closing?**
-Yes. We provide monthly closing support, including bank reconciliations, AP/AR reviews, expense classification, accruals, intercompany reconciliations, and financial reporting. We follow a structured closing process. One accountant prepares the close, another accountant reviews it, and our founder oversees the engagement to help ensure accuracy before reports are shared with the client. Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.
+Yes. We provide monthly closing support, including bank reconciliations, AP/AR reviews, expense classification, accruals, intercompany reconciliations, and financial reporting. We follow a structured closing process. One accountant prepares the close, another accountant reviews it, and a senior team member oversees the engagement to help ensure accuracy before reports are shared with the client. Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.
 
 ## Services
 
@@ -174,7 +174,7 @@ No, not unless agreed in writing. We prepare payables for approval; releasing pa
 No. We work under named logins you create in your accounting system, with only the permissions the scope needs. Bank access and payments stay with your team.
 
 **Who will be my account manager or point of contact?**
-You get named accountants on your account: a preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.
+You get named accountants on your account: a preparer and a separate reviewer, with senior oversight on every close.
 
 **Can we cancel the service?**
 Yes. The notice period for monthly work is set out in the written proposal before work starts.
@@ -213,7 +213,7 @@ Our team will confirm this for your portfolio. Please share your name and email 
 Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
 
 **How long has YourFinB been in business, and how many clients do you have?**
-YourFinB draws on our team's more than five years of experience in outsourced accounting for international clients, through our founder's accounting practice, H Dang and Company. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
+YourFinB draws on our team's more than five years of experience in outsourced accounting for international clients. Our team will confirm this for your portfolio. Please share your name and email below, and one of our accountants will get back to you within one business day.
 
 **How soon can you start?**
 We start with a 30-minute introductory call, then review your ledgers and send a written scope and fee. Our typical engagement takes approximately four weeks from the initial discussion to the first close we run together.

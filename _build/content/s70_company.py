@@ -6,20 +6,14 @@ TEAM = [('Dattu Chauhan', 'Manager', "MBA (Finance) &middot; 4 years' experience
         ('Nachiket Bhagwat', 'Account Manager', "B.Com, M.Com &middot; 2 years' experience", 'nachiket-bhagwat'),
         ('Hemang Bhatt', 'International Business Development', "MCA &middot; 3 years' experience", 'hemang-bhatt')]
 
-about = hero([('Home', '/'), ('About Us', '')], 'A real estate finance team led by a Chartered Accountant',
+about = hero([('Home', '/'), ('About Us', '')], 'An accounting team that works only on US real estate',
              'YourFinB gives US real estate companies an experienced accounting and finance team, with structured processes and senior oversight, working inside their existing systems.')
-about += sec('<div class="two founder">'
-             '<div class="mono"><img src="/assets/team/hritik-dang.webp?v=2" alt="CA Hritik Dang, Founder" width="640" height="800"></div>'
-             '<div><h2>Hritik Dang, Chartered Accountant</h2>'
-             '<p>Hritik is a Chartered Accountant (Institute of Chartered Accountants of India) and the founder of YourFinB. His experience spans international accounting, real estate finance, financial modeling and FP&amp;A.</p>'
-             '<p>He also leads <strong>H Dang and Company</strong>, an established accounting and advisory firm that supports international clients with outsourced accounting, reporting and advisory work. YourFinB draws on that team&rsquo;s more than five years of experience and serves US real estate companies specifically.</p>'
-             '<p>Hritik oversees every YourFinB engagement personally: he agrees scope with clients, sets the review standards and is available to client leadership directly.</p>'
-             '<p class="muted">Hritik is not a US CPA, and YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we work alongside your CPA for tax and assurance.</p></div></div>')
 about += sec('<h2>How we are set up, stated plainly</h2><div class="cards">%s</div>' % ''.join(
     '<div class="card scard"><h3>%s</h3><p style="margin:0">%s</p></div>' % x for x in [
         ('US entity', 'YourFinB LLC is a Wyoming limited liability company. Our Sheridan, Wyoming address is a registered address, not a staffed office. Contracts and invoicing are with the US entity.'),
         ('Delivery team', 'Our accountants work from our own office at %s, on company-managed devices, with working hours that overlap the US business day for calls and approvals.' % IN_ADDR),
-        ('Professional oversight', 'Each engagement has a named preparer and a separate reviewer, with founder-level oversight. You always know who is doing the work and who checked it.')]), 'bg-beige')
+        ('Professional oversight', 'Each engagement has a named preparer and a separate reviewer, with senior oversight. You always know who is doing the work and who checked it.'),
+        ('What we are not', 'YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services or file taxes, and we work alongside your CPA for tax and assurance.')]), 'bg-beige')
 about += sec('<h2>The people on your account</h2><div class="team4">%s</div>' % ''.join(
     '<div class="person"><div class="pi"><img src="/assets/team/%s.webp?v=5" alt="%s, %s" width="640" height="800" loading="lazy"></div><div class="pt"><h3>%s</h3><p class="r">%s</p><p>%s</p></div></div>'
     % (img, n, r, n, r, q) for n, r, q, img in TEAM))
@@ -57,7 +51,7 @@ pr += sec('<h2>How we stay in touch</h2><div class="cards">%s</div>' % ''.join(
     '<div class="card scard"><h3>%s</h3><p style="margin:0">%s</p></div>' % x for x in [
         ('Weekly', 'Open-items list and questions, shared in one place.'),
         ('Monthly', 'Reporting package on an agreed date, followed by a review call.'),
-        ('Always', 'Direct email access to your account lead and to our founder.')]), 'bg-grey')
+        ('Always', 'Direct email access to your account lead and your reviewer.')]), 'bg-grey')
 pr += faq([("Why don't you publish a single price?", 'Two portfolios with the same number of properties can need very different work: entities, bank accounts, tenants, lease terms and reporting deadlines all change the effort. We review your setup first and then commit to a fixed fee in writing.'),
            ('Is there a minimum term?', 'The notice period for monthly work is set out in the written proposal before we start, so you know the commitment up front. Projects run to their agreed scope.'),
            ('Do you offer a trial?', 'You can start with a fixed-fee project, such as a reconciliation catch-up or a CAM reconciliation, before committing to monthly work. Yardi Breeze users can also book our free 30-minute health check.')])
@@ -101,7 +95,7 @@ ct += '<section class="sec bg-grey"><div class="wrap art ct">%s%s</div></section
 
 # ---------- Our Office ----------
 GALLERY = [
-    ('office-cabin', 'The founder&rsquo;s cabin', 'Where CA Hritik Dang reviews engagements, agrees scope with clients and joins calls with client leadership.', 'wide'),
+    ('office-cabin', 'The review cabin', 'Where engagements are reviewed, scope is agreed with clients and calls with client leadership take place.', 'wide'),
     ('office-team-workspace', 'The accounting team&rsquo;s workspace', 'Our accountants work side by side here, so every close has a preparer and a reviewer in the same room.', 'tall'),
     ('office-cabin-desk', 'Video calls with clients', 'A quiet, wood-panelled room with a large screen for walkthroughs, month-end reviews and onboarding calls.', ''),
     ('office-terrace', 'The terrace garden', 'An open-air space for breaks and informal team discussions after a long close.', 'wide'),
@@ -111,7 +105,7 @@ office = hero([('Home', '/'), ('About Us', '/about/'), ('Our Office', '')], 'Ins
 office += sec('<div class="two side"><h2>A real office, a real team</h2><div>%s</div></div>' % dash([
     'Our accountants work together from our own office, not from home.',
     'Work is done on company-managed devices, with working hours that overlap the US business day for calls and approvals.',
-    'Each engagement has a named preparer and a separate reviewer, with oversight from our founder, CA Hritik Dang.'], top=True))
+    'Each engagement has a named preparer and a separate reviewer, with senior oversight on every close.'], top=True))
 office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p class="muted og-tip">Click any photo to see it larger.</p><div class="og">%s</div>' % ''.join(
     '<figure class="og-i rv %s" style="--d:%dms"><button type="button" class="og-b" data-full="/assets/img/%s.webp?v=2" data-cap="%s" aria-label="View larger: %s">'
     '<img src="/assets/img/%s-sm.webp?v=2" srcset="/assets/img/%s-sm.webp?v=2 800w, /assets/img/%s.webp?v=2 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="%s" width="800" height="600" loading="lazy" decoding="async"></button>'
@@ -120,12 +114,12 @@ office += sec('<p class="eyebrow">Photo gallery</p><h2>Take a look around</h2><p
     + '<div class="og-lb" id="og-lb" hidden role="dialog" aria-modal="true" aria-label="Office photo"><button type="button" class="og-x" aria-label="Close">&times;</button>'
       '<button type="button" class="og-nav og-prev" aria-label="Previous photo">&larr;</button><figure><img alt=""><figcaption></figcaption></figure>'
       '<button type="button" class="og-nav og-next" aria-label="Next photo">&rarr;</button></div>', 'bg-beige')
-XMAS = [('xmas-tree', 'Our Christmas tree', 'Decorated by the team in the founder&rsquo;s cabin.'),
+XMAS = [('xmas-tree', 'Our Christmas tree', 'Decorated by the team in the review cabin.'),
         ('xmas-door', 'Merry Christmas at the door', 'Stars, stockings and tinsel to welcome everyone in.'),
         ('xmas-decor', 'Festive touches', 'Tinsel and greenery along the cabin sideboard.')]
 office += sec('<div class="xm"><div class="xm-snow" aria-hidden="true">%s</div>'
               '<p class="eyebrow">Life at YourFinB</p><h2>Celebrating Christmas <span class="xm-star" aria-hidden="true">&#9733;</span></h2>'
-              '<p class="xm-lead">Our clients are in the US, so Christmas matters to us too. This December the team decorated the office together, from the tree in the founder&rsquo;s cabin to the front door. Merry Christmas and happy holidays from all of us at YourFinB.</p>'
+              '<p class="xm-lead">Our clients are in the US, so Christmas matters to us too. This December the team decorated the office together, from the tree in the cabin to the front door. Merry Christmas and happy holidays from all of us at YourFinB.</p>'
               '<div class="og xm-g">%s</div></div>' % (
     ''.join('<i style="--x:%d%%;--t:%ds;--s:%dpx;--w:%ds"></i>' % (x, t, sz, w) for x, t, sz, w in
             [(4,0,6,11),(13,4,4,14),(22,2,7,12),(31,7,5,15),(40,1,4,13),(49,5,6,11),(58,3,5,16),(67,8,7,12),(76,2,4,14),(85,6,6,13),(94,4,5,15)]),
@@ -137,7 +131,7 @@ office += sec('<div class="og-visit"><div><p class="eyebrow">See it for yourself
               '<div class="og-acts">%s<a class="lnk" href="/about/">Meet the team &rarr;</a></div></div>' % btn('Book a consultation', CAL))
 
 PAGES = [
-    page('/about/', 'About YourFinB', 'A real estate finance team led by Chartered Accountant Hritik Dang, working inside your systems with a preparer and reviewer on every close.', 'about', about),
+    page('/about/', 'About YourFinB', 'An accounting team that works only on US real estate, working inside your systems with a preparer and reviewer on every close.', 'about', about),
     page('/about/our-office/', 'Our Office', 'Photos of the YourFinB office in India, where our accountants prepare and review client books on company-managed devices.', 'about', office),
     page('/how-we-work/', 'How we work and pricing', 'Scope-based engagements for recurring real estate accounting: what determines the fee, how we start and what stays with your team.', 'about', pr),
     page('/contact/', 'Contact', 'Book a confidential consultation with YourFinB. Tell us about your portfolio, entities and systems; we reply within one business day.', 'contact', ct, cta=False),

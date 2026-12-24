@@ -53,7 +53,7 @@ cam_body = '''<p>Most commercial leases ask tenants to pay their share of the pr
 cam_art = hero([('Home', '/'), ('Insights', '/insights/'), ('How CAM reconciliations work in commercial real estate', '')],
                'How CAM reconciliations work in commercial real estate',
                'Pro-rata shares, gross-ups, caps and base years explained step by step, with the checks that prevent tenant disputes.',
-               buttons=False, byline='By Hritik Dang, Chartered Accountant &middot; Updated December 2026 &middot; 7 min read')
+               buttons=False, byline='By the YourFinB team &middot; Updated December 2026 &middot; 7 min read')
 cam_art += '<section class="sec"><div class="wrap art"><div class="prose">%s</div>%s</div></section>' % (cam_body, side_more([
     ('/insights/common-yardi-accounting-mistakes/', 'Common Yardi accounting mistakes and how to prevent them'),
     ('/insights/multi-property-multi-entity-accounting/', 'How to manage accounting across multiple properties and entities'),

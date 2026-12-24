@@ -90,7 +90,7 @@ CASES = {
                  body='Reviewing appraisal-related expenditure and classifying refinancing costs across ten properties.'),
 }
 CASE_NOTE = ("These case studies describe different parts of one ongoing engagement with a US commercial real estate group. "
-             "Some of the work was delivered through our founder's accounting practice, H Dang and Company. The client is not named, "
+             "The client is not named, "
              "and tenant names, transaction details and non-public financial information are withheld. Images are stock photographs, not client properties.")
 
 def e(s):

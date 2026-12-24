@@ -67,7 +67,7 @@ def footer():
 
 # Key phrase in each page's H1 gets an animated marker highlight
 HL = {
- '/': 'US real estate', '/about/': 'Chartered Accountant', '/about/our-office/': 'our office', '/case-studies/': 'US commercial real estate',
+ '/': 'US real estate', '/about/': 'US real estate', '/about/our-office/': 'our office', '/case-studies/': 'US commercial real estate',
  '/case-studies/multi-entity-commercial-portfolio/': 'Multi-entity accounting',
  '/case-studies/property-accounting-and-cam/': 'CAM reconciliations',
  '/case-studies/refinancing-support/': 'ten-property commercial refinancing',
@@ -130,7 +130,7 @@ def words(h):
 # Photo on the right side of banners that have no fact panel
 PIC = {
  '/about/': ('about-office', 'Bright open-plan office with a long meeting table'),
- '/about/our-office/': ('office-hero', 'The founder&rsquo;s cabin at the YourFinB office'),
+ '/about/our-office/': ('office-hero', 'A cabin at the YourFinB office'),
  '/how-we-work/': ('desk-notes', 'Accountant making notes at a desk'),
  '/contact/': ('handshake', 'Two people shaking hands'),
  '/data-protection/': ('signing', 'Signing a confidentiality agreement'),
@@ -195,7 +195,7 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
 def chat():
     faq = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rsaquo;</i></button>' % (x, x) for x in CHAT_TOPICS)
     arrow = '<i aria-hidden="true">&rarr;</i>'
-    avs = ''.join('<img src="/assets/team/%s.webp?v=2" alt="" width="30" height="30">' % n for n in ('hritik-dang', 'jinita-panchmatiya', 'dattu-chauhan'))
+    avs = ''.join('<img src="/assets/team/%s.webp?v=2" alt="" width="30" height="30">' % n for n in ('jinita-panchmatiya', 'dattu-chauhan', 'nachiket-bhagwat'))
     x = '<button type="button" class="wa-x" aria-label="Close chat">&times;</button>'
     return ('<div class="wa" id="wa">'
             '<div class="wa-panel hc" id="wa-panel" role="dialog" aria-label="YourFinB help" hidden>'
@@ -261,7 +261,7 @@ SEO = {
  '/industries/real-estate-developers/': ('Real Estate Developer Accounting Services | YourFinB', None),
  '/software/quickbooks/': ('QuickBooks Bookkeeping for Rental Properties | YourFinB', None),
  '/': ('Outsourced Real Estate Accounting Firm | YourFinB',
-       'Outsourced real estate and property accounting for US owners, property managers and CPA firms. Yardi Breeze, AppFolio and QuickBooks bookkeeping, CAM reconciliation and month-end close by a CA-led team.'),
+       'Outsourced real estate and property accounting for US owners, property managers and CPA firms. Yardi Breeze, AppFolio and QuickBooks bookkeeping, CAM reconciliation and month-end close by a team that works only on real estate.'),
  '/solutions/': ('Real Estate Accounting Services | YourFinB', None),
  '/solutions/outsourced-property-accounting/': ('Outsourced Property Accounting Services | YourFinB',
        'Outsourced property accounting and bookkeeping for US real estate: bank and trust reconciliations, payables, tenant receivables, owner statements and month-end close inside Yardi, AppFolio or QuickBooks.'),
@@ -291,7 +291,7 @@ SEO = {
  '/industries/real-estate-private-equity/': ('Real Estate Private Equity Accounting | YourFinB', None),
  '/industries/real-estate-lending/': ('Accounting for Real Estate Lenders | YourFinB', None),
  '/how-we-work/': ('Real Estate Accounting Pricing & How We Work | YourFinB', None),
- '/about/': ('About Us: CA-Led Real Estate Accounting Team | YourFinB', None),
+ '/about/': ('About Us: Real Estate Accounting Team | YourFinB', None),
  '/about/our-office/': ('Our Office: Inside the YourFinB Accounting Team | YourFinB', None),
  '/contact/': ('Contact Us: Book a Consultation | YourFinB', None),
 }
@@ -306,7 +306,6 @@ ORG_LD = {
   'logo': SITE + '/assets/logo.svg', 'image': SITE + '/assets/og.png',
   'email': EMAIL, 'telephone': PHONE_TEL,
   'description': 'Outsourced accounting for US real estate owners, property managers and CPA firms: property accounting, CAM reconciliation, multi-entity accounting, controller and fractional CFO services in Yardi, AppFolio, QuickBooks, Xero and Sage Intacct.',
-  'founder': {'@type': 'Person', 'name': 'Hritik Dang', 'jobTitle': 'Founder, Chartered Accountant'},
   'address': [
     {'@type': 'PostalAddress', 'streetAddress': '30 N Gould St, Ste N', 'addressLocality': 'Sheridan', 'addressRegion': 'WY', 'postalCode': '82801', 'addressCountry': 'US'},
     {'@type': 'PostalAddress', 'streetAddress': 'Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna', 'addressLocality': 'Vadodara', 'addressRegion': 'Gujarat', 'postalCode': '390007', 'addressCountry': 'IN'}],
@@ -337,7 +336,7 @@ def jsonld(path, title, desc, body):
                   'provider': {'@id': SITE + '/#org'}, 'areaServed': {'@type': 'Country', 'name': 'United States'}})
     if path.startswith('/insights/') and path != '/insights/':
         g.append({'@type': 'Article', 'headline': _txt(title.split(' | ')[0])[:110], 'description': desc, 'mainEntityOfPage': SITE + path,
-                  'author': {'@type': 'Person', 'name': 'Hritik Dang'}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/assets/og.png'})
+                  'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/assets/og.png'})
     return '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def render(p):

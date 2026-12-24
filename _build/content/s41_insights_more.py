@@ -1,6 +1,6 @@
 from lib import *
 
-BYLINE = 'By Hritik Dang, Chartered Accountant &middot; Updated December 2026 &middot; %d min read'
+BYLINE = 'By the YourFinB team &middot; Updated December 2026 &middot; %d min read'
 DISCLAIMER = ('<p class="muted small" style="margin-top:36px">This article is general information for US real estate professionals, '
               'not accounting, tax or legal advice for your situation. %s; confirm the approach with your CPA.</p>')
 

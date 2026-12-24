@@ -27,20 +27,20 @@ ROWS = [
 ]
 WHY = [
     ('We only do real estate', "Tenant ledgers, recoveries, intercompany and lender reporting are our daily work. We don't take on general small-business bookkeeping."),
-    ('Two people on every close', 'One accountant prepares, a second reviews, and Hritik oversees the engagement. Nothing reaches you unchecked.'),
-    ('You talk to the people doing the work', 'No sales layer in between. You email your accountant and Hritik directly.'),
+    ('Two people on every close', 'One accountant prepares, a second reviews, and a senior team member oversees the engagement. Nothing reaches you unchecked.'),
+    ('You talk to the people doing the work', 'No sales layer in between. You email your accountant and their reviewer directly.'),
     ('Your system, your data', 'We work in your Yardi, AppFolio or QuickBooks under named logins you control and can switch off at any time.'),
 ]
 
 b = ('<section class="hhero"><div class="hhero-t"><h1>Accounting for US real estate owners and property managers</h1>'
-     '<p>Property accounting, multi-entity books and controller support, done inside your Yardi, AppFolio or QuickBooks by a CA-led team that works only on real estate.</p>'
+     '<p>Property accounting, multi-entity books and controller support, done inside your Yardi, AppFolio or QuickBooks by a team that works only on real estate.</p>'
      '<div class="btns">%s%s</div>'
      '<a class="hproof" href="/case-studies/multi-entity-commercial-portfolio/"><b>Current work:</b> accounting for a 30&ndash;40 property US commercial portfolio in Yardi Breeze <span aria-hidden="true">&rarr;</span></a></div>'
      '<div class="hhero-i"><img src="/assets/img/hero-home-pillar.webp" alt="Looking up at a modern office building with a concrete pillar and lit windows" width="1002" height="958" fetchpriority="high"></div></section>') % (
     btn('Book a consultation', CAL), btn('See what we do', '/solutions/', 'ow'))
 
 b += sec('<div class="two"><p class="lead-serif">We run property accounting, CAM and multi-entity reporting for US real estate portfolios of any size, from a handful of buildings to large multi-entity groups.</p>'
-         '<div><p>YourFinB is led by Hritik Dang, a Chartered Accountant. Our team brings more than five years of experience in outsourced accounting for international clients, working from our own office in India. Our working hours overlap the US working day.</p>'
+         '<div><p>Our team brings more than five years of experience in outsourced accounting for international clients, working from our own office in India. Our working hours overlap the US working day.</p>'
          '<p>We work only in real estate, and every close is prepared by one accountant and reviewed by another before it reaches you.</p>'
          '<a class="lnk" href="/about/">About the team &rarr;</a></div></div>')
 
@@ -90,5 +90,5 @@ b += sec('<div class="two"><div><h2>See what you would receive</h2>'
              ''.join('<li><a href="%s">%s &rarr;</a></li>' % x for x in ins)), 'bg-beige')
 
 PAGES = [page('/', 'YourFinB | Accounting for US real estate owners and property managers',
-              'Property accounting, multi-entity books and controller support inside your Yardi, AppFolio or QuickBooks, by a CA-led team that works only on real estate.',
+              'Property accounting, multi-entity books and controller support inside your Yardi, AppFolio or QuickBooks, by a team that works only on real estate.',
               'home', b)]

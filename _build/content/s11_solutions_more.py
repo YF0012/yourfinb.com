@@ -62,7 +62,7 @@ PAGES = [
         'solutions', _crumb('/solutions/financial-controller-services/'),
         'Controller oversight that makes sure the close is reviewed, documented and on time',
         'A senior accountant who reviews the work, owns the close calendar and keeps your controls in place, whether your bookkeeping is done in-house, by another provider or by us.',
-        [('Built for', 'Real estate groups with a bookkeeper but no controller'), ('Led by', 'Chartered Accountant-led team'),
+        [('Built for', 'Real estate groups with a bookkeeper but no controller'), ('Led by', 'Senior real estate accountants'),
          ('Engagement', 'Monthly retainer, scoped to your close')],
         SAMPLE_REPORT,
         [('Nobody reviews the bookkeeping', 'Entries are posted and statements are sent, but no one checks the balance sheet before they go out.'),
