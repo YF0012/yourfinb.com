@@ -56,13 +56,13 @@ def footer():
             '<p>Outsourced accounting and finance team for US real estate owners, operators, managers and lenders.</p>'
             '<p><a href="mailto:%s">%s</a><br><a href="tel:%s">%s</a></p>'
             '<div class="addrs"><div class="addr"><small>Registered office &middot; USA</small>YourFinB LLC, a Wyoming limited liability company<br>%s</div>'
-            '<div class="addr"><small>India office</small>%s</div></div></div>'
+            '</div></div>'
             '<div><h4>Solutions</h4>%s</div><div><h4>Industries</h4>%s</div><div><h4>Software</h4>%s</div><div><h4>Company</h4>%s</div></div>'
             '<p class="disc">YourFinB is an outsourced accounting and finance firm. It is not a licensed US CPA firm and does not provide audit, review, attest, legal or investment advisory services. Tax returns and attest engagements remain with your CPA.</p>'
             '<div class="ftr-bot"><span>&copy; 2026 YourFinB LLC. All rights reserved.</span><nav aria-label="Legal">'
             '<a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>'
             '<a href="/data-protection/">Data Protection and Confidentiality</a><a href="/sitemap/">Sitemap</a></nav></div>'
-            '</div></footer>') % (EMAIL, EMAIL, PHONE_TEL, PHONE, REG_ADDR, IN_ADDR,
+            '</div></footer>') % (EMAIL, EMAIL, PHONE_TEL, PHONE, REG_ADDR,
                                    col(SOLUTIONS), col(INDUSTRIES), col(SOFTWARE + [('/software/', 'All platforms')]), col(COMPANY))
 
 # Key phrase in each page's H1 gets an animated marker highlight
@@ -195,14 +195,13 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
 def chat():
     faq = ''.join('<button type="button" class="wa-opt" data-msg="%s"><span>%s</span><i aria-hidden="true">&rsaquo;</i></button>' % (x, x) for x in CHAT_TOPICS)
     arrow = '<i aria-hidden="true">&rarr;</i>'
-    avs = ''.join('<img src="/assets/team/%s.webp?v=2" alt="" width="30" height="30">' % n for n in ('jinita-panchmatiya', 'dattu-chauhan', 'nachiket-bhagwat'))
     x = '<button type="button" class="wa-x" aria-label="Close chat">&times;</button>'
     return ('<div class="wa" id="wa">'
             '<div class="wa-panel hc" id="wa-panel" role="dialog" aria-label="YourFinB help" hidden>'
             # ---- Home view
             '<div class="hc-view hc-home" data-view="home">'
             '<div class="hc-top"><div class="hc-row"><img class="hc-logo" src="/assets/logo-white.svg" alt="YourFinB" width="110" height="34">'
-            '<div class="hc-avs">' + avs + '</div>' + x + '</div>'
+            + x + '</div>'
             '<h3>Hello 👋<br>How can we help?</h3><p>Real estate accounting answers, any time.</p></div>'
             '<div class="hc-cards">'
             '<button type="button" class="hc-card main" data-go="chat"><span><b>Ask a question</b><small>Instant answers from our team&rsquo;s guide</small></span>' + arrow + '</button>'
@@ -234,7 +233,7 @@ def chat():
             '<a class="hc-card" href="tel:' + PHONE_TEL + '"><span><b>Call or WhatsApp</b><small>' + PHONE + '</small></span>' + arrow + '</a>'
             '<a class="hc-card" href="' + CAL + '" target="_blank" rel="noopener"><span><b>Book a 30-minute call</b><small>Pick a time that suits you</small></span>' + arrow + '</a>'
             '<a class="hc-card" href="/contact/"><span><b>Contact page</b><small>Send us your portfolio details</small></span>' + arrow + '</a>'
-            '<p class="hc-addr"><b>India office</b> Office 509, Empire Edge, Gotri - Vasna Rd, Vadodara, Gujarat 390007<br><b>Registered office (USA)</b> 30 N Gould St, Ste N, Sheridan, WY 82801</p></div></div>'
+            '<p class="hc-addr"><b>Registered office (USA)</b> 30 N Gould St, Ste N, Sheridan, WY 82801</p></div></div>'
             # ---- Tabs
             '<nav class="hc-tabs" aria-label="Help sections"><button type="button" data-go="home" class="on">Home</button><button type="button" data-go="chat">Chat</button><button type="button" data-go="contact">Contact</button></nav>'
             '</div>'
@@ -307,8 +306,7 @@ ORG_LD = {
   'email': EMAIL, 'telephone': PHONE_TEL,
   'description': 'Outsourced accounting for US real estate owners, property managers and CPA firms: property accounting, CAM reconciliation, multi-entity accounting, controller and fractional CFO services in Yardi, AppFolio, QuickBooks, Xero and Sage Intacct.',
   'address': [
-    {'@type': 'PostalAddress', 'streetAddress': '30 N Gould St, Ste N', 'addressLocality': 'Sheridan', 'addressRegion': 'WY', 'postalCode': '82801', 'addressCountry': 'US'},
-    {'@type': 'PostalAddress', 'streetAddress': 'Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna', 'addressLocality': 'Vadodara', 'addressRegion': 'Gujarat', 'postalCode': '390007', 'addressCountry': 'IN'}],
+    {'@type': 'PostalAddress', 'streetAddress': '30 N Gould St, Ste N', 'addressLocality': 'Sheridan', 'addressRegion': 'WY', 'postalCode': '82801', 'addressCountry': 'US'}],
   'areaServed': {'@type': 'Country', 'name': 'United States'},
   'knowsAbout': ['Real estate accounting', 'Property accounting', 'CAM reconciliation', 'Yardi Breeze', 'Yardi Voyager', 'AppFolio', 'QuickBooks Online', 'Xero', 'Sage Intacct', 'Multi-entity accounting', 'Trust accounting', 'Month-end close'],
   'serviceType': ['Outsourced property accounting', 'CAM reconciliation', 'Multi-entity accounting', 'Financial controller services', 'Fractional CFO services', 'White-label accounting for CPA firms', 'Accounting cleanup and migration'],

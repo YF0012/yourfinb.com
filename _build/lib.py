@@ -11,7 +11,6 @@ PHONE = '+1 914-386-2264'
 PHONE_TEL = '+19143862264'
 SITE = 'https://yourfinb.com'
 REG_ADDR = '30 N Gould St, Ste N, Sheridan, WY 82801, USA'
-IN_ADDR = 'Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India'
 
 # ---------- URL map ----------
 SOLUTIONS = [

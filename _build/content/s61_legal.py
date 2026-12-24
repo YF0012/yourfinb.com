@@ -13,7 +13,7 @@ def _legal(path, title, h1, lead, description, inner):
 _privacy = (
     '<h2>Who we are</h2>'
     '<p>This website is operated by YourFinB LLC, a Wyoming limited liability company with its registered address at %s. '
-    'Our accounting team works from our office at %s. In this policy, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; mean YourFinB LLC.</p>'
+    'Our accounting team works from our own office in India. In this policy, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; mean YourFinB LLC.</p>'
     '<p>This policy explains what personal information we receive through this website and related channels, how we use it and the choices you have.</p>'
 
     '<h2>What we collect</h2>'
@@ -63,7 +63,7 @@ _privacy = (
 
     '<h2>Contact</h2>'
     '<p>For questions or requests about this policy, email %s or write to YourFinB LLC, %s.</p>'
-) % (REG_ADDR, IN_ADDR, MAIL, REG_ADDR)
+) % (REG_ADDR, MAIL, REG_ADDR)
 
 _terms = (
     '<p>These terms apply to your use of yourfinb.com, operated by YourFinB LLC, a Wyoming limited liability company with its registered address at %s. '
@@ -127,7 +127,7 @@ _dp = (
     '<ul>'
     '<li><strong>Company-managed devices.</strong> Client work is done on company-managed computers with full-disk encryption.</li>'
     '<li><strong>Multi-factor authentication.</strong> We use multi-factor authentication on our email and on client systems wherever the system supports it.</li>'
-    '<li><strong>Office access.</strong> Our office in Vadodara, India is access-controlled, and client work is done from the office or on managed devices.</li>'
+    '<li><strong>Office access.</strong> Our office in India is access-controlled, and client work is done from the office or on managed devices.</li>'
     '</ul>'
 
     '<h2>Sharing documents</h2>'

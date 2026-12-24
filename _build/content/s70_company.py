@@ -1,22 +1,15 @@
 from lib import *
 
 # ---------- About ----------
-TEAM = [('Dattu Chauhan', 'Manager', "MBA (Finance) &middot; 4 years' experience", 'dattu-chauhan'),
-        ('Jinita Panchmatiya', 'Senior Account Manager', "M.Com (Finance), MBA (Finance) &middot; 3 years' experience", 'jinita-panchmatiya'),
-        ('Nachiket Bhagwat', 'Account Manager', "B.Com, M.Com &middot; 2 years' experience", 'nachiket-bhagwat'),
-        ('Hemang Bhatt', 'International Business Development', "MCA &middot; 3 years' experience", 'hemang-bhatt')]
 
 about = hero([('Home', '/'), ('About Us', '')], 'An accounting team that works only on US real estate',
              'YourFinB gives US real estate companies an experienced accounting and finance team, with structured processes and senior oversight, working inside their existing systems.')
 about += sec('<h2>How we are set up, stated plainly</h2><div class="cards">%s</div>' % ''.join(
     '<div class="card scard"><h3>%s</h3><p style="margin:0">%s</p></div>' % x for x in [
         ('US entity', 'YourFinB LLC is a Wyoming limited liability company. Our Sheridan, Wyoming address is a registered address, not a staffed office. Contracts and invoicing are with the US entity.'),
-        ('Delivery team', 'Our accountants work from our own office at %s, on company-managed devices, with working hours that overlap the US business day for calls and approvals.' % IN_ADDR),
+        ('Delivery team', 'Our accountants work from our own office in India, on company-managed devices, with working hours that overlap the US business day for calls and approvals.'),
         ('Professional oversight', 'Each engagement has a named preparer and a separate reviewer, with senior oversight. You always know who is doing the work and who checked it.'),
         ('What we are not', 'YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services or file taxes, and we work alongside your CPA for tax and assurance.')]), 'bg-beige')
-about += sec('<h2>The people on your account</h2><div class="team4">%s</div>' % ''.join(
-    '<div class="person"><div class="pi"><img src="/assets/team/%s.webp?v=5" alt="%s, %s" width="640" height="800" loading="lazy"></div><div class="pt"><h3>%s</h3><p class="r">%s</p><p>%s</p></div></div>'
-    % (img, n, r, n, r, q) for n, r, q, img in TEAM))
 about += sec('<div class="two side"><h2>Real estate, and only the work we do well</h2><div>%s<p style="margin-top:20px"><a class="lnk" href="/about/our-office/">See inside our office &rarr;</a> &nbsp; <a class="lnk" href="/data-protection/">How we protect client data &rarr;</a></p></div></div>'
              % dash(['We work with US real estate owners, operators, property managers, developers, lenders and the CPA firms that serve them.',
                      'We work in your systems: Yardi Breeze, Yardi Voyager, AppFolio, QuickBooks Online, Xero, Sage Intacct and others.',
@@ -85,8 +78,8 @@ side = ('<aside class="side"><div class="sc top"><h3>Prefer to pick a time?</h3>
         '<div class="sc"><h3>Other ways to reach us</h3><p style="color:var(--ink);line-height:2"><a class="ul" href="mailto:%s">%s</a><br><a class="ul" href="tel:%s">%s</a><br>'
         '<a class="ul" href="%s" target="_blank" rel="noopener">WhatsApp</a></p>'
         '<div class="addrs"><div class="addr"><small>Registered office &middot; USA</small>YourFinB LLC<br>%s<br><em>A registered address, not a staffed office.</em></div>'
-        '<div class="addr"><small>India office &middot; where our team works</small>%s</div></div></div>%s</aside>'
-        % (btn('Book a consultation', CAL, 'navy'), EMAIL, EMAIL, PHONE_TEL, PHONE, WA, REG_ADDR, IN_ADDR,
+        '</div></div>%s</aside>'
+        % (btn('Book a consultation', CAL, 'navy'), EMAIL, EMAIL, PHONE_TEL, PHONE, WA, REG_ADDR,
            dash(['A reply within one business day', "Discussed in confidence; we're happy to sign an NDA before detailed conversations", 'No obligation'], top=True)))
 ct = hero([('Home', '/'), ('Contact', '')], 'Book a confidential consultation',
           "Tell us about your portfolio, entities and systems. We'll come back with an honest view of how we could help and what it would cost.", buttons=False)
@@ -128,7 +121,7 @@ office += sec('<div class="xm"><div class="xm-snow" aria-hidden="true">%s</div>'
             '<figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (k * 110, img, t, t, img, t, t, d) for k, (img, t, d) in enumerate(XMAS))), 'xm-sec')
 office += sec('<div class="og-visit"><div><p class="eyebrow">See it for yourself</p><h2>Meet the team behind your books</h2>'
               '<p>Book a 30-minute call and meet the people who would prepare and review your books. We are happy to show you around the office on video.</p></div>'
-              '<div class="og-acts">%s<a class="lnk" href="/about/">Meet the team &rarr;</a></div></div>' % btn('Book a consultation', CAL))
+              '<div class="og-acts">%s<a class="lnk" href="/about/">About us &rarr;</a></div></div>' % btn('Book a consultation', CAL))
 
 PAGES = [
     page('/about/', 'About YourFinB', 'An accounting team that works only on US real estate, working inside your systems with a preparer and reviewer on every close.', 'about', about),

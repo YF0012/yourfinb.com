@@ -5,7 +5,7 @@ This file is the only information the website chat assistant may use. Edit, add 
 ## Company basics
 
 **What is your company address?**
-Registered office (USA): YourFinB LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA. This is a registered address, not a staffed office. India office, where our team works: Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India.
+Registered office (USA): YourFinB LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA. This is a registered address, not a staffed office. Our accounting team works from our own office in India.
 
 **What is your phone number?**
 You can call or WhatsApp us on +1 914-386-2264, or email info@yourfinb.com.
@@ -20,7 +20,7 @@ Our legal name is YourFinB LLC, a Wyoming limited liability company in the USA.
 YourFinB stands for "Your Finance Buddy": an accounting and finance team for US real estate companies, with a named preparer and a separate reviewer on every close.
 
 **Is YourFinB a US company?**
-Yes. YourFinB LLC is a US company registered in Wyoming, and contracts and invoicing are with the US entity. Our accounting team works from our own office in Vadodara, India.
+Yes. YourFinB LLC is a US company registered in Wyoming, and contracts and invoicing are with the US entity. Our accounting team works from our own office in India.
 
 ## About YourFinB
 
@@ -34,10 +34,10 @@ YourFinB is run by an experienced team that works only on US real estate account
 No. YourFinB is not a licensed US CPA firm. We do not provide audit, review or other attest services, and we do not file taxes. We work alongside the client's CPA for tax and assurance work, and prepare year-end packages for their tax preparer.
 
 **Where is the team based?**
-Our accountants work from our own office at Office 509, Empire Edge, Gotri - Vasna Rd, near Nilamber Circle, Saiyed Vasna, Vadodara, Gujarat 390007, India, with working hours that overlap the US business day for calls and approvals. Our US company, YourFinB LLC, is registered at 30 N Gould St, Ste N, Sheridan, WY 82801, USA; contracts and invoicing are with the US entity. The Wyoming address is a registered address, not a staffed office.
+Our accountants work from our own office in India, with working hours that overlap the US business day for calls and approvals. Our US company, YourFinB LLC, is registered at 30 N Gould St, Ste N, Sheridan, WY 82801, USA; contracts and invoicing are with the US entity. The Wyoming address is a registered address, not a staffed office.
 
 **How experienced is the team?**
-The team draws on more than five years of experience in outsourced accounting for international clients. The people on client accounts are Dattu Chauhan (Manager), Jinita Panchmatiya (Senior Account Manager) and Nachiket Bhagwat (Account Manager). Hemang Bhatt handles international business development.
+The team draws on more than five years of experience in outsourced accounting for international clients. Each engagement has a named preparer and a separate reviewer.
 
 **How is quality checked?**
 Every close is prepared by one accountant and reviewed by another before it reaches the client, with senior oversight. Each engagement has a named preparer and a separate reviewer.
