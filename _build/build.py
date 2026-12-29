@@ -58,7 +58,7 @@ def footer():
             '<div class="addrs"><div class="addr"><small>Registered office &middot; USA</small>YourFinB LLC, a Wyoming limited liability company<br>%s</div>'
             '</div></div>'
             '<div><h4>Solutions</h4>%s</div><div><h4>Industries</h4>%s</div><div><h4>Software</h4>%s</div><div><h4>Company</h4>%s</div></div>'
-            '<p class="disc">YourFinB is an outsourced accounting and finance firm. It is not a licensed US CPA firm and does not provide audit, review, attest, legal or investment advisory services. Tax returns and attest engagements remain with your CPA.</p>'
+            '<p class="disc">Accurate books, on-time month-end closes and clear owner reports for US real estate, done inside your own Yardi, AppFolio or QuickBooks. <a href="/contact/">Talk to us about your portfolio &rarr;</a></p>'
             '<div class="ftr-bot"><span>&copy; 2026 YourFinB LLC. All rights reserved.</span><nav aria-label="Legal">'
             '<a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>'
             '<a href="/data-protection/">Data Protection and Confidentiality</a><a href="/sitemap/">Sitemap</a></nav></div>'
@@ -260,7 +260,7 @@ SEO = {
  '/industries/real-estate-developers/': ('Real Estate Developer Accounting Services | YourFinB', None),
  '/software/quickbooks/': ('QuickBooks Bookkeeping for Rental Properties | YourFinB', None),
  '/': ('Outsourced Real Estate Accounting Firm | YourFinB',
-       'Outsourced real estate and property accounting for US owners, property managers and CPA firms. Yardi Breeze, AppFolio and QuickBooks bookkeeping, CAM reconciliation and month-end close by a team that works only on real estate.'),
+       'Outsourced accounting for US real estate: property accounting, CAM reconciliations and month-end close in Yardi, AppFolio or QuickBooks. Book a free call today.'),
  '/solutions/': ('Real Estate Accounting Services | YourFinB', None),
  '/solutions/outsourced-property-accounting/': ('Outsourced Property Accounting Services | YourFinB',
        'Outsourced property accounting and bookkeeping for US real estate: bank and trust reconciliations, payables, tenant receivables, owner statements and month-end close inside Yardi, AppFolio or QuickBooks.'),
