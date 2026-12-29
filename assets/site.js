@@ -25,11 +25,15 @@
     if(c)data['Current accounting challenges']=c;
     data['Sent from']=location.href;
     if(b){b.disabled=true;b.textContent='Sending\u2026'}
-    var W3K='';// Web3Forms access key for info@yourfinb.com (public by design)
+    var post=function(url,fd){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},15000);
+      return fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);return r.json()},function(e){clearTimeout(tm);throw e})};
+    var W3K='85c19a49-9efa-4715-97ad-f5a42560c537';// Web3Forms access key for info@yourfinb.com (public by design)
     var viaW3=function(){if(!W3K)return Promise.reject(0);var w={access_key:W3K,subject:subj,from_name:'YourFinB website',replyto:data._replyto,botcheck:''};
       Object.keys(data).forEach(function(k){if(k.charAt(0)!=='_')w[k]=data[k]});
-      return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(w)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;return j})};
-    var viaFS=function(){return fetch('https://formsubmit.co/ajax/info@yourfinb.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;return j})};
+      var fd=new FormData();Object.keys(w).forEach(function(k){fd.append(k,w[k])});
+      return post('https://api.web3forms.com/submit',fd).then(function(j){if(!j.success)throw 0;return j})};
+    var viaFS=function(){var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])});
+      return post('https://formsubmit.co/ajax/info@yourfinb.com',fd).then(function(j){if(String(j.success)!=='true')throw 0;return j})};
     viaW3().catch(viaFS).then(function(){
         f.reset();if(b){b.textContent='Request sent';}
         show('Thank you! Your request has been sent to our team. We will reply to '+(data._replyto||'you')+' within one business day.');
