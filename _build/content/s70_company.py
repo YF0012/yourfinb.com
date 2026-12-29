@@ -73,7 +73,8 @@ form = ('<form class="form" id="enquiry"><h2 style="font-size:28px">Request a co
         + '<div class="fs"><label for="f-challenges">Current accounting challenges <span>(optional)</span></label><textarea id="f-challenges" name="Current accounting challenges" placeholder="For example: close takes six weeks, CAM not reconciled for 2025, moving to Yardi."></textarea></div>'
         + '<p class="small muted" style="margin-top:16px">Please do not send financial statements, bank details, tenant data or other confidential documents through this form. If needed, we will set up a secure channel after our first conversation. See our <a class="ul" href="/privacy-policy/">Privacy Policy</a>.</p>'
         + '<button class="btn btn-navy" type="submit">Request consultation</button>'
-        + '<p id="sent" class="small" hidden style="margin-top:14px;color:var(--green)">Your email app should open with your request filled in. Press send there, or email us directly at %s.</p></form>' % EMAIL)
+        + '<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
+        + '<p id="sent" class="small" hidden role="status" style="margin-top:14px;color:var(--green)"></p></form>')
 side = ('<aside class="side"><div class="sc top"><h3>Prefer to pick a time?</h3><p>Book a 30-minute call directly in our calendar.</p>%s</div>'
         '<div class="sc"><h3>Other ways to reach us</h3><p style="color:var(--ink);line-height:2"><a class="ul" href="mailto:%s">%s</a><br><a class="ul" href="tel:%s">%s</a><br>'
         '<a class="ul" href="%s" target="_blank" rel="noopener">WhatsApp</a></p>'

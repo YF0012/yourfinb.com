@@ -14,8 +14,26 @@
       var v=d.get(k);if(v)lines.push(k+': '+v)});
     if(svc.length)lines.push('Services required: '+svc.join(', '));
     var c=d.get('Current accounting challenges');if(c)lines.push('','Current accounting challenges:',c);
-    location.href='mailto:info@yourfinb.com?subject='+encodeURIComponent('Consultation request: '+(d.get('Company name')||d.get('Name')||''))+'&body='+encodeURIComponent(lines.join('\n'));
-    var t=document.getElementById('sent');if(t)t.hidden=false;
+    var subj='Consultation request: '+(d.get('Company name')||d.get('Name')||'');
+    var mailto='mailto:info@yourfinb.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+    var t=document.getElementById('sent'),b=f.querySelector('button[type=submit]');
+    var show=function(h){if(t){t.innerHTML=h;t.hidden=false}};
+    if(d.get('_honey'))return;
+    var data={_subject:subj,_template:'table',_captcha:'false',_replyto:d.get('Work email')||''};
+    ['Name','Company name','Work email','Website','Number of properties','Number of entities','Accounting software','Expected timeline'].forEach(function(k){var v=d.get(k);if(v)data[k]=v});
+    if(svc.length)data['Services required']=svc.join(', ');
+    if(c)data['Current accounting challenges']=c;
+    data['Sent from']=location.href;
+    if(b){b.disabled=true;b.textContent='Sending\u2026'}
+    fetch('https://formsubmit.co/ajax/info@yourfinb.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){
+        if(String(j.success)!=='true')throw 0;
+        f.reset();if(b){b.textContent='Request sent';}
+        show('Thank you! Your request has been sent to our team. We will reply to '+(data._replyto||'you')+' within one business day.');
+      }).catch(function(){
+        if(b){b.disabled=false;b.textContent='Request consultation'}
+        show('We could not send the form just now. <a class="ul" href="'+mailto+'">Click here to send it by email</a>, or write to <a class="ul" href="mailto:info@yourfinb.com">info@yourfinb.com</a>.');
+      });
   });
   // scroll reveal
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
